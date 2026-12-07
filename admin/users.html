@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengguna &amp; Keamanan Perangkat — Admin JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    .security-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-primary);
+      margin-bottom: 1.5rem;
+    }
+    .security-tab-btn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .security-tab-btn:hover {
+      color: var(--text-primary);
+    }
+    .security-tab-btn.active {
+      color: var(--primary-light);
+      border-bottom-color: var(--primary-light);
+    }
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .device-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-secondary, rgba(255, 255, 255, 0.05));
+      border: 1px solid var(--border-primary, rgba(255, 255, 255, 0.1));
+      color: var(--text-secondary);
+      max-width: 100%;
+    }
+    .device-id-mono {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .device-id-mono:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+    .status-badge-blocked {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .status-badge-active {
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-action-group {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .btn-xs {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+    .btn-danger-outline {
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.05);
+    }
+    .btn-danger-outline:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+    .btn-warning-outline {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.05);
+    }
+    .btn-warning-outline:hover {
+      background: #f59e0b;
+      color: #000;
+    }
+    .btn-success-outline {
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.05);
+    }
+    .btn-success-outline:hover {
+      background: #22c55e;
+      color: #fff;
+    }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+  </style>
+  <link rel="stylesheet" href="/admin/admin-theme.css">
+</head>
+<body>
+
+<nav class="navbar" style="position:sticky;z-index:100;border-bottom:1px solid var(--border-primary)">
+  <div class="container" style="max-width:100%">
+    <div class="navbar-inner">
+      <a href="/admin/index.html" class="brand-group-nav">
+        <div class="brand-icon-box">
+          <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+          <span class="brand-tagline">Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions" style="display:flex;align-items:center;gap:1rem">
+        <span class="badge badge-primary">Mode Admin</span>
+        <a href="/index.html" class="btn btn-ghost btn-sm" target="_blank"><i data-lucide="external-link"></i> Ke Website</a>
+        <button onclick="APP.logout()" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Menu Utama</div>
+    <a href="/admin/index.html" class="admin-nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="/admin/schools.html" class="admin-nav-item"><i data-lucide="school"></i> Data Sekolah &amp; Jurusan</a>
+    <a href="/admin/templates.html" class="admin-nav-item"><i data-lucide="layout-template"></i> Engine Template</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Penjualan &amp; User</div>
+    <a href="/admin/payments.html" class="admin-nav-item"><i data-lucide="check-circle-2"></i> Konfirmasi Pembayaran <span class="nav-badge" id="sidebar-pending-count" style="display:none">0</span></a>
+    <a href="/admin/plans.html" class="admin-nav-item"><i data-lucide="credit-card"></i> Paket &amp; Harga</a>
+    <a href="/admin/users.html" class="admin-nav-item active"><i data-lucide="users"></i> Pengguna &amp; Blokir HP</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Sistem</div>
+    <a href="#" class="admin-nav-item" onclick="event.preventDefault(); resetDb()" style="background:#ef4444 !important;color:#ffffff !important;border:1px solid #dc2626 !important;font-weight:700;box-shadow:0 2px 8px rgba(239,68,68,0.3)"><i data-lucide="refresh-cw" style="color:#ffffff"></i> Reset Database</a>
+  </aside>
+  
+  <!-- CONTENT -->
+  <main class="admin-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">Pengguna &amp; Keamanan Perangkat</h1>
+        <p style="color:var(--text-secondary)">Kelola akun pengguna, pantau perangkat/HP login, serta blokir akun atau HP yang melanggar</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <button class="btn btn-outline btn-sm" onclick="fetchLiveUsers()" title="Muat ulang data live">
+          <i data-lucide="refresh-cw" id="btn-refresh-icon"></i> Segarkan Data
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="openManualBlockModal()">
+          <i data-lucide="smartphone"></i> + Blokir HP Manual
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="grid-stats">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(59, 130, 246, 0.15);color:#3b82f6">
+          <i data-lucide="users"></i>
+        </div>
+        <div>
+          <div style="font-size:0.85rem;color:var(--text-secondary)">Total Pengguna</div>
+          <div style="font-size:1.6rem;font-weight:800" id="stat-total-users">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(34, 197, 94, 0.15);color:#22c55e">
+          <i data-lucide="user-check"></i>
+        </div>
+        <div>
+          <div style="font-size:0.85rem;color:var(--text-secondary)">Akun Aktif</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#22c55e" id="stat-active-users">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(239, 68, 68, 0.15);color:#ef4444">
+          <i data-lucide="user-x"></i>
+        </div>
+        <div>
+          <div style="font-size:0.85rem;color:var(--text-secondary)">Akun Terblokir</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#ef4444" id="stat-blocked-users">0</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245, 158, 11, 0.15);color:#f59e0b">
+          <i data-lucide="smartphone"></i>
+        </div>
+        <div>
+          <div style="font-size:0.85rem;color:var(--text-secondary)">HP / Perangkat Diblokir</div>
+          <div style="font-size:1.6rem;font-weight:800;color:#f59e0b" id="stat-blocked-devices">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="security-tabs">
+      <button class="security-tab-btn active" id="tab-btn-users" onclick="switchTab('users')">
+        <i data-lucide="users"></i> Semua Pengguna &amp; HP Login
+        <span class="stat-badge" style="background:var(--primary);color:#fff" id="badge-tab-users">0</span>
+      </button>
+      <button class="security-tab-btn" id="tab-btn-devices" onclick="switchTab('devices')">
+        <i data-lucide="smartphone-nfc"></i> Daftar HP / Perangkat Terblokir
+        <span class="stat-badge" style="background:rgba(245, 158, 11, 0.2);color:#f59e0b" id="badge-tab-devices">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: USERS LIST & DEVICE LOGINS -->
+    <div id="tab-content-users">
+      <div class="card" style="margin-bottom:1rem;padding:1rem 1.25rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+          <div style="position:relative;flex:1;max-width:350px">
+            <i data-lucide="search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted)"></i>
+            <input type="text" class="form-input" id="search-input" placeholder="Cari nama, email, perangkat, atau ID..." style="padding-left:36px;width:100%" oninput="applyFilters()">
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem">
+            <label style="font-size:0.85rem;color:var(--text-secondary)">Filter Status:</label>
+            <select class="form-select" id="filter-status" style="width:160px;padding:0.4rem 0.75rem;font-size:0.85rem" onchange="applyFilters()">
+              <option value="all">Semua Status</option>
+              <option value="active">Hanya Aktif</option>
+              <option value="blocked_user">Akun Terblokir</option>
+              <option value="blocked_device">HP Terblokir</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pengguna</th>
+                <th>Status Akun</th>
+                <th>Perangkat / HP Terakhir Login</th>
+                <th>Paket</th>
+                <th>Role</th>
+                <th>Terdaftar</th>
+                <th style="text-align:right">Aksi Keamanan</th>
+              </tr>
+            </thead>
+            <tbody id="user-list">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BLOCKED DEVICES LIST -->
+    <div id="tab-content-devices" style="display:none">
+      <div class="card">
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama Perangkat / Model HP</th>
+                <th>Device ID (Fingerprint)</th>
+                <th>Akun Pengguna Terkait</th>
+                <th>Waktu Diblokir</th>
+                <th>Alasan Pemblokiran</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="blocked-device-list">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Modal Edit User -->
+<div class="modal-overlay" id="modalUser">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="user"></i> Edit Pengguna</h3>
+      <button class="modal-close" onclick="closeModal('modalUser')">×</button>
+    </div>
+    
+    <form onsubmit="saveUser(event)">
+      <input type="hidden" id="user-id">
+      
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Email</label>
+        <input type="email" id="user-email" class="form-input" disabled>
+      </div>
+      
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" id="user-name" class="form-input" required>
+      </div>
+      
+      <div class="form-row" style="margin-bottom:1.5rem">
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select id="user-role" class="form-select">
+            <option value="student">Siswa (Student)</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Paket Saat Ini</label>
+          <select id="user-plan" class="form-select">
+            <option value="free">Gratis</option>
+            <option value="pro">Pro</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+      </div>
+      
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalUser')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Blokir / Buka Blokir Akun -->
+<div class="modal-overlay" id="modalBlockUser">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalBlockUserTitle"><i data-lucide="shield-alert"></i> Blokir Akun Pengguna</h3>
+      <button class="modal-close" onclick="closeModal('modalBlockUser')">×</button>
+    </div>
+    <form onsubmit="confirmToggleUserBlock(event)">
+      <input type="hidden" id="block-user-id">
+      <input type="hidden" id="block-user-email">
+      <input type="hidden" id="block-user-action">
+      
+      <p style="margin-bottom:1rem;color:var(--text-secondary)" id="modalBlockUserDesc"></p>
+      
+      <div class="form-group" id="block-user-reason-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Alasan Pemblokiran (opsional)</label>
+        <input type="text" id="block-user-reason" class="form-input" placeholder="Misal: Pelanggaran ketentuan / Spam order / Joki liar">
+      </div>
+      
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalBlockUser')">Batal</button>
+        <button type="submit" class="btn btn-primary" id="modalBlockUserSubmitBtn">Konfirmasi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Blokir / Buka Blokir HP (Perangkat) -->
+<div class="modal-overlay" id="modalBlockDevice">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalBlockDeviceTitle"><i data-lucide="smartphone"></i> Blokir Perangkat (HP)</h3>
+      <button class="modal-close" onclick="closeModal('modalBlockDevice')">×</button>
+    </div>
+    <form onsubmit="confirmToggleDeviceBlock(event)">
+      <input type="hidden" id="block-device-id">
+      <input type="hidden" id="block-device-name">
+      <input type="hidden" id="block-device-email">
+      <input type="hidden" id="block-device-action">
+      
+      <p style="margin-bottom:1rem;color:var(--text-secondary)" id="modalBlockDeviceDesc"></p>
+
+      <div style="background:var(--bg-secondary);padding:0.75rem;border-radius:8px;margin-bottom:1rem;font-size:0.85rem">
+        <div style="margin-bottom:0.25rem"><strong>Perangkat:</strong> <span id="modalBlockDeviceNameLabel">-</span></div>
+        <div><strong>Device ID:</strong> <code id="modalBlockDeviceIdLabel" style="color:var(--primary-light)">-</code></div>
+      </div>
+      
+      <div class="form-group" id="block-device-reason-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Alasan Pemblokiran HP</label>
+        <input type="text" id="block-device-reason" class="form-input" placeholder="Misal: HP disalahgunakan untuk spam atau bot login">
+      </div>
+      
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalBlockDevice')">Batal</button>
+        <button type="submit" class="btn btn-primary" id="modalBlockDeviceSubmitBtn">Konfirmasi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Blokir HP Manual -->
+<div class="modal-overlay" id="modalManualBlock">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="smartphone"></i> Blokir HP Secara Manual</h3>
+      <button class="modal-close" onclick="closeModal('modalManualBlock')">×</button>
+    </div>
+    <form onsubmit="submitManualBlock(event)">
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Device ID / Fingerprint Perangkat <span style="color:#ef4444">*</span></label>
+        <input type="text" id="manual-device-id" class="form-input" placeholder="Contoh: dev_xxxx_yyyy" required>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nama Label HP (opsional)</label>
+        <input type="text" id="manual-device-name" class="form-input" placeholder="Contoh: HP Samsung Galaxy A54 Siswa X">
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Alasan Pemblokiran</label>
+        <input type="text" id="manual-device-reason" class="form-input" placeholder="Alasan pemblokiran...">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalManualBlock')">Batal</button>
+        <button type="submit" class="btn btn-primary" style="background:#ef4444;border-color:#ef4444">Blokir Sekarang</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script src="/scripts/db.js"></script>
+<script>
+let allUsers = [];
+let blockedDevices = [];
+let blockedUsers = [];
+let currentTab = 'users';
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!APP.requireAdmin()) return;
+  
+  updateSidebarPendingBadge();
+  await fetchLiveUsers();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tab-btn-users').classList.toggle('active', tab === 'users');
+  document.getElementById('tab-btn-devices').classList.toggle('active', tab === 'devices');
+  document.getElementById('tab-content-users').style.display = tab === 'users' ? 'block' : 'none';
+  document.getElementById('tab-content-devices').style.display = tab === 'devices' ? 'block' : 'none';
+}
+
+function updateSidebarPendingBadge() {
+  const payOrders = APP.storage.get('joki_payment_orders') || [];
+  const pending = payOrders.filter(o => o.status === 'pending').length;
+  const badge = document.getElementById('sidebar-pending-count');
+  if (badge) {
+    badge.textContent = pending;
+    badge.style.display = pending > 0 ? 'inline-block' : 'none';
+  }
+}
+
+async function fetchLiveUsers() {
+  const icon = document.getElementById('btn-refresh-icon');
+  if (icon) icon.classList.add('spin');
+
+  try {
+    const token = (APP.auth?.getAccessToken ? APP.auth.getAccessToken() : APP.getAccessToken?.()) || '';
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const response = await fetch('/api/auth/security?action=admin-data', { headers });
+
+    if (response.ok) {
+      const payload = await response.json();
+      allUsers = payload.users || [];
+      blockedDevices = payload.blockedDevices || [];
+      blockedUsers = payload.blockedUsers || [];
+      
+      // Update local cache
+      APP.storage.set(APP.KEYS?.users || 'joki_users', allUsers);
+      APP.storage.set(APP.KEYS?.blockedDevices || 'joki_blocked_devices', blockedDevices);
+      APP.storage.set(APP.KEYS?.blockedUsers || 'joki_blocked_users', blockedUsers);
+    } else {
+      // Fallback to local cache
+      allUsers = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+      blockedDevices = APP.storage.get(APP.KEYS?.blockedDevices || 'joki_blocked_devices') || [];
+      blockedUsers = APP.storage.get(APP.KEYS?.blockedUsers || 'joki_blocked_users') || [];
+    }
+  } catch (err) {
+    console.warn('Gagal menghubungi live security API:', err);
+    allUsers = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+    blockedDevices = APP.storage.get(APP.KEYS?.blockedDevices || 'joki_blocked_devices') || [];
+    blockedUsers = APP.storage.get(APP.KEYS?.blockedUsers || 'joki_blocked_users') || [];
+  } finally {
+    if (icon) icon.classList.remove('spin');
+  }
+
+  updateStats();
+  applyFilters();
+  renderBlockedDevicesTable();
+}
+
+function updateStats() {
+  const total = allUsers.length;
+  const blockedCount = allUsers.filter(u => u.isBlocked).length;
+  const activeCount = total - blockedCount;
+  const devicesCount = blockedDevices.length;
+
+  document.getElementById('stat-total-users').textContent = total;
+  document.getElementById('stat-active-users').textContent = activeCount;
+  document.getElementById('stat-blocked-users').textContent = blockedCount;
+  document.getElementById('stat-blocked-devices').textContent = devicesCount;
+
+  document.getElementById('badge-tab-users').textContent = total;
+  document.getElementById('badge-tab-devices').textContent = devicesCount;
+}
+
+function applyFilters() {
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+  const statusFilter = document.getElementById('filter-status')?.value || 'all';
+
+  const filtered = allUsers.filter(u => {
+    // Search query
+    const nameMatch = (u.name || '').toLowerCase().includes(query);
+    const emailMatch = (u.email || '').toLowerCase().includes(query);
+    const deviceName = (u.lastDevice?.deviceName || '').toLowerCase();
+    const deviceId = (u.lastDevice?.deviceId || '').toLowerCase();
+    const deviceMatch = deviceName.includes(query) || deviceId.includes(query);
+
+    const matchesSearch = nameMatch || emailMatch || deviceMatch;
+    if (!matchesSearch) return false;
+
+    // Status filter
+    if (statusFilter === 'active') return !u.isBlocked;
+    if (statusFilter === 'blocked_user') return u.isBlocked;
+    if (statusFilter === 'blocked_device') return Boolean(u.lastDevice?.isDeviceBlocked);
+
+    return true;
+  });
+
+  renderUserTable(filtered);
+}
+
+function renderUserTable(users) {
+  const tbody = document.getElementById('user-list');
+  
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted" style="padding:2rem">Tidak ada pengguna yang cocok</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = users.map(u => {
+    const isSuper = u.role === 'superadmin' || ['deva@admin.com', 'neo@admin.com', 'binar@admin.com'].includes(u.email?.toLowerCase());
+    const isBlocked = Boolean(u.isBlocked);
+    const dev = u.lastDevice;
+    const isDevBlocked = Boolean(dev?.isDeviceBlocked);
+
+    let deviceHtml = '<span class="text-muted" style="font-size:0.85rem">Belum ada data HP</span>';
+    if (dev) {
+      const allDevs = (u.devices || [dev]).slice(0, 5); // max 5 device
+      const devCount = allDevs.length;
+      deviceHtml = `
+        <div style="display:flex;flex-direction:column;gap:0.3rem">
+          <div style="font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap">
+            <span>${dev.deviceName || '📱 HP Pengguna'}</span>
+            ${isDevBlocked ? '<span class="status-badge-blocked" style="font-size:0.68rem;padding:0.1rem 0.4rem">⛔ HP Diblokir</span>' : ''}
+            ${devCount > 1 ? `<span style="font-size:0.68rem;background:rgba(56,189,248,0.15);color:var(--primary-light);border:1px solid rgba(56,189,248,0.3);padding:0.1rem 0.45rem;border-radius:9999px">${devCount} device</span>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap">
+            ${dev.brand ? `<span class="device-pill" title="Brand"><strong style="color:var(--text-primary)">${dev.brand}</strong></span>` : ''}
+            ${dev.model ? `<span class="device-pill" title="Model">${dev.model}</span>` : ''}
+            <span class="device-pill" title="OS">
+              <i data-lucide="cpu" style="width:11px;height:11px"></i> ${dev.os || '-'}
+            </span>
+            <span class="device-pill" title="Browser">
+              <i data-lucide="globe" style="width:11px;height:11px"></i> ${dev.browser || 'Browser'}
+            </span>
+            ${dev.screen ? `<span class="device-pill" title="Resolusi Layar"><i data-lucide="monitor" style="width:11px;height:11px"></i> ${dev.screen}</span>` : ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.73rem;color:var(--text-muted);flex-wrap:wrap">
+            <span title="Device ID — klik untuk salin" class="device-id-mono" onclick="navigator.clipboard.writeText('${dev.deviceId}');APP.notify('Device ID disalin!','success')">
+              ID: ${(dev.deviceId || '').substring(0, 16)}…
+            </span>
+            <span>🕒 ${APP.formatDateShort(dev.lastLogin || u.lastSignInAt || u.createdAt)}</span>
+          </div>
+          ${devCount > 1 ? `
+          <details style="margin-top:0.25rem">
+            <summary style="font-size:0.75rem;color:var(--primary-light);cursor:pointer">Lihat semua ${devCount} device</summary>
+            <div style="margin-top:0.4rem;display:flex;flex-direction:column;gap:0.3rem">
+              ${allDevs.map((d, i) => `
+                <div style="font-size:0.75rem;padding:0.4rem 0.6rem;border:1px solid var(--border-primary);border-radius:6px;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center">
+                  <span style="color:var(--text-primary)">${d.deviceName || '📱 Device'}</span>
+                  ${d.os ? `<span class="device-pill" style="font-size:0.68rem">${d.os}</span>` : ''}
+                  ${d.browser ? `<span class="device-pill" style="font-size:0.68rem">${d.browser}</span>` : ''}
+                  <span style="color:var(--text-muted);margin-left:auto">${APP.formatDateShort(d.lastLogin)}</span>
+                  ${blockedDevices.some(bd => bd.deviceId === d.deviceId) ? '<span class="status-badge-blocked" style="font-size:0.65rem;padding:0.1rem 0.35rem">⛔ Diblokir</span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </details>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    return `
+    <tr style="${isBlocked ? 'background:rgba(239, 68, 68, 0.04)' : ''}">
+      <td>
+        <div style="font-weight:700;color:var(--text-primary)">${escapeHtml(u.name || 'Siswa')}</div>
+        <div style="font-size:0.85rem;color:var(--text-secondary)">${escapeHtml(u.email)}</div>
+      </td>
+      <td>
+        ${isBlocked
+          ? '<span class="status-badge-blocked"><i data-lucide="ban" style="width:12px;height:12px"></i> Terblokir</span>'
+          : '<span class="status-badge-active"><i data-lucide="check" style="width:12px;height:12px"></i> Aktif</span>'
+        }
+      </td>
+      <td>${deviceHtml}</td>
+      <td>
+        <span class="badge ${u.plan === 'pro' ? 'badge-primary' : u.plan === 'premium' ? 'badge-warning' : 'badge-neutral'}">
+          ${(u.plan || 'free').toUpperCase()}
+        </span>
+      </td>
+      <td>${isSuper ? '<span class="text-gradient font-bold">Super Admin</span>' : u.role === 'admin' ? '<span class="badge badge-primary">Admin</span>' : '<span style="color:var(--text-secondary)">Siswa</span>'}</td>
+      <td style="font-size:0.82rem;color:var(--text-muted)">${APP.formatDateShort(u.createdAt)}</td>
+      <td style="text-align:right">
+        <div class="btn-action-group">
+          ${isSuper ? '<span class="text-muted" style="font-size:0.8rem">Dilindungi</span>' : `
+            <!-- Tombol Blokir / Buka Blokir Akun -->
+            <button class="btn btn-xs ${isBlocked ? 'btn-success-outline' : 'btn-danger-outline'}" 
+                    onclick="promptToggleUserBlock('${u.id}', '${escapeHtml(u.email)}', '${escapeHtml(u.name || '')}', ${!isBlocked})"
+                    title="${isBlocked ? 'Buka blokir akun ini' : 'Blokir akun ini'}">
+              <i data-lucide="${isBlocked ? 'unlock' : 'user-x'}"></i> ${isBlocked ? 'Buka Akun' : 'Blokir Akun'}
+            </button>
+
+            <!-- Tombol Blokir / Buka Blokir HP -->
+            ${dev ? `
+              <button class="btn btn-xs ${isDevBlocked ? 'btn-success-outline' : 'btn-warning-outline'}"
+                      onclick="promptToggleDeviceBlock('${dev.deviceId}', '${escapeHtml(dev.deviceName || 'HP')}', '${escapeHtml(u.email)}', ${!isDevBlocked})"
+                      title="${isDevBlocked ? 'Buka blokir HP ini' : 'Blokir HP ini agar tidak bisa login lagi'}">
+                <i data-lucide="${isDevBlocked ? 'smartphone-charging' : 'smartphone'}"></i> ${isDevBlocked ? 'Buka HP' : 'Blokir HP'}
+              </button>
+            ` : ''}
+
+            <!-- Tombol Edit -->
+            <button class="btn btn-ghost btn-xs" onclick="editUser('${u.id}')" title="Edit data">
+              <i data-lucide="edit-3"></i>
+            </button>
+          `}
+        </div>
+      </td>
+    </tr>
+  `}).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function renderBlockedDevicesTable() {
+  const tbody = document.getElementById('blocked-device-list');
+  if (!tbody) return;
+
+  if (blockedDevices.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted" style="padding:2.5rem"><i data-lucide="shield-check" style="width:32px;height:32px;margin-bottom:0.5rem;display:inline-block;color:#22c55e"></i><br>Tidak ada perangkat atau HP yang sedang diblokir.</td></tr>';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    return;
+  }
+
+  tbody.innerHTML = blockedDevices.map(d => `
+    <tr>
+      <td style="font-weight:600">
+        <div style="display:flex;align-items:center;gap:0.4rem">
+          <i data-lucide="smartphone" style="color:#ef4444"></i>
+          <span>${escapeHtml(d.deviceName || 'HP Pengguna')}</span>
+        </div>
+      </td>
+      <td>
+        <code style="font-family:monospace;font-size:0.8rem;background:var(--bg-secondary);padding:0.2rem 0.5rem;border-radius:4px">
+          ${escapeHtml(d.deviceId)}
+        </code>
+      </td>
+      <td>${escapeHtml(d.userEmail || '-')}</td>
+      <td style="font-size:0.85rem;color:var(--text-muted)">${APP.formatDateShort(d.blockedAt)}</td>
+      <td style="font-size:0.85rem;color:var(--text-secondary)">${escapeHtml(d.reason || 'Diblokir oleh administrator')}</td>
+      <td style="text-align:right">
+        <button class="btn btn-xs btn-success-outline" onclick="promptToggleDeviceBlock('${d.deviceId}', '${escapeHtml(d.deviceName || '')}', '${escapeHtml(d.userEmail || '')}', false)">
+          <i data-lucide="unlock"></i> Buka Blokir HP
+        </button>
+      </td>
+    </tr>
+  `).join('');
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+// ─── Modal Actions for Blocking Account ─────────────────────
+function promptToggleUserBlock(userId, email, name, shouldBlock) {
+  document.getElementById('block-user-id').value = userId;
+  document.getElementById('block-user-email').value = email;
+  document.getElementById('block-user-action').value = shouldBlock ? 'block' : 'unblock';
+  
+  const titleEl = document.getElementById('modalBlockUserTitle');
+  const descEl = document.getElementById('modalBlockUserDesc');
+  const btnEl = document.getElementById('modalBlockUserSubmitBtn');
+  const reasonGroup = document.getElementById('block-user-reason-group');
+
+  if (shouldBlock) {
+    titleEl.innerHTML = '<i data-lucide="user-x" style="color:#ef4444"></i> Blokir Akun Pengguna';
+    descEl.innerHTML = `Apakah kamu yakin ingin <strong>memblokir akun ${escapeHtml(email)}</strong> (${escapeHtml(name)})? Pengguna ini tidak akan bisa login lagi atau mengakses laporan.`;
+    btnEl.textContent = 'Ya, Blokir Akun Ini';
+    btnEl.style.background = '#ef4444';
+    btnEl.style.borderColor = '#ef4444';
+    reasonGroup.style.display = 'block';
+  } else {
+    titleEl.innerHTML = '<i data-lucide="unlock" style="color:#22c55e"></i> Buka Blokir Akun Pengguna';
+    descEl.innerHTML = `Buka blokir untuk akun <strong>${escapeHtml(email)}</strong>? Pengguna akan dapat login kembali normal.`;
+    btnEl.textContent = 'Buka Blokir Akun';
+    btnEl.style.background = '#22c55e';
+    btnEl.style.borderColor = '#22c55e';
+    reasonGroup.style.display = 'none';
+  }
+
+  openModal('modalBlockUser');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+async function confirmToggleUserBlock(e) {
+  e.preventDefault();
+  const userId = document.getElementById('block-user-id').value;
+  const email = document.getElementById('block-user-email').value;
+  const action = document.getElementById('block-user-action').value;
+  const reason = document.getElementById('block-user-reason').value || 'Diblokir oleh administrator';
+  const shouldBlock = action === 'block';
+  const cleanEmail = String(email || '').trim().toLowerCase();
+
+  const submitBtn = document.getElementById('modalBlockUserSubmitBtn');
+  const origBtnText = submitBtn ? submitBtn.textContent : 'Konfirmasi';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Menyimpan...';
+  }
+
+  // 1. Update in-memory state & local storage immediately so UI reflects right away
+  allUsers = allUsers.map(u => {
+    if ((userId && u.id === userId) || (cleanEmail && String(u.email || '').toLowerCase() === cleanEmail)) {
+      return { ...u, isBlocked: shouldBlock };
+    }
+    return u;
+  });
+
+  if (shouldBlock) {
+    if (!blockedUsers.some(b => (userId && b.userId === userId) || (cleanEmail && String(b.email || '').toLowerCase() === cleanEmail))) {
+      blockedUsers.push({
+        userId,
+        email: cleanEmail,
+        reason,
+        blockedAt: new Date().toISOString()
+      });
+    }
+  } else {
+    blockedUsers = blockedUsers.filter(b => !(
+      (userId && b.userId === userId) || (cleanEmail && String(b.email || '').toLowerCase() === cleanEmail)
+    ));
+  }
+
+  APP.storage.set(APP.KEYS?.users || 'joki_users', allUsers);
+  APP.storage.set(APP.KEYS?.blockedUsers || 'joki_blocked_users', blockedUsers);
+
+  // 2. Sync to backend API if available
+  try {
+    const token = (APP.auth?.getAccessToken ? APP.auth.getAccessToken() : APP.getAccessToken?.()) || '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    const res = await fetch('/api/auth/security', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        action: 'toggle-user-block',
+        userId,
+        email: cleanEmail,
+        block: shouldBlock,
+        reason
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok && !data.success) {
+      console.warn('API block warning:', data.error);
+    }
+  } catch (err) {
+    console.warn('Gagal sinkron blokir user ke server (tersimpan lokal):', err.message);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origBtnText;
+    }
+  }
+
+  APP.notify(shouldBlock ? `Akun ${cleanEmail || 'pengguna'} berhasil diblokir! 🚫` : `Blokir akun ${cleanEmail || 'pengguna'} berhasil dibuka! ✅`, 'success');
+  closeModal('modalBlockUser');
+  updateStats();
+  applyFilters();
+}
+
+// ─── Modal Actions for Blocking Device / HP ─────────────────
+function promptToggleDeviceBlock(deviceId, deviceName, userEmail, shouldBlock) {
+  document.getElementById('block-device-id').value = deviceId;
+  document.getElementById('block-device-name').value = deviceName;
+  document.getElementById('block-device-email').value = userEmail;
+  document.getElementById('block-device-action').value = shouldBlock ? 'block' : 'unblock';
+  
+  document.getElementById('modalBlockDeviceNameLabel').textContent = deviceName || 'HP Pengguna';
+  document.getElementById('modalBlockDeviceIdLabel').textContent = deviceId;
+
+  const titleEl = document.getElementById('modalBlockDeviceTitle');
+  const descEl = document.getElementById('modalBlockDeviceDesc');
+  const btnEl = document.getElementById('modalBlockDeviceSubmitBtn');
+  const reasonGroup = document.getElementById('block-device-reason-group');
+
+  if (shouldBlock) {
+    titleEl.innerHTML = '<i data-lucide="smartphone" style="color:#ef4444"></i> Blokir HP / Perangkat Ini';
+    descEl.innerHTML = `Perangkat / HP ini akan <strong>diblokir permanen</strong> dari sistem JokiLaporan.id. Siapapun yang menggunakan HP ini tidak akan bisa login ataupun membuat akun baru.`;
+    btnEl.textContent = 'Ya, Blokir HP Ini';
+    btnEl.style.background = '#ef4444';
+    btnEl.style.borderColor = '#ef4444';
+    reasonGroup.style.display = 'block';
+  } else {
+    titleEl.innerHTML = '<i data-lucide="smartphone-charging" style="color:#22c55e"></i> Buka Blokir HP / Perangkat';
+    descEl.innerHTML = `Buka blokir untuk perangkat / HP ini? HP ini akan dapat digunakan kembali untuk login ke website.`;
+    btnEl.textContent = 'Buka Blokir HP';
+    btnEl.style.background = '#22c55e';
+    btnEl.style.borderColor = '#22c55e';
+    reasonGroup.style.display = 'none';
+  }
+
+  openModal('modalBlockDevice');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+async function confirmToggleDeviceBlock(e) {
+  e.preventDefault();
+  const deviceId = document.getElementById('block-device-id').value;
+  const deviceName = document.getElementById('block-device-name').value;
+  const userEmail = document.getElementById('block-device-email').value;
+  const action = document.getElementById('block-device-action').value;
+  const reason = document.getElementById('block-device-reason').value || 'Perangkat diblokir oleh administrator';
+  const shouldBlock = action === 'block';
+
+  const submitBtn = document.getElementById('modalBlockDeviceSubmitBtn');
+  const origBtnText = submitBtn ? submitBtn.textContent : 'Konfirmasi';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Menyimpan...';
+  }
+
+  // 1. Update in-memory & local cache
+  if (shouldBlock) {
+    if (!blockedDevices.some(d => d.deviceId === deviceId)) {
+      blockedDevices.push({
+        deviceId,
+        deviceName,
+        userEmail,
+        reason,
+        blockedAt: new Date().toISOString()
+      });
+    }
+  } else {
+    blockedDevices = blockedDevices.filter(d => d.deviceId !== deviceId);
+  }
+
+  APP.storage.set(APP.KEYS?.blockedDevices || 'joki_blocked_devices', blockedDevices);
+
+  // 2. Sync to backend API if possible
+  try {
+    const token = (APP.auth?.getAccessToken ? APP.auth.getAccessToken() : APP.getAccessToken?.()) || '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    await fetch('/api/auth/security', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        action: 'toggle-device-block',
+        deviceId,
+        deviceName,
+        userEmail,
+        block: shouldBlock,
+        reason
+      })
+    });
+  } catch (err) {
+    console.warn('Gagal sinkron blokir device ke live API (tersimpan lokal):', err.message);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origBtnText;
+    }
+  }
+
+  APP.notify(shouldBlock ? 'HP / Perangkat berhasil diblokir! 📱🚫' : 'Blokir HP berhasil dibuka! 📱✅', 'success');
+  closeModal('modalBlockDevice');
+  updateStats();
+  applyFilters();
+  renderBlockedDevicesTable();
+}
+
+// ─── Manual Block Modal ──────────────────────────────────────
+function openManualBlockModal() {
+  document.getElementById('manual-device-id').value = '';
+  document.getElementById('manual-device-name').value = '';
+  document.getElementById('manual-device-reason').value = '';
+  openModal('modalManualBlock');
+}
+
+async function submitManualBlock(e) {
+  e.preventDefault();
+  const deviceId = document.getElementById('manual-device-id').value.trim();
+  const deviceName = document.getElementById('manual-device-name').value.trim() || 'Perangkat Manual';
+  const reason = document.getElementById('manual-device-reason').value.trim() || 'Diblokir manual oleh admin';
+
+  if (!deviceId) return;
+
+  if (!blockedDevices.some(d => d.deviceId === deviceId)) {
+    blockedDevices.push({
+      deviceId,
+      deviceName,
+      userEmail: '-',
+      reason,
+      blockedAt: new Date().toISOString()
+    });
+  }
+
+  APP.storage.set(APP.KEYS?.blockedDevices || 'joki_blocked_devices', blockedDevices);
+
+  try {
+    const token = (APP.auth?.getAccessToken ? APP.auth.getAccessToken() : APP.getAccessToken?.()) || '';
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
+    await fetch('/api/auth/security', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        action: 'toggle-device-block',
+        deviceId,
+        deviceName,
+        block: true,
+        reason
+      })
+    });
+  } catch (err) {
+    console.warn('Gagal sinkron manual block ke live API (tersimpan lokal):', err.message);
+  }
+
+  APP.notify('Perangkat berhasil diblokir manual!', 'success');
+  closeModal('modalManualBlock');
+  updateStats();
+  applyFilters();
+  renderBlockedDevicesTable();
+}
+
+// ─── User Edit Modal ─────────────────────────────────────────
+function editUser(id) {
+  const u = allUsers.find(x => x.id === id);
+  if (!u) return;
+  
+  document.getElementById('user-id').value = u.id;
+  document.getElementById('user-email').value = u.email;
+  document.getElementById('user-name').value = u.name;
+  document.getElementById('user-role').value = u.role || 'student';
+  document.getElementById('user-plan').value = u.plan || 'free';
+  
+  openModal('modalUser');
+}
+
+function saveUser(e) {
+  e.preventDefault();
+  const id = document.getElementById('user-id').value;
+  
+  const idx = allUsers.findIndex(x => x.id === id);
+  if (idx !== -1) {
+    allUsers[idx].name = document.getElementById('user-name').value;
+    allUsers[idx].role = document.getElementById('user-role').value;
+    allUsers[idx].plan = document.getElementById('user-plan').value;
+    
+    APP.storage.set(APP.KEYS?.users || 'joki_users', allUsers);
+    
+    // Update active session if editing self
+    const currentUser = APP.getUser();
+    if (currentUser && currentUser.id === id) {
+      APP.updateUser({
+        name: allUsers[idx].name,
+        role: allUsers[idx].role,
+        plan: allUsers[idx].plan
+      });
+    }
+    
+    APP.notify('Data pengguna diperbarui', 'success');
+  }
+  
+  closeModal('modalUser');
+  applyFilters();
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+</script>
+</body>
+</html>

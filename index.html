@@ -3,485 +3,3014 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JokiLaporan.id — Generator Laporan PKL Otomatis & Instan</title>
-  <meta name="description" content="Buat laporan PKL secara otomatis dan instan dengan JokiLaporan.id. Isi form, bayar, download — selesai dalam menit!">
-  <link rel="stylesheet" href="styles/main.css">
-  <style>
-    .how-step { display: flex; gap: 1.5rem; align-items: flex-start; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: all var(--transition-base); }
-    .how-step:hover { border-color: var(--border-primary); transform: translateX(8px); }
-    .how-number { width: 48px; height: 48px; border-radius: 50%; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: white; flex-shrink: 0; box-shadow: 0 4px 15px rgba(124,58,237,0.4); }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
-    .floating-card { animation: floatCard 6s ease-in-out infinite; }
-    .floating-card-2 { animation: floatCard 6s ease-in-out infinite; animation-delay: -3s; }
-    @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    .hero-mockup { background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-xl); padding: 1.5rem; max-width: 380px; margin: 3rem auto 0; text-align: left; position: relative; }
-    .mockup-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mockup-field { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; font-size: 0.8rem; color: var(--text-secondary); }
-    .mockup-field strong { color: var(--text-primary); }
-    .mockup-progress { height: 4px; background: var(--border); border-radius: 2px; margin: 1rem 0; overflow: hidden; }
-    .mockup-progress-bar { height: 100%; width: 75%; background: var(--grad-primary); border-radius: 2px; animation: progressAnim 2s ease-in-out infinite; }
-    @keyframes progressAnim { 0% { width: 60%; } 50% { width: 85%; } 100% { width: 60%; } }
-    .live-badge { position: absolute; top: -10px; right: 1rem; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.4); color: #86efac; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-    .live-dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 1.5s ease infinite; }
-  </style>
+  <title>JokiLaporan.id &mdash; Platform Penyusunan Laporan PKL &amp; PKWU SMK Berbasis AI | Karya Neo Restu Yuano</title>
+  
+  <!-- SEO Primary Meta Tags -->
+  <meta name="title" content="JokiLaporan.id &mdash; Platform Penyusunan Laporan PKL &amp; PKWU SMK Berbasis AI | Karya Neo Restu Yuano">
+  <meta name="description" content="JokiLaporan.id karya Neo Restu Yuano — Platform AI No. 1 di Indonesia untuk penyusunan laporan PKL &amp; PKWU SMK otomatis. Masukkan data &amp; kegiatan, AI menyusun naskah rapi sesuai standar resmi, siap review dan download Word (DOCX).">
+  <meta name="keywords" content="Neo Restu Yuano, JokiLaporan, JokiLaporan.id, laporan PKL SMK, generator laporan PKL otomatis, buat laporan PKL AI, contoh laporan PKL, template laporan PKL docx, laporan PKL RPL, laporan PKL TKJ, laporan PKL DKV, laporan PKL Akuntansi, laporan PKWU SMK, cara membuat laporan pkl, unduh laporan pkl word">
+  <meta name="author" content="Neo Restu Yuano">
+  <meta name="creator" content="Neo Restu Yuano">
+  <meta name="publisher" content="Neo Restu Yuano">
+  <meta name="copyright" content="Neo Restu Yuano &amp; JokiLaporan.id">
+  <meta name="application-name" content="JokiLaporan.id karya Neo Restu Yuano">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="geo.region" content="ID">
+  <meta name="geo.placename" content="Indonesia">
+  <meta name="language" content="Indonesian">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="CQxF04JPL_3-QyrZY0VmPURGrjKMkZEsd6xXVT0f4p0">
+  <link rel="canonical" href="https://web-joki-laporan.vercel.app/">
+
+  <!-- Preconnect untuk DNS lookup lebih cepat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <!-- Google Fonts via link -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:site_name" content="JokiLaporan.id — Karya Neo Restu Yuano">
+  <meta property="og:title" content="JokiLaporan.id — Generator Laporan PKL &amp; PKWU SMK Berbasis AI | Karya Neo Restu Yuano">
+  <meta property="og:description" content="Platform AI karya Neo Restu Yuano untuk membantu siswa SMK menyusun laporan PKL &amp; PKWU otomatis, cepat, rapi, dan terstruktur sesuai standar pendidikan vokasi nasional. Siap download Word (DOCX).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://web-joki-laporan.vercel.app/">
+  <meta property="og:image" content="https://web-joki-laporan.vercel.app/assets/icon-512.png">
+  <meta property="og:image:alt" content="JokiLaporan.id karya Neo Restu Yuano">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JokiLaporan.id — Generator Laporan PKL SMK AI | Karya Neo Restu Yuano">
+  <meta name="twitter:description" content="Platform AI karya Neo Restu Yuano untuk membantu siswa SMK menyusun laporan PKL &amp; PKWU otomatis dan siap cetak DOCX.">
+  <meta name="twitter:image" content="https://web-joki-laporan.vercel.app/assets/icon-512.png">
+  <meta name="twitter:creator" content="@neorestuy">
+
+  <!-- Schema.org Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://web-joki-laporan.vercel.app/#website",
+        "url": "https://web-joki-laporan.vercel.app/",
+        "name": "JokiLaporan.id",
+        "description": "Platform Penyusunan Laporan PKL & PKWU SMK Berbantuan AI di Indonesia",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@id": "https://web-joki-laporan.vercel.app/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://web-joki-laporan.vercel.app/#author",
+        "name": "Neo Restu Yuano",
+        "jobTitle": "Lead Developer & Creator",
+        "url": "https://web-joki-laporan.vercel.app/"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="JokiLaporan">
+
+  <!-- Base CSS -->
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- Lucide Icons & Packages -->
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="scripts/packages.js" defer></script>
+
+  <!-- Clean Modern Dashboard Theme for Homepage -->
+  <style>
+    :root {
+      --ui-bg: #f8fafc;
+      --ui-card: #ffffff;
+      --ui-border: #e2e8f0;
+      --ui-border-light: #f1f5f9;
+      --ui-text-title: #0f172a;
+      --ui-text-body: #334155;
+      --ui-text-muted: #64748b;
+      --ui-blue-primary: #2563eb;
+      --ui-blue-hover: #1d4ed8;
+      --ui-blue-light: #eff6ff;
+      --ui-blue-border: #bfdbfe;
+      --ui-amber: #f59e0b;
+      --ui-amber-light: #fffbeb;
+      --ui-green: #10b981;
+      --ui-green-light: #ecfdf5;
+      --ui-shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --ui-shadow-hover: 0 10px 30px -4px rgba(37, 99, 235, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --ui-radius-card: 20px;
+      --ui-radius-btn: 14px;
+    }
+
+    body {
+      background-color: var(--ui-bg) !important;
+      color: var(--ui-text-body) !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Modern Top Navigation Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ui-border);
+      padding: 0.75rem 0;
+    }
+
+    .top-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Top Search Bar */
+    .search-bar-wrap {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .search-bar-wrap {
+        display: block;
+      }
+    }
+
+    .search-bar-input {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 0.6rem 2.8rem 0.6rem 2.5rem;
+      font-size: 0.85rem;
+      color: #1e293b;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-bar-input:focus {
+      background: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .search-bar-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #64748b;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .top-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      display: none;
+    }
+
+    @media (min-width: 992px) {
+      .top-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+    }
+
+    .top-link:hover {
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .top-avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      max-width: 1240px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* ============================================================
+       HERO BANNER (FITUR UTAMA)
+       ============================================================ */
+    /* ============================================================
+       SPANDUK IKLAN SLIDE / MARKETPLACE BANNER CAROUSEL
+       ============================================================ */
+    .banner-carousel-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: var(--ui-radius-card);
+      overflow: hidden;
+      box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.12);
+      background: #0f172a;
+    }
+
+    .banner-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .banner-slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 2.25rem 2.5rem;
+      color: #ffffff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 220px;
+    }
+
+    @media (max-width: 640px) {
+      .banner-slide {
+        padding: 1.6rem 1.25rem 2.2rem;
+        min-height: 190px;
+      }
+    }
+
+    .slide-bg-1 {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+    }
+
+    .slide-bg-2 {
+      background: linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #8b5cf6 100%);
+    }
+
+    .slide-bg-3 {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+    }
+
+    .slide-bg-4 {
+      background: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%);
+    }
+
+    .banner-slide-content {
+      max-width: 620px;
+      z-index: 2;
+    }
+
+    .banner-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .banner-slide-title {
+      font-size: clamp(1.35rem, 2.7vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .banner-slide-desc {
+      font-size: clamp(0.84rem, 1.3vw, 0.95rem);
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 1rem;
+      line-height: 1.5;
+    }
+
+    .banner-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .banner-cta-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      color: #0f172a;
+    }
+
+    .banner-slide-art {
+      display: none;
+      z-index: 2;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    @media (min-width: 820px) {
+      .banner-slide-art {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+    }
+
+    .banner-art-bubble {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 18px;
+      padding: 1.1rem 1.6rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .banner-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.4);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    .banner-arrow-btn:hover {
+      background: rgba(15, 23, 42, 0.85);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .banner-arrow-prev { left: 14px; }
+    .banner-arrow-next { right: 14px; }
+
+    .banner-dots-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .banner-dot-item {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .banner-dot-item.active {
+      width: 22px;
+      height: 7px;
+      border-radius: 4px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ============================================================
+       FITUR UTAMA (SEDERHANA SEPERTI FITUR LAINNYA)
+       ============================================================ */
+    .features-utama-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 640px) {
+      .features-utama-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+    }
+
+    .feature-utama-card {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 18px;
+      padding: 1.4rem 0.8rem;
+      box-shadow: var(--ui-shadow-card);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: #0f172a;
+    }
+
+    @media (max-width: 640px) {
+      .feature-utama-card {
+        padding: 0.95rem 0.35rem;
+        border-radius: 14px;
+      }
+    }
+
+    .feature-utama-card.card-pkl {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+      border: 1.5px solid #1d4ed8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px -4px rgba(37, 99, 235, 0.35) !important;
+    }
+
+    .feature-utama-card.card-pkl:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.5) !important;
+      border-color: #60a5fa !important;
+      color: #ffffff !important;
+    }
+
+    .feature-utama-card.card-pkl .feature-utama-icon {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+
+    .feature-utama-card.card-pkl .feature-utama-title {
+      color: #ffffff !important;
+    }
+
+    .feature-utama-card.card-pkl .feature-utama-desc {
+      color: #dbeafe !important;
+    }
+
+    .feature-utama-card.card-pkwu {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+      border: 1.5px solid #d97706 !important;
+      color: #0f172a !important;
+      box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.35) !important;
+    }
+
+    .feature-utama-card.card-pkwu:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -4px rgba(245, 158, 11, 0.5) !important;
+      border-color: #fde047 !important;
+      color: #0f172a !important;
+    }
+
+    .feature-utama-card.card-pkwu .feature-utama-icon {
+      background: rgba(255, 255, 255, 0.38) !important;
+      color: #78350f !important;
+    }
+
+    .feature-utama-card.card-pkwu .feature-utama-title {
+      color: #0f172a !important;
+    }
+
+    .feature-utama-card.card-pkwu .feature-utama-desc {
+      color: #78350f !important;
+    }
+
+    .feature-utama-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    @media (max-width: 640px) {
+      .feature-utama-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 0.45rem;
+      }
+      .feature-utama-icon svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+    }
+
+    .feature-utama-card:hover .feature-utama-icon {
+      transform: scale(1.08);
+    }
+
+    .feature-utama-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.2rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      .feature-utama-title {
+        font-size: 0.82rem;
+      }
+    }
+
+    .feature-utama-desc {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .feature-utama-desc {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       SECTION TITLE HEADER
+       ============================================================ */
+    .section-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-main-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .section-subtext {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.15rem;
+    }
+
+    /* ============================================================
+       FITUR LAINNYA (KOTAK 2 SAF & 3 BANJAR SESUAI CONTOH GAMBAR)
+       ============================================================ */
+    .features-other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 640px) {
+      .features-other-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
+    }
+
+    .feature-btn-box {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 18px;
+      padding: 1.4rem 0.8rem;
+      box-shadow: var(--ui-shadow-card);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      .feature-btn-box {
+        padding: 0.95rem 0.35rem;
+        border-radius: 14px;
+      }
+    }
+
+    .feature-btn-box:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--ui-shadow-hover);
+    }
+
+    .feature-box-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    @media (max-width: 640px) {
+      .feature-box-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 0.45rem;
+      }
+      .feature-box-icon svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+    }
+
+    .feature-btn-box:hover .feature-box-icon {
+      background: #2563eb;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .feature-box-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      .feature-box-title {
+        font-size: 0.76rem;
+      }
+    }
+
+    /* ============================================================
+       PANEL VIDEO TUTORIAL
+       ============================================================ */
+    .video-panel-card {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: var(--ui-radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--ui-shadow-card);
+    }
+
+    .video-slot-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      border: 1px solid #334155;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-slot-content {
+      text-align: center;
+      padding: 2rem;
+      max-width: 500px;
+      z-index: 2;
+    }
+
+    .video-play-pulse-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.9);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.25);
+      cursor: default;
+    }
+
+    .video-slot-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: #ffffff;
+    }
+
+    .video-slot-desc {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    /* ============================================================
+       SLOT MARKETPLACE: TEMPLATE BERBAGAI JURUSAN
+       ============================================================ */
+    .marketplace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .market-product-card {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: var(--ui-shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .market-product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--ui-shadow-hover);
+      border-color: #93c5fd;
+    }
+
+    .market-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge-status-available {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-status-pkwu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #fffbeb;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
+    }
+
+    .badge-status-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .market-category-tag {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .market-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.5rem;
+      line-height: 1.35;
+    }
+
+    .market-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .market-action-bar {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.85rem;
+      margin-top: auto;
+    }
+
+    .btn-market-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-market-action:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-market-pkwu {
+      color: #b45309;
+      background: #fffbeb;
+    }
+
+    .btn-market-pkwu:hover {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .market-soon-note {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-style: italic;
+      display: block;
+      text-align: center;
+      padding: 0.45rem 0;
+    }
+
+    /* Template Jurusan Color Themes */
+    .market-card-blue {
+      background: #f0f7ff !important;
+      border: 1.5px solid #bae6fd !important;
+    }
+    .market-card-blue:hover {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 10px 25px -4px rgba(56, 189, 248, 0.25) !important;
+    }
+    .market-card-blue .btn-market-action {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+    .market-card-blue .btn-market-action:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .market-card-green {
+      background: #f0fdf4 !important;
+      border: 1.5px solid #bbf7d0 !important;
+    }
+    .market-card-green:hover {
+      border-color: #4ade80 !important;
+      box-shadow: 0 10px 25px -4px rgba(34, 197, 94, 0.25) !important;
+    }
+    .market-card-green .btn-market-action {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .market-card-green .btn-market-action:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .market-card-yellow {
+      background: #fffbeb !important;
+      border: 1.5px solid #fde68a !important;
+    }
+    .market-card-yellow:hover {
+      border-color: #facc15 !important;
+      box-shadow: 0 10px 25px -4px rgba(234, 179, 8, 0.25) !important;
+    }
+    .market-card-yellow .btn-market-action {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .market-card-yellow .btn-market-action:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .market-card-purple {
+      background: #f5f3ff !important;
+      border: 1.5px solid #ddd6fe !important;
+    }
+    .market-card-purple:hover {
+      border-color: #a78bfa !important;
+      box-shadow: 0 10px 25px -4px rgba(139, 92, 246, 0.25) !important;
+    }
+    .market-card-purple .btn-market-action {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+    .market-card-purple .btn-market-action:hover {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    .market-card-pkwu-special {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%) !important;
+      border: 1.5px solid #fcd34d !important;
+    }
+    .market-card-pkwu-special:hover {
+      border-color: #f59e0b !important;
+      box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.3) !important;
+    }
+    .market-card-pkwu-special .btn-market-action {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .market-card-pkwu-special .btn-market-action:hover {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       PANEL KEUNGGULAN (3 PANEL)
+       ============================================================ */
+
+
+    .keunggulan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .keunggulan-card {
+      background: var(--ui-card);
+      border: 1px solid var(--ui-border);
+      border-radius: 16px;
+      padding: 1.1rem 0.95rem;
+      box-shadow: var(--ui-shadow-card);
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .keunggulan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--ui-shadow-hover);
+    }
+
+    .keunggulan-card--blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .keunggulan-card--green {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    .keunggulan-card--yellow {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      border-color: #fde047;
+      color: #0f172a;
+    }
+
+    .keunggulan-card--blue .keunggulan-icon-box,
+    .keunggulan-card--green .keunggulan-icon-box {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .keunggulan-card--yellow .keunggulan-icon-box {
+      background: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+
+    .keunggulan-card--blue .keunggulan-title,
+    .keunggulan-card--green .keunggulan-title {
+      color: #ffffff;
+    }
+
+    .keunggulan-card--blue .keunggulan-desc,
+    .keunggulan-card--green .keunggulan-desc {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .keunggulan-card--yellow .keunggulan-title {
+      color: #0f172a;
+    }
+
+    .keunggulan-card--yellow .keunggulan-desc {
+      color: #1e293b;
+    }
+
+    .keunggulan-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.7rem;
+    }
+
+    .keunggulan-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.35rem;
+      line-height: 1.3;
+    }
+
+    .keunggulan-desc {
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    @media (max-width: 440px) {
+      .keunggulan-grid {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+      .keunggulan-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.85rem 0.95rem;
+      }
+      .keunggulan-icon-box {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+    }
+
+    /* ============================================================
+       PENGALAMAN SISWA (TESTIMONI)
+       ============================================================ */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testi-item-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Kotak Gelembung Pesan / Komentar (Speech Bubble) */
+    .testi-speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #94a3b8 !important; /* Garis batas tebal & terlihat sangat jelas */
+      border-radius: 22px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 6px 20px -3px rgba(15, 23, 42, 0.08);
+      margin-bottom: 1.25rem;
+      transition: all 0.22s ease;
+    }
+
+    .testi-speech-bubble:hover {
+      border-color: #2563eb !important;
+      box-shadow: 0 10px 28px -4px rgba(37, 99, 235, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Ekor Gelembung (Speech Bubble Tail) */
+    .testi-speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 28px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 15px 15px 0 0;
+      border-color: #94a3b8 transparent transparent transparent;
+      transition: border-color 0.22s ease;
+    }
+
+    .testi-speech-bubble:hover::before {
+      border-color: #2563eb transparent transparent transparent;
+    }
+
+    .testi-speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 30px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 13px 13px 0 0;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .testi-stars {
+      color: #f59e0b;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .testi-quote {
+      font-size: 0.92rem;
+      color: #1e293b;
+      font-weight: 500;
+      line-height: 1.7;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .testi-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-left: 0.5rem;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .testi-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .testi-school {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* ============================================================
+       MODAL POPUP DEDICATED (UNTUK FITUR LAINNYA)
+       ============================================================ */
+    .custom-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .custom-modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .custom-modal-sheet {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: modalSlide 0.25s ease;
+    }
+
+    @keyframes modalSlide {
+      from { transform: scale(0.96) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-sheet-header {
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+
+    .modal-sheet-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-sheet-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .modal-sheet-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-sheet-close-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .modal-sheet-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      max-height: calc(90vh - 80px);
+    }
+
+    /* Footer Clean */
+    .dashboard-footer {
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .footer-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #2563eb;
+    }
+    /* Form Inputs Color Fix (Teks Hitam Jelas & Tajam Saat Mengetik) */
+    .form-input,
+    .form-select,
+    .form-textarea,
+    .modal input,
+    .modal select,
+    .modal textarea,
+    .custom-modal-sheet input,
+    .custom-modal-sheet select,
+    .custom-modal-sheet textarea,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      font-weight: 500 !important;
+      -webkit-text-fill-color: #0f172a !important;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus,
+    .modal input:focus,
+    .modal select:focus,
+    .modal textarea:focus,
+    .custom-modal-sheet input:focus,
+    .custom-modal-sheet select:focus,
+    .custom-modal-sheet textarea:focus,
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      border-color: #2563eb !important;
+      background-color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+      outline: none !important;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder,
+    .modal input::placeholder,
+    .custom-modal-sheet input::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+      opacity: 1 !important;
+    }
+
+    /* Label & Bantuan Form */
+    .form-label,
+    .modal .form-label,
+    .custom-modal-sheet .form-label {
+      color: #1e293b !important;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      margin-bottom: 0.35rem !important;
+      display: block !important;
+    }
+
+    .auth-help-text {
+      color: #64748b !important;
+    }
+
+    /* ============================================================
+         BANNER IMAGE SLIDE — FOTO PENUH
+         ============================================================ */
+      .banner-img-slide {
+        min-width: 100%;
+        padding: 0 !important;
+        min-height: unset !important;
+        display: block !important;
+        background: #f1f5f9 !important;
+        line-height: 0;
+      }
+
+      .banner-img-slide a {
+        display: block;
+        width: 100%;
+        line-height: 0;
+      }
+
+      .banner-full-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        border-radius: 0;
+        max-height: 420px;
+      }
+
+      @media (max-width: 640px) {
+        .banner-full-img {
+          max-height: 220px;
+        }
+      }
+
+      /* ============================================================
+         PRICING PLAN BUTTONS — PILIH BASIC / PRO / PREMIUM
+         ============================================================ */
+    .btn-basic-solid {
+      display: block;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #475569;
+      color: #ffffff !important;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px -3px rgba(71, 85, 105, 0.35);
+    }
+    .btn-basic-solid:hover {
+      background: #334155;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(71, 85, 105, 0.5);
+    }
+
+    .btn-premium-solid {
+      display: block;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      color: #ffffff !important;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px -3px rgba(217, 119, 6, 0.4);
+    }
+    .btn-premium-solid:hover {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(217, 119, 6, 0.55);
+    }
+
+    /* DOC TAB BUTTONS — TEKS HITAM AGAR TERBACA
+       ============================================================ */
+    
+    .btn-pricing-btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      padding: 0.85rem 1.25rem !important;
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+      text-align: center !important;
+      border-radius: 14px !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+      box-sizing: border-box !important;
+      border: none !important;
+    }
+    .btn-pricing-basic {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 1px solid #15803d !important;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35) !important;
+    }
+    .btn-pricing-basic:hover {
+      background: #15803d !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.5) !important;
+    }
+    .btn-pricing-pro {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 1px solid #1d4ed8 !important;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35) !important;
+    }
+    .btn-pricing-pro:hover {
+      background: #1d4ed8 !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.5) !important;
+    }
+    .btn-pricing-premium {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      border: 1px solid #92400e !important;
+      box-shadow: 0 4px 18px rgba(217, 119, 6, 0.4) !important;
+    }
+    .btn-pricing-premium:hover {
+      background: linear-gradient(135deg, #b45309 0%, #78350f 100%) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.55) !important;
+    }
+
+    .doc-tab-btn {
+      color: #0f172a !important;
+      background: transparent !important;
+      border: 1px solid #e2e8f0 !important;
+      font-weight: 500 !important;
+    }
+
+    .doc-tab-btn:hover {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+      border-color: #bfdbfe !important;
+    }
+
+    .doc-tab-btn.active {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #2563eb !important;
+      font-weight: 700 !important;
+    }
+
+    /* ============================================================
+       WEB & MOBILE TASKBAR (BARIS NAVIGASI UTAMA DI BAWAH)
+       ============================================================ */
+    body {
+      padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 90px !important;
+      }
+    }
+
+    .web-taskbar-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0.4rem 0.2rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 1024px) {
+      .web-taskbar-nav {
+        max-width: 720px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1.25rem;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 14px 35px -6px rgba(15, 23, 42, 0.18);
+        padding: 0.5rem 1.25rem;
+      }
+    }
+
+    .taskbar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.25rem 0.2rem;
+      border-radius: 12px;
+      transition: all 0.18s ease;
+      flex: 1;
+      text-align: center;
+      gap: 0.18rem;
+    }
+
+    @media (min-width: 640px) {
+      .taskbar-btn {
+        font-size: 0.76rem;
+        gap: 0.25rem;
+        padding: 0.35rem 0.6rem;
+      }
+    }
+
+    .taskbar-btn:hover,
+    .taskbar-btn:active {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .taskbar-btn.active {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .taskbar-icon-box {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+
+    .taskbar-btn:hover .taskbar-icon-box {
+      transform: scale(1.12);
+    }
+
+    .taskbar-btn-text {
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Penyesuaian Responsif Layar HP Khusus */
+    @media (max-width: 480px) {
+      .dashboard-container {
+        padding: 0 0.75rem !important;
+        margin-top: 0.75rem !important;
+        gap: 1.4rem !important;
+      }
+      .top-header-inner {
+        padding: 0 0.75rem !important;
+      }
+      .brand-name {
+        font-size: 1.1rem !important;
+      }
+      .brand-icon-box {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      .section-main-title {
+        font-size: 1.15rem !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="container">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo">
-        <div class="logo-icon"><i data-lucide="file-text"></i></div>
-        <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
-      </a>
-      <ul class="navbar-links">
-        <li><a href="#features">Fitur</a></li>
-        <li><a href="#how">Cara Kerja</a></li>
-        <li><a href="#pricing">Harga</a></li>
-        <li><a href="#testimonials">Testimoni</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <div class="navbar-actions">
-        <button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Masuk</button>
-        <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Daftar Gratis</button>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <a href="index.html" class="brand-group">
+      <div class="brand-icon-box">
+        <i data-lucide="graduation-cap" style="width:24px;height:24px"></i>
       </div>
+      <div class="brand-text-col">
+        <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+        <span class="brand-tagline">Laporan Jadi Lebih Mudah</span>
+      </div>
+    </a>
+
+    <!-- Search Bar -->
+    <div class="search-bar-wrap">
+      <i data-lucide="search" class="search-bar-icon"></i>
+      <input type="text" class="search-bar-input" placeholder="Cari fitur, template, atau bantuan..." onkeydown="handleSearchKey(event)">
+      <span class="search-shortcut">Ctrl + K</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="top-actions">
+      <a href="generate.html" class="top-link">Laporan PKL</a>
+      <a href="generate-pkwu.html" class="top-link" style="color:#b45309">PKWU Wirausaha</a>
+      <a href="track.html" class="top-link">Cek Pesanan</a>
+      <button type="button" class="btn btn-outline btn-sm" onclick="window.PWA && window.PWA.showInstallModal()" style="border-color:#cbd5e1;color:#475569;display:inline-flex;align-items:center;gap:0.35rem">
+        <i data-lucide="download" style="width:14px;height:14px"></i> Pasang App
+      </button>
+      <button id="top-auth-btn" class="btn btn-primary btn-sm" onclick="openModal('loginModal')" style="display:inline-flex;align-items:center;gap:0.35rem">
+        <i data-lucide="user" style="width:14px;height:14px"></i> Masuk
+      </button>
     </div>
   </div>
+</header>
+
+<main class="dashboard-container">
+
+  <!-- ============================================================
+       1. SPANDUK IKLAN SLIDE (MARKETPLACE BANNER CAROUSEL)
+       ============================================================ -->
+  <section class="banner-carousel-wrap" id="bannerSlider">
+        <div class="banner-track" id="bannerTrack">
+      <!-- Slide 1: Fitur & Keunggulan -->
+      <div class="banner-slide banner-img-slide">
+        <img src="assets/banner-fitur.jpg" alt="Fitur &amp; Keunggulan JokiLaporan.id" class="banner-full-img" loading="eager">
+      </div>
+
+      <!-- Slide 2: Paket Basic Gratis -->
+      <div class="banner-slide banner-img-slide">
+        <img src="assets/banner-basic.jpg" alt="Iklan Paket Basic Gratis" class="banner-full-img" loading="lazy">
+      </div>
+
+      <!-- Slide 3: Paket Pro Rp 30K -->
+      <div class="banner-slide banner-img-slide">
+        <img src="assets/banner-pro.jpg" alt="Iklan Paket Pro Rp 30K" class="banner-full-img" loading="lazy">
+      </div>
+
+      <!-- Slide 4: Paket Premium AI Rp 50K -->
+      <div class="banner-slide banner-img-slide">
+        <img src="assets/banner-premium.jpg" alt="Iklan Paket Premium AI Rp 50K" class="banner-full-img" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Arrow Buttons -->
+    <button class="banner-arrow-btn banner-arrow-prev" onclick="moveBannerSlide(-1)" aria-label="Slide Sebelumnya">&#10094;</button>
+    <button class="banner-arrow-btn banner-arrow-next" onclick="moveBannerSlide(1)" aria-label="Slide Berikutnya">&#10095;</button>
+
+    <!-- Indicators (Dots) -->
+    <div class="banner-dots-bar" id="bannerDots">
+      <span class="banner-dot-item active" onclick="goToBannerSlide(0)"></span>
+      <span class="banner-dot-item" onclick="goToBannerSlide(1)"></span>
+      <span class="banner-dot-item" onclick="goToBannerSlide(2)"></span>
+      <span class="banner-dot-item" onclick="goToBannerSlide(3)"></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. FITUR UTAMA (SEDERHANA SEPERTI FITUR LAINNYA)
+       ============================================================ -->
+  <section id="fitur-utama">
+    <div class="section-head-bar">
+      <div class="section-head-left">
+        <span style="font-size:1.35rem;line-height:1">&#11088;</span>
+        <div>
+          <h2 class="section-main-title">Fitur Utama</h2>
+          <div class="section-subtext">Pilih jenis laporan yang ingin Anda buat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-utama-grid">
+      <!-- Tombol 1: Buat Laporan PKL (Panel Biru) -->
+      <a href="generate.html" class="feature-utama-card card-pkl" id="btn-hero-buat-pkl">
+        <div class="feature-utama-icon">
+          <i data-lucide="pen-line" style="width:26px;height:26px"></i>
+        </div>
+        <h3 class="feature-utama-title">Buat Laporan PKL</h3>
+        <span class="feature-utama-desc">Praktik Kerja Lapangan &bull; Standar Baku SMK</span>
+      </a>
+
+      <!-- Tombol 2: Buat Laporan PKWU (Panel Kuning) -->
+      <a href="generate-pkwu.html" class="feature-utama-card card-pkwu" id="btn-hero-buat-pkwu">
+        <div class="feature-utama-icon">
+          <i data-lucide="shopping-bag" style="width:26px;height:26px"></i>
+        </div>
+        <h3 class="feature-utama-title">Buat Laporan PKWU</h3>
+        <span class="feature-utama-desc">Laporan Wirausaha Kelompok &bull; HPP &amp; BEP</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. FITUR LAINNYA (6 KOTAK BERJEJER 2 SAF & 3 BANJAR)
+       ============================================================ -->
+  <section id="fitur-lainnya">
+    <div class="section-head-bar">
+      <div class="section-head-left">
+        <span style="font-size:1.35rem;line-height:1">&#11088;</span>
+        <div>
+          <h2 class="section-main-title">Fitur Lainnya</h2>
+          <div class="section-subtext">Semua yang kamu butuhkan ada di sini!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-other-grid">
+      <!-- Saf 1, Banjar 1: Coba Mini Generator -->
+      <a href="mini-generator.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="sparkles" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Coba Mini Generator</h3>
+      </a>
+
+      <!-- Saf 1, Banjar 2: Contoh Demo -->
+      <a href="contoh-laporan.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="file-text" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Contoh Demo</h3>
+      </a>
+
+      <!-- Saf 1, Banjar 3: Alur Penggunaan -->
+      <a href="alur-penggunaan.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="list-ordered" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Alur Penggunaan</h3>
+      </a>
+
+      <!-- Saf 2, Banjar 1: Fitur Produk -->
+      <a href="fitur-produk.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="layers" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Fitur Produk</h3>
+      </a>
+
+      <!-- Saf 2, Banjar 2: Paket & Biaya -->
+      <a href="paket-biaya.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="tag" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Paket &amp; Biaya</h3>
+      </a>
+
+      <!-- Saf 2, Banjar 3: Tanya Jawab -->
+      <a href="faq.html" class="feature-btn-box">
+        <div class="feature-box-icon">
+          <i data-lucide="help-circle" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="feature-box-title">Tanya Jawab</h3>
+      </a>
+    </div>
+  </section>
+
+  
+
+  <!-- ============================================================
+       3. PANEL VIDEO TUTORIAL (SLOT KOSONG)
+       ============================================================ -->
+  <section id="tutorial-video">
+    <div class="section-head-bar">
+      <div class="section-head-left">
+        <div class="section-icon-badge" style="background:#fef2f2;color:#ef4444">
+          <i data-lucide="video" style="width:18px;height:18px"></i>
+        </div>
+        <div>
+          <h2 class="section-main-title">Video Tutorial Lengkap</h2>
+          <div class="section-subtext">Panduan visual cara mudah membuat laporan PKL &amp; PKWU dari awal sampai jadi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-panel-card">
+      <div class="video-slot-box">
+        <div class="video-slot-content">
+          <div class="video-play-pulse-btn">
+            <i data-lucide="play" style="width:30px;height:30px;margin-left:4px"></i>
+          </div>
+          <h3 class="video-slot-title">Video Tutorial Penggunaan JokiLaporan</h3>
+          <p class="video-slot-desc">Slot pemutar video tutorial interaktif. Video resmi panduan sistem akan segera diunggah pada slot ini.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. PANEL KEUNGGULAN (3 PANEL)
+       ============================================================ -->
+  <section id="keunggulan">
+    <div class="section-head-bar">
+      <div class="section-head-left">
+        <div class="section-icon-badge" style="background:#eff6ff;color:#2563eb">
+          <i data-lucide="award" style="width:18px;height:18px"></i>
+        </div>
+        <div>
+          <h2 class="section-main-title">Keunggulan JokiLaporan</h2>
+          <div class="section-subtext">Standar format rapi, efisiensi waktu penyusunan, dan kendali penuh hasil dokumen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keunggulan-grid">
+      <div class="keunggulan-card keunggulan-card--blue">
+        <div class="keunggulan-icon-box">
+          <i data-lucide="align-left" style="width:20px;height:20px"></i>
+        </div>
+        <div>
+          <h3 class="keunggulan-title">Format Standar Nasional</h3>
+          <p class="keunggulan-desc">Margin 4-4-3-3 cm, spasi 1.5, &amp; penomoran otomatis rapi.</p>
+        </div>
+      </div>
+
+      <div class="keunggulan-card keunggulan-card--green">
+        <div class="keunggulan-icon-box">
+          <i data-lucide="clock" style="width:20px;height:20px"></i>
+        </div>
+        <div>
+          <h3 class="keunggulan-title">Hemat Waktu</h3>
+          <p class="keunggulan-desc">Rangkum kegiatan PKL jadi laporan siap baca dalam menit.</p>
+        </div>
+      </div>
+
+      <div class="keunggulan-card keunggulan-card--yellow">
+        <div class="keunggulan-icon-box">
+          <i data-lucide="check-square" style="width:20px;height:20px"></i>
+        </div>
+        <div>
+          <h3 class="keunggulan-title">Kontrol Penuh</h3>
+          <p class="keunggulan-desc">File DOCX 100% bisa diedit ulang sesuai masukan guru.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. PENGALAMAN SISWA (TESTIMONI DIBAWAH KEUNGGULAN)
+       ============================================================ -->
+  <section id="pengalaman-siswa">
+    <div class="section-head-bar">
+      <div class="section-head-left">
+        <div class="section-icon-badge" style="background:#fef3c7;color:#d97706">
+          <i data-lucide="message-square" style="width:18px;height:18px"></i>
+        </div>
+        <div>
+          <h2 class="section-main-title">Pengalaman Siswa</h2>
+          <div class="section-subtext">Cerita nyata dari pelajar SMK yang telah menyelesaikan laporan tepat waktu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <!-- Testi 1 -->
+      <div class="testi-item-wrap">
+        <div class="testi-speech-bubble">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "Waktu itu pulang magang selalu malam dan capek banget, deadline laporan tinggal 4 hari. Pake JokiLaporan terbantu banget di Bab I dan Bab IV. Format margin 4-4-3-3 cm dan daftarnya langsung rapi. Tinggal download Word lalu disesuaikan dikit. Alhamdulillah langsung ACC tanpa banyak revisi!"
+          </p>
+        </div>
+        <div class="testi-profile">
+          <div class="testi-avatar" style="background:linear-gradient(135deg, #0284c7, #38bdf8)">RA</div>
+          <div>
+            <div class="testi-name">Rizky Aditya</div>
+            <div class="testi-school">SMK Negeri 1 Jakarta &#8226; TKJ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 2 -->
+      <div class="testi-item-wrap">
+        <div class="testi-speech-bubble">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "Paling suka fitur Live Preview-nya! Bisa lihat langsung tiap halaman A4 sebelum bayar. Kalimatnya nyambung sama kegiatan harian yang aku input, bukan template asal copas internet. Pas sidang guru penguji nanya detail dan aku bisa jawab lancar karena data memang dari aktivitasku sendiri."
+          </p>
+        </div>
+        <div class="testi-profile">
+          <div class="testi-avatar" style="background:linear-gradient(135deg, #ec4899, #f43f5e)">NP</div>
+          <div>
+            <div class="testi-name">Nabila Putri</div>
+            <div class="testi-school">SMKN 2 Bandung &#8226; Akuntansi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 3 -->
+      <div class="testi-item-wrap">
+        <div class="testi-speech-bubble">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testi-quote">
+            "Laporan wirausaha kelompok kami selesai dalam waktu sehari. Dari analisis SWOT, struktur organisasi anggota kelompok, sampai perhitungan modal, HPP dan BEP otomatis dihitungin akurat. Guru pembimbing kagum formatnya lengkap dan rapi banget!"
+          </p>
+        </div>
+        <div class="testi-profile">
+          <div class="testi-avatar" style="background:linear-gradient(135deg, #f59e0b, #d97706)">DP</div>
+          <div>
+            <div class="testi-name">Dimas Prayoga &amp; Tim</div>
+            <div class="testi-school">SMKN 1 Pracimantoro &#8226; PKWU</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+</main>
+
+<!-- WEB & MOBILE BOTTOM TASKBAR -->
+<nav class="web-taskbar-nav" id="webTaskbar" aria-label="Taskbar Navigasi">
+  <a href="generate.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-plus" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Buat Laporan</span>
+  </a>
+
+  <a href="contoh-laporan.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-text" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Contoh Laporan</span>
+  </a>
+
+  <a href="track.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="package-search" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Cek Pesanan</span>
+  </a>
+
+  <a href="privacy.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="shield-check" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Kebijakan Privasi</span>
+  </a>
+
+  <a href="terms.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-check-2" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Syarat &amp; Ketentuan</span>
+  </a>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-orb hero-orb-1"></div>
-  <div class="hero-orb hero-orb-2"></div>
-  <div class="hero-orb hero-orb-3"></div>
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge badge-primary"><i data-lucide="sparkles"></i> #1 Platform Laporan PKL Indonesia</span>
-      </div>
-      <h1 class="hero-title">
-        Laporan PKL <span class="text-gradient">Profesional</span><br>dalam Hitungan Menit
-      </h1>
-      <p class="hero-subtitle">
-        Cukup isi data, pilih paket, bayar — laporan PKL lengkap & siap cetak langsung bisa kamu download. <strong style="color:var(--primary-light)">Tidak perlu nunggu berhari-hari!</strong>
-      </p>
-      <div class="hero-cta">
-        <a href="generate.html" class="btn btn-primary btn-lg" id="cta-buat-laporan">
-          <i data-lucide="pen-line"></i> Buat Laporan Sekarang
-        </a>
-        <a href="#how" class="btn btn-outline btn-lg">Pelajari Cara Kerja</a>
-      </div>
-
-      <!-- Mockup Card -->
-      <div class="hero-mockup floating-card">
-        <div class="live-badge"><span class="live-dot"></span> Generating...</div>
-        <div class="mockup-header">
-          <div class="mockup-dot" style="background:#ef4444"></div>
-          <div class="mockup-dot" style="background:#f59e0b"></div>
-          <div class="mockup-dot" style="background:#22c55e"></div>
-          <span style="font-size:0.8rem;color:var(--text-muted);margin-left:0.5rem">Laporan PKL Generator</span>
-        </div>
-        <div class="mockup-field"><strong>Siswa:</strong> Ahmad Rizki Pratama</div>
-        <div class="mockup-field"><strong>Perusahaan:</strong> PT. Teknologi Maju</div>
-        <div class="mockup-field"><strong>Jurusan:</strong> Rekayasa Perangkat Lunak</div>
-        <div class="mockup-field"><strong>Durasi:</strong> 22 Juli – 20 September 2025</div>
-        <div class="mockup-progress"><div class="mockup-progress-bar"></div></div>
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:0.8rem;color:var(--text-secondary)">Membuat laporan...</span>
-          <span class="badge badge-success"><i data-lucide="check-circle-2"></i> Selesai!</span>
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-value">2.400+</div>
-          <div class="stat-label">Laporan Dibuat</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">98%</div>
-          <div class="stat-label">Tingkat Kepuasan</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">&lt; 3 Menit</div>
-          <div class="stat-label">Proses Generate</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">4.9<i data-lucide="star"></i></div>
-          <div class="stat-label">Rating Pengguna</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section" id="features">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:var(--space-3xl)">
-      <span class="section-tag">Mengapa Pilih Kami</span>
-      <h2 class="section-title">Fitur yang Bikin Kamu <span class="text-gradient">Jatuh Cinta</span></h2>
-      <p class="section-subtitle" style="margin:0 auto">Platform terlengkap untuk generate laporan PKL otomatis dengan kualitas profesional</p>
-    </div>
-    <div class="grid-3">
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-purple"><i data-lucide="zap"></i></div>
-        <h3 style="margin-bottom:0.75rem">Generate Instan</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Laporan PKL lengkap 4 BAB siap dalam &lt;3 menit. Tidak ada waiting time yang lama!</p>
-      </div>
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-cyan"><i data-lucide="file"></i></div>
-        <h3 style="margin-bottom:0.75rem">Format Profesional</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Template laporan mengikuti standar SMK/SMA nasional. Langsung bisa dikumpulkan ke sekolah!</p>
-      </div>
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-pink"><i data-lucide="save"></i></div>
-        <h3 style="margin-bottom:0.75rem">Download DOCX & PDF</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Tersedia dalam format Word (DOCX) yang bisa diedit & PDF yang rapi dan siap cetak.</p>
-      </div>
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-amber"><i data-lucide="pencil"></i></div>
-        <h3 style="margin-bottom:0.75rem">Bisa Dikustomisasi</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Input detail kegiatan harian/mingguan, kendala, dan kesimpulan sesuai pengalamanmu.</p>
-      </div>
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-green"><i data-lucide="lock"></i></div>
-        <h3 style="margin-bottom:0.75rem">Data Aman & Privat</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Data pribadi kamu tersimpan aman. Kami tidak membagikan data ke pihak ketiga manapun.</p>
-      </div>
-      <div class="card reveal">
-        <div class="feature-icon feature-icon-indigo"><i data-lucide="coins"></i></div>
-        <h3 style="margin-bottom:0.75rem">Gratis / Terjangkau</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem">Bisa buat laporan gratis hanya dengan menonton iklan, atau upgrade paket premium yang sangat terjangkau!</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section" id="how" style="background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-surface) 50%, var(--bg-base) 100%)">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:var(--space-3xl)">
-      <span class="section-tag">Cara Kerja</span>
-      <h2 class="section-title">Selesai dalam <span class="text-gradient">4 Langkah</span> Mudah</h2>
-    </div>
-    <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:1rem">
-      <div class="how-step reveal">
-        <div class="how-number">1</div>
-        <div>
-          <h3 style="margin-bottom:0.5rem">Daftar / Login</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem">Buat akun gratis atau login ke akunmu untuk mulai membuat laporan PKL.</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-number">2</div>
-        <div>
-          <h3 style="margin-bottom:0.5rem">Isi Data Lengkap</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem">Isi form multi-step: data siswa, info perusahaan PKL, detail kegiatan harian, sampai kesimpulan.</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-number">3</div>
-        <div>
-          <h3 style="margin-bottom:0.5rem">Pilih Paket & Bayar</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem">Pilih paket sesuai kebutuhan. Bayar via QRIS, transfer bank, atau dompet digital. Proses cepat!</p>
-        </div>
-      </div>
-      <div class="how-step reveal">
-        <div class="how-number">4</div>
-        <div>
-          <h3 style="margin-bottom:0.5rem">Download Laporan</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem">Laporan PKL lengkap & profesional siap download dalam format DOCX dan PDF. Selesai! <i data-lucide="party-popper"></i></p>
-        </div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:var(--space-2xl)">
-      <a href="generate.html" class="btn btn-primary btn-lg" id="cta-mulai-sekarang"><i data-lucide="rocket"></i> Mulai Sekarang — Gratis!</a>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="section" id="pricing">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:var(--space-3xl)">
-      <span class="section-tag">Harga Paket</span>
-      <h2 class="section-title">Transparan, <span class="text-gradient">Terjangkau</span></h2>
-      <p class="section-subtitle" style="margin:0 auto">Tidak ada biaya tersembunyi. Bayar sekali, download sepuasnya!</p>
-    </div>
-    <div class="pricing-grid">
-      <!-- Basic -->
-      <div class="pricing-card reveal">
-        <div>
-          <div style="font-size:2rem;margin-bottom:0.5rem"><i data-lucide="file"></i></div>
-          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Basic</h3>
-          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Untuk kebutuhan dasar</p>
-        </div>
-        <div class="pricing-price">
-          <span class="pricing-amount text-gradient" style="font-size:2.5rem">Gratis</span>
-        </div>
-        <ul class="pricing-features">
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> 1x Laporan PKL lengkap</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Download PDF</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Cukup nonton iklan 30 detik</li>
-          <li><span class="check check-no"><i data-lucide="x"></i></span> <span style="color:var(--text-muted)">Download DOCX</span></li>
-          <li><span class="check check-no"><i data-lucide="x"></i></span> <span style="color:var(--text-muted)">Revisi</span></li>
-        </ul>
-        <a href="generate.html?plan=basic" class="btn btn-outline btn-full" id="select-basic">Pilih Basic</a>
-      </div>
-
-      <!-- Pro (Featured) -->
-      <div class="pricing-card featured reveal">
-        <div class="pricing-popular"><span class="badge badge-primary"><i data-lucide="star"></i> Terpopuler</span></div>
-        <div>
-          <div style="font-size:2rem;margin-bottom:0.5rem"><i data-lucide="star"></i></div>
-          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Pro</h3>
-          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Paling banyak dipilih</p>
-        </div>
-        <div class="pricing-price">
-          <span class="pricing-currency">Rp</span>
-          <span class="pricing-amount text-gradient">30K</span>
-        </div>
-        <ul class="pricing-features">
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> 1x Laporan PKL lengkap</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Download PDF & DOCX</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Tanpa Iklan (Proses instan)</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Kustomisasi tinggi</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Revisi laporan hingga 5x</li>
-        </ul>
-        <a href="generate.html?plan=pro" class="btn btn-primary btn-full" id="select-pro">Pilih Pro</a>
-      </div>
-
-      <!-- Premium -->
-      <div class="pricing-card reveal">
-        <div>
-          <div style="font-size:2rem;margin-bottom:0.5rem"><i data-lucide="crown"></i></div>
-          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Premium</h3>
-          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Untuk kebutuhan maksimal</p>
-        </div>
-        <div class="pricing-price">
-          <span class="pricing-currency">Rp</span>
-          <span class="pricing-amount text-gradient">50K</span>
-        </div>
-        <ul class="pricing-features">
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> 3x Laporan PKL berbeda</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Download PDF & DOCX</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Tanpa Iklan (Proses instan)</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Kustomisasi tinggi</li>
-          <li><span class="check check-yes"><i data-lucide="check"></i></span> Revisi laporan hingga 10x</li>
-        </ul>
-        <a href="generate.html?plan=premium" class="btn btn-outline btn-full" id="select-premium">Pilih Premium</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="section" id="testimonials" style="background:linear-gradient(180deg,var(--bg-base) 0%,var(--bg-surface) 100%)">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:var(--space-3xl)">
-      <span class="section-tag">Testimoni</span>
-      <h2 class="section-title">Apa Kata <span class="text-gradient">Mereka?</span></h2>
-    </div>
-    <div class="grid-3">
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-        <p class="testimonial-text">"Gila sih ini, laporan PKL gue yang biasanya butuh 2 minggu buat nulis selesai dalam 5 menit! Kualitasnya juga bagus banget, langsung acc sama guru pembimbing."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">A</div>
-          <div class="testimonial-info">
-            <strong>Aldi Firmansyah</strong><br>
-            <small>Siswa SMK TKJ - Bandung</small>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-        <p class="testimonial-text">"Recommended banget! Harganya murah, hasilnya pro. Laporan gue pakai template Pro, format-nya rapi dan isinya lengkap. Teman-teman gue langsung pada penasaran."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#ec4899,#f59e0b)">S</div>
-          <div class="testimonial-info">
-            <strong>Sari Dewi</strong><br>
-            <small>Siswa SMK Akuntansi - Jakarta</small>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
-        <p class="testimonial-text">"Awalnya ragu, tapi setelah coba ternyata hasilnya melebihi ekspektasi. Laporan PKL gue langsung disetujui tanpa revisi sama sekali. 10/10!"</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#06b6d4,#22c55e)">R</div>
-          <div class="testimonial-info">
-            <strong>Rizky Nugroho</strong><br>
-            <small>Siswa SMK RPL - Surabaya</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:var(--space-3xl)">
-      <span class="section-tag">FAQ</span>
-      <h2 class="section-title">Pertanyaan yang <span class="text-gradient">Sering Ditanya</span></h2>
-    </div>
-    <div style="max-width:700px;margin:0 auto">
-      <div class="faq-item">
-        <div class="faq-question">Apakah laporan yang dihasilkan sudah sesuai standar sekolah? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Ya! Template laporan kami dibuat mengikuti standar umum laporan PKL SMK/SMA di Indonesia. Sudah mencakup 4 BAB lengkap: Pendahuluan, Profil Perusahaan, Kegiatan PKL, dan Penutup, plus Kata Pengantar dan Daftar Isi.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Berapa lama proses generate laporan? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Sangat cepat! Setelah pembayaran dikonfirmasi, laporan PKL lengkap kamu akan siap dalam hitungan detik. Tidak ada waktu tunggu yang lama.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Apa saja format yang bisa didownload? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Untuk paket Basic: PDF saja. Untuk paket Pro dan Premium: DOCX (Word, bisa diedit) dan PDF (siap cetak). Format DOCX sangat berguna jika kamu ingin melakukan penyesuaian lebih lanjut.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Apakah data saya aman? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Tentu! Data kamu disimpan secara lokal di browser-mu dan tidak dikirim ke server pihak ketiga. Privasi kamu adalah prioritas kami.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Bagaimana jika laporan tidak sesuai ekspektasi? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Paket Premium mendapat 2x hak revisi. Untuk paket Basic dan Pro, kamu bisa mengedit file DOCX sesuai kebutuhan. Kami juga selalu berusaha meningkatkan kualitas template kami.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Metode pembayaran apa saja yang diterima? <span class="faq-icon">+</span></div>
-        <div class="faq-answer">Kami menerima QRIS (semua e-wallet), Transfer Bank (BCA, Mandiri, BRI, BNI), dan Dompet Digital (DANA, OVO, GoPay, ShopeePay).</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA SECTION -->
-<section class="section">
-  <div class="container">
-    <div style="text-align:center;padding:4rem 2rem;background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.1));border:1px solid rgba(124,58,237,0.3);border-radius:var(--radius-xl);position:relative;overflow:hidden">
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,58,237,0.2) 0%,transparent 70%);pointer-events:none"></div>
-      <div style="position:relative">
-        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:1rem">Siap Buat Laporan PKL <span class="text-gradient">Sekarang?</span></h2>
-        <p style="color:var(--text-secondary);font-size:1.1rem;max-width:500px;margin:0 auto 2rem">Bergabung dengan 2.400+ siswa yang sudah mempercayakan laporan PKL mereka ke kami.</p>
-        <a href="generate.html" class="btn btn-primary btn-lg" id="cta-final"><i data-lucide="pen-line"></i> Buat Laporan PKL Saya</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="navbar-logo" style="margin-bottom:1rem;display:inline-flex">
-          <div class="logo-icon"><i data-lucide="file-text"></i></div>
-          <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
-        </a>
-        <p>Platform terpercaya untuk generate laporan PKL otomatis dan instan. Dibuat dengan <i data-lucide="heart"></i> untuk siswa Indonesia.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Layanan</h4>
-        <ul>
-          <li><a href="generate.html">Buat Laporan</a></li>
-          <li><a href="#pricing">Cek Harga</a></li>
-          <li><a href="#features">Fitur Kami</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Bantuan</h4>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#">Syarat & Ketentuan</a></li>
-          <li><a href="#">Kebijakan Privasi</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Kontak</h4>
-        <ul>
-          <li><a href="#">WhatsApp Admin</a></li>
-          <li><a href="#">Email Support</a></li>
-          <li><a href="#">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 JokiLaporan.id — Semua hak dilindungi</span>
-      <span>Dibuat dengan <i data-lucide="heart"></i> untuk pelajar Indonesia</span>
+<footer class="dashboard-footer">
+  <div class="footer-content" style="justify-content:center;text-align:center">
+    <div>
+      <strong>JokiLaporan.id</strong> — Platform Penyusunan Laporan PKL &amp; PKWU SMK Otomatis Berbasis AI.
+      <br><span style="font-size:0.8rem">Karya <strong>NEVARO TECNO SOLUTION</strong> &bull; Hak Cipta Dilindungi &copy; <span id="footer-year">2026</span>&#8211;<span id="footer-year2">2026</span></span>
     </div>
   </div>
 </footer>
 
-<button class="scroll-top" title="Kembali ke atas">↑</button>
+<!-- ============================================================
+     MODAL POPUP DEDICATED UNTUK 6 FITUR LAINNYA
+     ============================================================ -->
 
+<!-- 1. MODAL MINI GENERATOR -->
+<div class="custom-modal-overlay" id="modal-mini-generator" onclick="handleBackdropClick(event, 'modal-mini-generator')">
+  <div class="custom-modal-sheet">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#eff6ff;color:#2563eb"><i data-lucide="sparkles"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Coba Mini Generator</h3>
+          <span style="font-size:0.8rem;color:#64748b">Live Demo Interaktif Penyusunan BAB I Pendahuluan</span>
+        </div>
+      </div>
+      <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-mini-generator')">&times;</button>
+    </div>
+    <div class="modal-sheet-body">
+      <div style="margin-bottom:1.5rem">
+        <h4 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:0.25rem">Lihat Hasil Rangkaian AI Berdasarkan Kegiatanmu</h4>
+        <p style="color:#64748b;font-size:0.88rem">Isi formulir ringkas di bawah ini untuk melihat contoh BAB I (Pendahuluan) yang tersusun rapi.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:1.5rem">
+        <!-- Input Form -->
+        <div style="display:flex;flex-direction:column;gap:0.85rem">
+          <div class="form-row">
+            <div class="form-group" style="margin:0">
+              <label class="form-label" style="font-size:0.8rem">Nama Siswa</label>
+              <input type="text" id="mg-nama" class="form-input" placeholder="Contoh: Ahmad Rizki" value="Ahmad Rizki">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label class="form-label" style="font-size:0.8rem">Nama Sekolah</label>
+              <input type="text" id="mg-sekolah" class="form-input" placeholder="Contoh: SMK Negeri 1 Bandung" value="SMK Negeri 1 Bandung">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" style="margin:0">
+              <label class="form-label" style="font-size:0.8rem">Jurusan</label>
+              <select id="mg-jurusan" class="form-select">
+                <option value="Rekayasa Perangkat Lunak (RPL)" selected>Rekayasa Perangkat Lunak (RPL)</option>
+                <option value="Teknik Komputer dan Jaringan (TKJ)">Teknik Komputer dan Jaringan (TKJ)</option>
+                <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+                <option value="Kuliner / Tata Boga">Kuliner / Tata Boga</option>
+                <option value="Manajemen Perkantoran (MPLB)">Manajemen Perkantoran (MPLB)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label class="form-label" style="font-size:0.8rem">Tempat / Industri PKL</label>
+              <input type="text" id="mg-pt" class="form-input" placeholder="Contoh: PT. Inovasi Digital Nusantara" value="PT. Inovasi Digital Nusantara">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin:0">
+            <label class="form-label" style="font-size:0.8rem">Kegiatan Utama Selama PKL</label>
+            <textarea id="mg-kegiatan" class="form-textarea" rows="3" placeholder="Ceritakan 1-2 kegiatan intimu...">Membantu pengembangan modul antarmuka aplikasi web, merapikan integrasi API, dan melakukan pengujian fungsi sistem.</textarea>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="generateMiniPreview()" id="btn-mini-gen">
+            <i data-lucide="sparkles"></i> ✨ Buat Preview Pendahuluan
+          </button>
+        </div>
+
+        <!-- Output Paper -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+            <span style="font-size:0.8rem;font-weight:700;color:#0f172a">HASIL PREVIEW BAB I</span>
+            <span class="badge badge-neutral" style="font-size:0.7rem">Format Standar TNR 12pt</span>
+          </div>
+
+          <div class="mini-preview-sheet" id="mini-preview-output" style="background:#ffffff;border:1px solid #cbd5e1;padding:1.25rem;border-radius:12px;font-family:'Times New Roman', serif;font-size:0.95rem;line-height:1.7;color:#0f172a;min-height:200px">
+            <h4 style="text-align:center;margin-bottom:0.75rem;font-weight:bold">BAB I<br>PENDAHULUAN</h4>
+            <p><strong>1.1 Latar Belakang</strong></p>
+            <p id="mg-out-latar" style="text-indent:1.5rem;text-align:justify;margin-bottom:0.75rem">
+              Praktik Kerja Lapangan (PKL) merupakan program penting bagi siswa SMK Negeri 1 Bandung khususnya kompetensi keahlian Rekayasa Perangkat Lunak (RPL). Melalui kegiatan di PT. Inovasi Digital Nusantara, siswa secara langsung mengaplikasikan kompetensi kejuruan dalam aktivitas nyata seperti membantu pengembangan modul antarmuka aplikasi web, merapikan integrasi API, dan melakukan pengujian fungsi sistem.
+            </p>
+            <p><strong>1.2 Tujuan PKL</strong></p>
+            <p id="mg-out-tujuan" style="text-indent:1.5rem;text-align:justify">
+              Tujuan dilaksanakannya kegiatan ini adalah memberikan pemahaman mendalam mengenai alur kerja profesional di PT. Inovasi Digital Nusantara, mengasah etos kerja, serta mempertajam keterampilan teknis di bidang Rekayasa Perangkat Lunak (RPL).
+            </p>
+          </div>
+
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;justify-content:flex-end">
+            <button class="btn btn-outline btn-sm" onclick="copyMiniPreview()"><i data-lucide="copy"></i> Salin Teks</button>
+            <button class="btn btn-primary btn-sm" onclick="continueToFullGenerator()"><i data-lucide="arrow-right"></i> Buat Laporan Lengkap &rarr; â€™</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. MODAL CONTOH DEMO -->
+<div class="custom-modal-overlay" id="modal-contoh-demo" onclick="handleBackdropClick(event, 'modal-contoh-demo')">
+  <div class="custom-modal-sheet" style="max-width:1040px">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#f5f3ff;color:#7c3aed"><i data-lucide="file-text"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Contoh Demo Laporan Baku</h3>
+          <span style="font-size:0.8rem;color:#64748b">CONTOH / DEMO — Bukan data nyata</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <a href="contoh-laporan.html" class="btn btn-primary btn-sm" style="font-size:0.8rem">
+          Lihat Contoh Lengkap &rarr; â€™
+        </a>
+        <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-contoh-demo')">&times;</button>
+      </div>
+    </div>
+    <div class="modal-sheet-body" style="padding:1.25rem">
+      <div class="doc-mockup-wrapper" style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden">
+        <!-- Tabs -->
+        <div class="doc-mockup-tabs" style="display:flex;gap:0.4rem;overflow-x:auto;padding:0.75rem;background:#f8fafc;border-bottom:1px solid #e2e8f0">
+          <button class="doc-tab-btn active" onclick="switchDocTab('cover', this)">Cover</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('pengantar', this)">Kata Pengantar</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('bab1', this)">BAB I Pendahuluan</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('bab2', this)">BAB II Profil Perusahaan</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('bab3', this)">BAB III Kegiatan PKL</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('bab4', this)">BAB IV Pembahasan</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('bab5', this)">BAB V Penutup</button>
+          <button class="doc-tab-btn" onclick="switchDocTab('lampiran', this)">Lampiran &amp; Dokumentasi</button>
+        </div>
+
+        <!-- Body Paper -->
+        <div class="doc-mockup-body" style="padding:2rem;background:#ffffff;min-height:380px;color:#0f172a;font-family:'Times New Roman', serif;line-height:1.8">
+          <div class="doc-paper-view" id="doc-tab-content">
+            <div style="text-align:center;padding-top:1rem">
+              <h3 style="font-size:14pt;font-weight:bold;margin-bottom:0.25rem;letter-spacing:1px">LAPORAN</h3>
+              <h4 style="font-size:12pt;font-weight:bold;margin-bottom:1.5rem">PELAKSANAAN PRAKTIK KERJA LAPANGAN (PKL)</h4>
+              <div style="font-size:11pt;font-weight:bold;margin-bottom:2rem;color:#1d4ed8">DI PT. TEKNOLOGI CIPTA INOVASI</div>
+              <div style="width:70px;height:70px;margin:1.5rem auto;background:#f1f5f9;border:1px dashed #cbd5e1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#64748b">
+                [Logo Sekolah]
+              </div>
+              <div style="margin:2rem 0 1.5rem;font-size:10.5pt">
+                <p style="margin-bottom:0.25rem">Disusun Oleh:</p>
+                <p><strong>Ahmad Pratama</strong><br>NIS: 212210452<br>Kompetensi Keahlian: Rekayasa Perangkat Lunak</p>
+              </div>
+              <div style="margin-top:2rem;font-size:10.5pt;font-weight:bold">
+                SMK NEGERI 1 INDONESIA<br>2025/2026
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:1rem 1.5rem;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+          <span style="font-size:0.82rem;color:#64748b">Format di atas menggambarkan struktur baku dokumen keluaran sistem.</span>
+          <div style="display:flex;gap:0.75rem">
+            <a href="contoh-laporan.html" class="btn btn-outline btn-sm"><i data-lucide="file-text"></i> Unduh Sampel PDF</a>
+            <a href="contoh-laporan.html" class="btn btn-primary btn-sm"><i data-lucide="file-code"></i> Unduh Sampel DOCX</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. MODAL ALUR PENGGUNAAN -->
+<div class="custom-modal-overlay" id="modal-alur-penggunaan" onclick="handleBackdropClick(event, 'modal-alur-penggunaan')">
+  <div class="custom-modal-sheet">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#ecfdf5;color:#059669"><i data-lucide="list-ordered"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Alur Penggunaan</h3>
+          <span style="font-size:0.8rem;color:#64748b">Cara kerja yang sederhana, terstruktur &amp; transparan</span>
+        </div>
+      </div>
+      <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-alur-penggunaan')">&times;</button>
+    </div>
+    <div class="modal-sheet-body">
+      <div class="stepper-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:1.25rem">
+        <div class="stepper-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="stepper-num" style="font-size:1.8rem;font-weight:800;color:#2563eb;margin-bottom:0.5rem">01</div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:#0f172a">Isi Data PKL</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Masukkan data sekolah, tempat PKL, jurusan, serta catatan kegiatan yang telah kamu laksanakan.
+          </p>
+        </div>
+
+        <div class="stepper-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="stepper-num" style="font-size:1.8rem;font-weight:800;color:#2563eb;margin-bottom:0.5rem">02</div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:#0f172a">AI Membantu Menyusun</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            AI mengubah pengalaman dan catatan kegiatanmu menjadi narasi kalimat akademis yang baku dan terstruktur.
+          </p>
+        </div>
+
+        <div class="stepper-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="stepper-num" style="font-size:1.8rem;font-weight:800;color:#2563eb;margin-bottom:0.5rem">03</div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:#0f172a">Review &amp; Sunting</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Tinjau preview setiap bab secara langsung di browser. Kamu dapat menyesuaikan data sebelum difinalisasi.
+          </p>
+        </div>
+
+        <div class="stepper-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="stepper-num" style="font-size:1.8rem;font-weight:800;color:#2563eb;margin-bottom:0.5rem">04</div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;color:#0f172a">Download &amp; Siap Cetak</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Unduh laporan dalam format yang tersedia pada paketmu: PDF siap cetak atau DOCX Word yang bisa diedit.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:2rem">
+        <a href="generate.html" class="btn btn-primary btn-lg"><i data-lucide="rocket"></i> Mulai Buat Laporan Sekarang</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. MODAL FITUR PRODUK -->
+<div class="custom-modal-overlay" id="modal-fitur-produk" onclick="handleBackdropClick(event, 'modal-fitur-produk')">
+  <div class="custom-modal-sheet">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#ecfeff;color:#0891b2"><i data-lucide="layers"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Fitur Produk</h3>
+          <span style="font-size:0.8rem;color:#64748b">Fitur yang memudahkan penyusunan naskah berkualitas tinggi</span>
+        </div>
+      </div>
+      <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-fitur-produk')">&times;</button>
+    </div>
+    <div class="modal-sheet-body">
+      <div class="grid-3" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.25rem">
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-purple" style="margin-bottom:0.75rem"><i data-lucide="sparkles"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">AI-assisted Writing</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Bantu menyusun kalimat latar belakang, profil, dan kesimpulan dari catatan kegiatan mentahmu tanpa keluar dari fakta yang diberikan.
+          </p>
+        </div>
+
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-cyan" style="margin-bottom:0.75rem"><i data-lucide="file-text"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">PDF &amp; DOCX Lengkap</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Unduh dalam format PDF siap cetak atau DOCX Word yang dapat diedit bebas di Microsoft Word maupun Google Docs sesuai paket.
+          </p>
+        </div>
+
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-pink" style="margin-bottom:0.75rem"><i data-lucide="edit-3"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">Easy Editing</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Review data di setiap langkah. Bisa sunting kembali data kegiatan maupun foto dokumentasi kapan saja sebelum dokumen difinalisasi.
+          </p>
+        </div>
+
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-amber" style="margin-bottom:0.75rem"><i data-lucide="layers"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">Template Berdasarkan Jurusan</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Struktur bab dan istilah teknis disesuaikan dengan kurikulum kejuruan SMK seperti RPL, TKJ, DKV, Akuntansi, dan lainnya.
+          </p>
+        </div>
+
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-green" style="margin-bottom:0.75rem"><i data-lucide="smartphone"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">Mobile Friendly</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Akses lancar dari browser HP. Desain responsif memungkinkan siswa mengisi log kegiatan langsung saat di tempat PKL.
+          </p>
+        </div>
+
+        <div class="card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:1.4rem">
+          <div class="feature-icon feature-icon-indigo" style="margin-bottom:0.75rem"><i data-lucide="shield"></i></div>
+          <h4 style="margin-bottom:0.4rem;font-size:1.05rem;color:#0f172a;font-weight:700">Privacy First</h4>
+          <p style="color:#64748b;font-size:0.85rem;line-height:1.6">
+            Data formulir tersimpan aman di browser Anda. Konten teks kegiatan dikirim melalui jalur terenkripsi hanya saat fitur AI digunakan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. MODAL PAKET & BIAYA -->
+<div class="custom-modal-overlay" id="modal-paket-biaya" onclick="handleBackdropClick(event, 'modal-paket-biaya')">
+  <div class="custom-modal-sheet" style="max-width:1040px">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#fffbeb;color:#d97706"><i data-lucide="tag"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Paket &amp; Biaya</h3>
+          <span style="font-size:0.8rem;color:#64748b">Pilihan paket hemat, transparan, dan tanpa biaya tersembunyi</span>
+        </div>
+      </div>
+      <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-paket-biaya')">&times;</button>
+    </div>
+    <div class="modal-sheet-body">
+      <div class="pricing-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem">
+        <!-- BASIC (TEMA HIJAU) -->
+        <div class="pricing-card" style="background:#f0fdf4;border:2px solid #22c55e;border-radius:18px;padding:1.75rem;box-shadow:0 6px 22px -2px rgba(34,197,94,0.18);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="font-size:1.8rem;color:#16a34a;margin-bottom:0.5rem"><i data-lucide="file"></i></div>
+            <h4 style="font-size:1.3rem;font-weight:800;color:#14532d">Basic</h4>
+            <p style="color:#15803d;font-size:0.85rem;margin-top:0.25rem;font-weight:600">Cocok untuk mencoba dan referensi awal</p>
+            <div class="pricing-price" style="margin:1.25rem 0">
+              <span class="pricing-amount" style="font-size:2.4rem;font-weight:800;color:#16a34a">Gratis</span>
+            </div>
+            <ul class="pricing-features" style="list-style:none;padding:0;margin:0 0 1.5rem;font-size:0.9rem;color:#0f172a;font-weight:700;display:flex;flex-direction:column;gap:0.6rem">
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> 1x Dokumen Laporan PKL</li>
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> Format PDF (dengan watermark)</li>
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> Template standar SMK nasional</li>
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> Opsi reward singkat (15–30 detik)</li>
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> Format DOCX Word</li>
+              <li><span style="color:#16a34a;margin-right:0.4rem;font-size:1.05rem">✓</span> Revisi data via sistem</li>
+            </ul>
+          </div>
+          <a href="generate.html?plan=basic" class="btn btn-primary btn-full btn-pricing-btn btn-pricing-basic">Pilih Basic</a>
+        </div>
+
+        <!-- PRO (TEMA BIRU) -->
+        <div class="pricing-card featured" style="background:#ffffff;border:2.5px solid #2563eb;border-radius:18px;padding:1.75rem;box-shadow:0 12px 30px -4px rgba(37,99,235,0.25);display:flex;flex-direction:column;justify-content:space-between;position:relative">
+          <div style="position:absolute;top:-12px;right:20px;background:#2563eb;color:#ffffff;font-size:0.75rem;font-weight:800;padding:0.25rem 0.75rem;border-radius:999px;box-shadow:0 2px 8px rgba(37,99,235,0.4)">
+            &#9733; Terpopuler
+          </div>
+          <div>
+            <div style="font-size:1.8rem;color:#2563eb;margin-bottom:0.5rem"><i data-lucide="star"></i></div>
+            <h4 style="font-size:1.3rem;font-weight:800;color:#1e3a8a">Pro</h4>
+            <p style="color:#2563eb;font-size:0.85rem;margin-top:0.25rem;font-weight:600">Paling banyak dipilih siswa untuk cetak &amp; edit</p>
+            <div class="pricing-price" style="margin:1.25rem 0">
+              <span style="font-size:1.2rem;font-weight:700;color:#2563eb">Rp </span>
+              <span class="pricing-amount" style="font-size:2.4rem;font-weight:800;color:#2563eb">30K</span>
+              <span style="font-size:0.8rem;color:#64748b">/ sekali</span>
+            </div>
+            <ul class="pricing-features" style="list-style:none;padding:0;margin:0 0 1.5rem;font-size:0.9rem;color:#0f172a;font-weight:700;display:flex;flex-direction:column;gap:0.6rem">
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> 1x Dokumen Laporan PKL lengkap</li>
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> Download PDF + DOCX (Bisa Diedit)</li>
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> Tanpa Watermark &amp; Bebas Iklan</li>
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> Hingga 5x revisi data laporan</li>
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> Template variasi dinamis jurusan</li>
+              <li><span style="color:#2563eb;margin-right:0.4rem;font-size:1.05rem">✓</span> Lampiran foto hingga 100 foto</li>
+            </ul>
+          </div>
+          <a href="generate.html?plan=pro" class="btn btn-primary btn-full btn-pricing-btn btn-pricing-pro">Pilih Pro</a>
+        </div>
+
+        <!-- PREMIUM AI (TEMA EMAS MEWAH / GOLD LUXURY) -->
+        <div class="pricing-card" style="background:linear-gradient(145deg, #fffbeb 0%, #fef3c7 60%, #fde68a 100%);border:2.5px solid #d97706;border-radius:18px;padding:1.75rem;box-shadow:0 12px 32px -4px rgba(217,119,6,0.32);display:flex;flex-direction:column;justify-content:space-between;position:relative">
+          <div style="position:absolute;top:-12px;right:20px;background:linear-gradient(135deg, #d97706 0%, #b45309 100%);color:#ffffff;font-size:0.75rem;font-weight:800;padding:0.25rem 0.75rem;border-radius:999px;box-shadow:0 2px 8px rgba(217,119,6,0.4)">
+            &#9819; Paling Lengkap
+          </div>
+          <div>
+            <div style="font-size:1.8rem;color:#b45309;margin-bottom:0.5rem"><i data-lucide="crown"></i></div>
+            <h4 style="font-size:1.3rem;font-weight:800;color:#78350f">Premium AI</h4>
+            <p style="color:#92400e;font-size:0.85rem;margin-top:0.25rem;font-weight:700">Bantuan AI optimal untuk penyusunan narasi</p>
+            <div class="pricing-price" style="margin:1.25rem 0">
+              <span style="font-size:1.2rem;font-weight:700;color:#92400e">Rp </span>
+              <span class="pricing-amount" style="font-size:2.4rem;font-weight:800;color:#92400e">50K</span>
+              <span style="font-size:0.8rem;color:#78350f">/ sekali</span>
+            </div>
+            <ul class="pricing-features" style="list-style:none;padding:0;margin:0 0 1.5rem;font-size:0.9rem;color:#0f172a;font-weight:700;display:flex;flex-direction:column;gap:0.6rem">
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> Asistensi AI untuk Bab I, IV, &amp; V</li>
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> 1x Dokumen Laporan PKL lengkap</li>
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> Download PDF &amp; DOCX tanpa watermark</li>
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> Tanpa Iklan &amp; prioritas pemrosesan</li>
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> Hingga 10x revisi data &amp; narasi AI</li>
+              <li><span style="color:#b45309;margin-right:0.4rem;font-size:1.05rem">✓</span> Kegiatan &amp; foto dokumentasi tanpa batas</li>
+            </ul>
+          </div>
+          <a href="generate.html?plan=premium" class="btn btn-primary btn-full btn-pricing-btn btn-pricing-premium">Pilih Premium AI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. MODAL TANYA JAWAB -->
+<div class="custom-modal-overlay" id="modal-tanya-jawab" onclick="handleBackdropClick(event, 'modal-tanya-jawab')">
+  <div class="custom-modal-sheet">
+    <div class="modal-sheet-header">
+      <div class="modal-sheet-title-group">
+        <div class="section-icon-badge" style="background:#fff1f2;color:#e11d48"><i data-lucide="help-circle"></i></div>
+        <div>
+          <h3 class="modal-sheet-title">Tanya Jawab (FAQ)</h3>
+          <span style="font-size:0.8rem;color:#64748b">Pertanyaan yang sering diajukan seputar penggunaan platform</span>
+        </div>
+      </div>
+      <button class="modal-sheet-close-btn" onclick="closeCustomModal('modal-tanya-jawab')">&times;</button>
+    </div>
+    <div class="modal-sheet-body">
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Apakah saya bisa mencoba secara gratis? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Bisa! Anda dapat menggunakan paket Basic secara gratis melalui dukungan sponsor reward singkat (15-30 detik). Anda bisa mengisi data, melihat live preview, dan mengunduh format PDF dengan watermark versi gratis.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Apakah bisa download format DOCX (Word)? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Format DOCX tersedia pada paket <strong>Pro</strong> dan <strong>Premium</strong>. File DOCX ini dapat dibuka dan diedit secara leluasa di Microsoft Word, Google Docs, atau WPS Office. Paket Basic menyediakan format PDF.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Berapa kali batas revisi yang didapatkan? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Paket Basic tidak menyediakan revisi via sistem. Paket <strong>Pro</strong> mendapatkan hingga <strong>5x revisi</strong> data laporan, dan paket <strong>Premium</strong> mendapatkan hingga <strong>10x revisi</strong> data laporan dan asistensi AI. Anda juga dapat menyunting file DOCX secara bebas di komputer Anda sendiri.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Bagaimana data dan privasi saya diproses? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Data teks dan foto Anda tersimpan di penyimpanan lokal browser Anda. Apabila Anda menggunakan fitur penyusunan AI pada paket Premium, data teks kegiatan dikirimkan melalui proxy server terenkripsi ke Google Gemini API semata-mata untuk penyusunan tata bahasa. Kami tidak menjual data Anda kepada pihak ketiga.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Apakah AI yang membuat seluruh isi laporan saya? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Tidak. Fakta kegiatan, tempat PKL, nama pembimbing, dan tanggal pelaksanaan wajib diisi oleh Anda sendiri. AI hanya bertindak sebagai asisten bahasa untuk merapikan kalimat pembuka (Latar Belakang), perumusan tujuan, dan simpulan agar sesuai dengan standar bahasa laporan akademis.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Apakah laporan ini dijamin pasti langsung diterima guru? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Kami tidak memberikan jaminan mutlak karena setiap sekolah dan guru pembimbing memiliki selera serta format khusus tersendiri. Namun struktur template kami mengikuti panduan umum SMK Indonesia. Dengan tersedianya format DOCX, Anda dapat dengan mudah menyesuaikan bagian kecil jika terdapat koreksi dari guru.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Apakah platform ini bisa digunakan lewat smartphone / HP? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Ya, seluruh antarmuka JokiLaporan responsif dan dapat diakses melalui browser smartphone (Chrome, Safari, dsb.). Anda dapat mengisi log kegiatan harian secara praktis langsung dari HP Anda.
+          </div>
+        </div>
+
+        <div class="faq-item" style="border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.25rem;background:#f8fafc">
+          <div class="faq-question" style="font-weight:700;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between">
+            Bagaimana jika saya menemukan kesalahan ketik setelah download? <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer" style="color:#475569;font-size:0.88rem;margin-top:0.5rem;line-height:1.6">
+            Untuk pengguna paket Pro &amp; Premium, Anda dapat memanfaatkan tombol "Edit Kembali Data" di dashboard/halaman hasil (sesuai kuota revisi), atau langsung mengedit teks yang keliru di dalam dokumen DOCX Word yang telah Anda unduh.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ORIGINAL AUTH MODALS (LOGIN, REGISTER, FORGOT PASSWORD)
+     ============================================================ -->
 <!-- LOGIN MODAL -->
 <div class="modal-overlay" id="loginModal">
-  <div class="modal">
+  <div class="modal" style="background:#ffffff;border-radius:20px;border:1px solid #e2e8f0;color:#0f172a">
     <div class="modal-header">
-      <h3 class="modal-title"><i data-lucide="hand"></i> Masuk ke Akun</h3>
-      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+      <h3 class="modal-title" style="color:#0f172a"><i data-lucide="log-in"></i> Masuk ke Akun</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
     </div>
     <form onsubmit="handleLogin(event)">
       <div class="form-group">
-        <label class="form-label">Email</label>
+        <label class="form-label" style="color:#334155">Email</label>
         <input type="email" id="login-email" class="form-input" placeholder="email@contoh.com" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Password</label>
-        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        <label class="form-label" style="color:#334155">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
       </div>
       <button type="submit" class="btn btn-primary btn-full btn-lg">Masuk</button>
     </form>
-    <p style="text-align:center;margin-top:1.5rem;color:var(--text-secondary);font-size:0.9rem">
-      Belum punya akun? <button onclick="closeModal('loginModal');openModal('registerModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Daftar sekarang</button>
+    <p style="text-align:center;margin-top:1.5rem;color:#64748b;font-size:0.9rem">
+      Belum punya akun? <button onclick="closeModal('loginModal');openModal('registerModal')" style="background:none;border:none;color:#2563eb;cursor:pointer;font-weight:600">Daftar sekarang</button>
     </p>
+    <p style="text-align:center;margin-top:0.75rem;color:#64748b;font-size:0.85rem">
+      <button onclick="closeModal('loginModal');openModal('forgotPasswordModal')" style="background:none;border:none;color:#2563eb;cursor:pointer;font-weight:600">Lupa password?</button>
+    </p>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-overlay" id="forgotPasswordModal">
+  <div class="modal" style="background:#ffffff;border-radius:20px;border:1px solid #e2e8f0;color:#0f172a">
+    <div class="modal-header">
+      <h3 class="modal-title" style="color:#0f172a"><i data-lucide="mail"></i> Reset Password</h3>
+      <button class="modal-close" onclick="closeModal('forgotPasswordModal')">&times;</button>
+    </div>
+    <p class="auth-help-text" style="color:#64748b">Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru.</p>
+    <form onsubmit="handleForgotPassword(event)">
+      <div class="form-group">
+        <label class="form-label" style="color:#334155">Email</label>
+        <input type="email" id="forgot-email" class="form-input" placeholder="email@contoh.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Kirim Tautan Reset</button>
+    </form>
   </div>
 </div>
 
 <!-- REGISTER MODAL -->
 <div class="modal-overlay" id="registerModal">
-  <div class="modal">
+  <div class="modal" style="background:#ffffff;border-radius:20px;border:1px solid #e2e8f0;color:#0f172a">
     <div class="modal-header">
-      <h3 class="modal-title"><i data-lucide="rocket"></i> Buat Akun Gratis</h3>
-      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+      <h3 class="modal-title" style="color:#0f172a"><i data-lucide="user-plus"></i> Buat Akun Siswa</h3>
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
     </div>
     <form onsubmit="handleRegister(event)">
       <div class="form-group">
-        <label class="form-label">Nama Lengkap</label>
+        <label class="form-label" style="color:#334155">Nama Lengkap</label>
         <input type="text" id="reg-name" class="form-input" placeholder="Nama lengkap kamu" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Email</label>
+        <label class="form-label" style="color:#334155">Email</label>
         <input type="email" id="reg-email" class="form-input" placeholder="email@contoh.com" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Password</label>
+        <label class="form-label" style="color:#334155">Password</label>
         <input type="password" id="reg-password" class="form-input" placeholder="Min. 6 karakter" required>
       </div>
       <button type="submit" class="btn btn-primary btn-full btn-lg">Daftar Gratis</button>
     </form>
-    <p style="text-align:center;margin-top:1.5rem;color:var(--text-secondary);font-size:0.9rem">
-      Sudah punya akun? <button onclick="closeModal('registerModal');openModal('loginModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Masuk di sini</button>
+    <p style="text-align:center;margin-top:1.5rem;color:#64748b;font-size:0.9rem">
+      Sudah punya akun? <button onclick="closeModal('registerModal');openModal('loginModal')" style="background:none;border:none;color:#2563eb;cursor:pointer;font-weight:600">Masuk di sini</button>
     </p>
   </div>
 </div>
 
+<!-- Scripts -->
+<script src="scripts/packages.js"></script>
 <script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
 
 <script>
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
+  // Dedicated Modal Open / Close handlers
+  function openCustomModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
   }
-</script>
-</body>
 
+  function closeCustomModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function handleBackdropClick(event, id) {
+    if (event.target && event.target.id === id) {
+      closeCustomModal(id);
+    }
+  }
+
+  // Keyboard shortcut Ctrl+K focus on search
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const input = document.querySelector('.search-bar-input');
+      if (input) input.focus();
+    }
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.custom-modal-overlay.active').forEach(m => {
+        closeCustomModal(m.id);
+      });
+    }
+  });
+
+  function handleSearchKey(e) {
+    if (e.key === 'Enter') {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) return;
+      if (q.includes('pkl')) window.location.href = 'generate.html';
+      else if (q.includes('pkwu')) window.location.href = 'generate-pkwu.html';
+      else if (q.includes('demo') || q.includes('contoh')) window.location.href = 'contoh-laporan.html';
+      else if (q.includes('mini')) window.location.href = 'mini-generator.html';
+      else if (q.includes('harga') || q.includes('paket')) window.location.href = 'paket-biaya.html';
+      else if (q.includes('faq') || q.includes('tanya')) window.location.href = 'faq.html';
+      else {
+        window.location.href = 'generate.html';
+      }
+    }
+  }
+
+  // Dynamic Product Preview Tabs
+  const PREVIEW_DATA = {
+    cover: `
+      <div style="text-align:center;padding-top:1rem">
+        <h3 style="font-size:13pt;font-weight:bold;margin-bottom:0.25rem;letter-spacing:1px">LAPORAN</h3>
+        <h4 style="font-size:11.5pt;font-weight:bold;margin-bottom:1.5rem">PELAKSANAAN PRAKTIK KERJA LAPANGAN (PKL)</h4>
+        <div style="font-size:11pt;font-weight:bold;margin-bottom:2rem;color:#1d4ed8">DI PT. TEKNOLOGI CIPTA INOVASI</div>
+        <div style="width:70px;height:70px;margin:1.5rem auto;background:#f1f5f9;border:1px dashed #cbd5e1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#64748b">
+          [Logo Sekolah]
+        </div>
+        <div style="margin:2.5rem 0 1.5rem;font-size:10pt">
+          <p style="margin-bottom:0.25rem">Disusun Oleh:</p>
+          <p><strong>Ahmad Pratama</strong><br>NIS: 212210452<br>Kompetensi Keahlian: Rekayasa Perangkat Lunak</p>
+        </div>
+        <div style="margin-top:2.5rem;font-size:10.5pt;font-weight:bold">
+          SMK NEGERI 1 INDONESIA<br>2025/2026
+        </div>
+      </div>
+    `,
+    pengantar: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1.5rem">KATA PENGANTAR</h4>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Puji syukur kehadirat Tuhan Yang Maha Esa atas segala limpahan rahmat dan karunia-Nya, sehingga penulis dapat menyelesaikan kegiatan Praktik Kerja Lapangan (PKL) di PT. Teknologi Cipta Inovasi serta menyusun laporan ini dengan baik dan tepat pada waktunya.
+        </p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Laporan ini disusun sebagai salah satu syarat kelulusan dan pemenuhan kurikulum kejuruan pada Sekolah Menengah Kejuruan (SMK). Penulis menyampaikan terima kasih yang sebesar-besarnya kepada Kepala Sekolah, Guru Pembimbing, serta segenap pimpinan dan staf PT. Teknologi Cipta Inovasi atas bimbingan dan kesempatan berharga yang diberikan.
+        </p>
+        <p style="text-align:right;margin-top:2rem">
+          Bandung, September 2025<br><br><br><strong>Penulis</strong>
+        </p>
+      </div>
+    `,
+    bab1: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB I<br>PENDAHULUAN</h4>
+        <p><strong>1.1 Latar Belakang</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Sekolah Menengah Kejuruan (SMK) merupakan lembaga pendidikan yang berorientasi pada kesiapan kerja peserta didik. Pelaksanaan Praktik Kerja Lapangan (PKL) bertujuan menjembatani kompetensi teoritis di bangku sekolah dengan kebutuhan riil dunia usaha dan dunia industri (DU/DI).
+        </p>
+        <p><strong>1.2 Tujuan PKL</strong></p>
+        <ol style="margin-left:2.5rem;margin-bottom:1rem">
+          <li>Menerapkan keilmuan dan keterampilan praktis kejuruan di lingkungan industri nyata.</li>
+          <li>Menumbuhkan etos kerja, disiplin, tanggung jawab, dan kemampuan komunikasi profesional.</li>
+          <li>Mengenal alur kerja dan standar mutu yang diterapkan di dunia kerja komersial.</li>
+        </ol>
+      </div>
+    `,
+    bab2: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB II<br>PROFIL PERUSAHAAN</h4>
+        <p><strong>2.1 Sejarah dan Perkembangan Perusahaan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          PT. Teknologi Cipta Inovasi didirikan pada tahun 2018 sebagai perusahaan yang bergerak dalam solusi perangkat lunak dan transformasi digital bagi UMKM dan korporasi di Indonesia.
+        </p>
+        <p><strong>2.2 Visi dan Misi</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:0.5rem">
+          <strong>Visi:</strong> Menjadi penyedia solusi digital terkemuka yang memberdayakan industri nasional secara berkelanjutan.
+        </p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          <strong>Misi:</strong> Menghadirkan produk perangkat lunak berkualitas tinggi, mengedepankan keamanan informasi, dan membina talenta muda teknologi.
+        </p>
+      </div>
+    `,
+    bab3: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB III<br>PELAKSANAAN KEGIATAN PKL</h4>
+        <p><strong>3.1 Lingkup Pekerjaan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Selama periode 3 bulan pelaksanaan PKL, praktikan ditempatkan pada divisi Software Engineering dan terlibat aktif dalam beberapa kegiatan kunci, di antaranya perancangan antarmuka pengguna, penulisan kode komponen web, serta perbaikan bug sistem.
+        </p>
+        <p><strong>3.2 Kendala yang Dihadapi dan Solusi</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          Tantangan utama yang dihadapi meliputi penyesuaian terhadap arsitektur kode modern. Masalah tersebut berhasil diatasi melalui asistensi intensif dari pembimbing industri dan studi dokumentasi teknis mandiri.
+        </p>
+      </div>
+    `,
+    bab4: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB IV<br>PEMBAHASAN</h4>
+        <p><strong>4.1 Keterkaitan Kegiatan PKL dengan Kompetensi Keahlian</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Selama pelaksanaan PKL di PT. Teknologi Cipta Inovasi, kegiatan yang dilaksanakan memiliki keterkaitan erat dengan mata pelajaran kejuruan Rekayasa Perangkat Lunak, khususnya Pemodelan Perangkat Lunak, Pemrograman Web dan Perangkat Bergerak, serta Basis Data.
+        </p>
+        <p><strong>4.2 Penerapan Teori di Dunia Industri</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Konsep clean code, version control (Git), dan dokumentasi API yang dipelajari di sekolah berhasil diterapkan dalam pengerjaan modul sistem inventaris. Penerapan standar industri membantu mempercepat proses pengujian dan integrasi modul antarmuka.
+        </p>
+      </div>
+    `,
+    bab5: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB V<br>PENUTUP</h4>
+        <p><strong>5.1 Kesimpulan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Pelaksanaan Praktik Kerja Lapangan memberikan pengalaman nyata yang sangat bernilai. Praktikan tidak hanya mengasah keterampilan teknis pemrograman, namun juga memahami pentingnya kerja sama tim, ketepatan tenggat waktu, dan adaptabilitas di lingkungan profesional.
+        </p>
+        <p><strong>5.2 Saran</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          Kepada pihak sekolah, disarankan untuk terus memperbarui silabus kejuruan agar sejalan dengan perkembangan teknologi mutakhir di industri. Kepada adik kelas, persiapkan penguasaan dasar keilmuan secara matang sebelum memasuki masa PKL.
+        </p>
+      </div>
+    `,
+    lampiran: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">LAMPIRAN DOKUMENTASI KEGIATAN</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+          <div style="border:1px solid #e2e8f0;padding:0.75rem;text-align:center;background:#f8fafc;border-radius:4px">
+            <div style="aspect-ratio:4/3;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.8rem">
+              [Foto Sesi Briefing Proyek]
+            </div>
+            <div style="font-size:8.5pt;margin-top:0.4rem">Gambar 1. Sesi koordinasi mingguan tim pengembang</div>
+          </div>
+          <div style="border:1px solid #e2e8f0;padding:0.75rem;text-align:center;background:#f8fafc;border-radius:4px">
+            <div style="aspect-ratio:4/3;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.8rem">
+              [Foto Pengujian Modul Sistem]
+            </div>
+            <div style="font-size:8.5pt;margin-top:0.4rem">Gambar 2. Proses pengujian fungsi fitur antarmuka</div>
+          </div>
+        </div>
+      </div>
+    `
+  };
+
+  function switchKeunggulan(key, btn) {
+    document.querySelectorAll('.keunggulan-tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.keunggulan-detail-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    const panel = document.getElementById('keunggulan-panel-' + key);
+    if (panel) panel.classList.add('active');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  function switchDocTab(tabKey, btn) {
+    document.querySelectorAll('.doc-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const container = document.getElementById('doc-tab-content');
+    if (container && PREVIEW_DATA[tabKey]) {
+      container.innerHTML = PREVIEW_DATA[tabKey];
+    }
+  }
+
+  // Interactive Mini Generator logic
+  function generateMiniPreview() {
+    const nama = document.getElementById('mg-nama')?.value.trim() || 'Ahmad Rizki';
+    const sekolah = document.getElementById('mg-sekolah')?.value.trim() || 'SMK Negeri 1 Bandung';
+    const jurusan = document.getElementById('mg-jurusan')?.value || 'Rekayasa Perangkat Lunak (RPL)';
+    const pt = document.getElementById('mg-pt')?.value.trim() || 'PT. Inovasi Digital Nusantara';
+    const kegiatan = document.getElementById('mg-kegiatan')?.value.trim() || 'Membantu tugas operasional dan teknis kejuruan.';
+
+    const latarEl = document.getElementById('mg-out-latar');
+    const tujuanEl = document.getElementById('mg-out-tujuan');
+
+    if (latarEl && tujuanEl) {
+      latarEl.innerHTML = `Praktik Kerja Lapangan (PKL) merupakan wahana strategis bagi siswa <strong>${sekolah}</strong>, khususnya kompetensi keahlian <strong>${jurusan}</strong>. Selama menjalankan kegiatan di <strong>${pt}</strong>, siswa atas nama <strong>${nama}</strong> secara nyata mempraktikkan keterampilan melalui serangkaian tugas utama seperti: <em>${kegiatan}</em>. Hal ini selaras dengan tujuan penguatan kompetensi vokasi kejuruan.`;
+
+      tujuanEl.innerHTML = `Tujuan utama dari penulisan laporan ini adalah mendokumentasikan pencapaian kompetensi siswa di <strong>${pt}</strong>, menganalisis keselarasan materi sekolah dengan tuntutan industri, serta melatih kemampuan pelaporan ilmiah secara sistematis.`;
+
+      if (window.APP && window.APP.notify) {
+        APP.notify('Preview Bab I berhasil dirangkai!', 'success');
+      }
+    }
+  }
+
+  function copyMiniPreview() {
+    const el = document.getElementById('mini-preview-output');
+    if (el) {
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        if (window.APP && window.APP.notify) APP.notify('Teks preview berhasil disalin ke clipboard!', 'success');
+      }).catch(() => {
+        if (window.APP && window.APP.notify) APP.notify('Gagal menyalin teks.', 'error');
+      });
+    }
+  }
+
+  function continueToFullGenerator() {
+    const nama = document.getElementById('mg-nama')?.value.trim() || '';
+    const sekolah = document.getElementById('mg-sekolah')?.value.trim() || '';
+    const jurusan = document.getElementById('mg-jurusan')?.value || '';
+    const pt = document.getElementById('mg-pt')?.value.trim() || '';
+    const kegiatan = document.getElementById('mg-kegiatan')?.value.trim() || '';
+
+    const draftData = {
+      namaSiswa: nama,
+      sekolah: sekolah,
+      jurusan: jurusan,
+      namaPerusahaan: pt,
+      bidangUsaha: jurusan,
+      activities: kegiatan ? [{
+        title: 'Kegiatan Inti PKL',
+        date: new Date().toISOString().split('T')[0],
+        desc: kegiatan
+      }] : []
+    };
+
+    if (window.APP && window.APP.storage) {
+      APP.storage.set('joki_wizard_autosave', { ...draftData, currentStep: 2, savedAt: new Date().toISOString() });
+      APP.notify('Menyiapkan formulir lengkap...', 'info');
+    }
+    setTimeout(() => {
+      window.location.href = 'generate.html';
+    }, 600);
+  }
+
+  // Banner Carousel Logic (Spanduk Iklan Marketplace)
+  let currentBannerIndex = 0;
+  const totalBanners = 4;
+  let bannerTimer = null;
+
+  function updateBannerSlide() {
+    const track = document.getElementById('bannerTrack');
+    const dots = document.querySelectorAll('.banner-dot-item');
+    if (track) {
+      track.style.transform = `translateX(-${currentBannerIndex * 100}%)`;
+    }
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentBannerIndex);
+    });
+  }
+
+  function moveBannerSlide(direction) {
+    currentBannerIndex = (currentBannerIndex + direction + totalBanners) % totalBanners;
+    updateBannerSlide();
+    resetBannerTimer();
+  }
+
+  function goToBannerSlide(index) {
+    currentBannerIndex = index;
+    updateBannerSlide();
+    resetBannerTimer();
+  }
+
+  function startBannerTimer() {
+    bannerTimer = setInterval(() => {
+      moveBannerSlide(1);
+    }, 4500);
+  }
+
+  function resetBannerTimer() {
+    if (bannerTimer) clearInterval(bannerTimer);
+    startBannerTimer();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    const yEl = document.getElementById('footer-year');
+    if (yEl) yEl.textContent = new Date().getFullYear();
+
+    // Start auto carousel
+    startBannerTimer();
+
+    // Touch swipe support on mobile
+    const slider = document.getElementById('bannerSlider');
+    if (slider) {
+      let touchStartX = 0;
+      let touchEndX = 0;
+      slider.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      slider.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 40) moveBannerSlide(1);
+        else if (touchEndX - touchStartX > 40) moveBannerSlide(-1);
+      }, { passive: true });
+      slider.addEventListener('mouseenter', () => clearInterval(bannerTimer));
+      slider.addEventListener('mouseleave', () => resetBannerTimer());
+    }
+  });
+</script>
+
+</body>
 </html>

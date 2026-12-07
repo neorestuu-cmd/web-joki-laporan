@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanya Jawab (FAQ) — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="description" content="Pertanyaan yang sering diajukan mengenai cara kerja, fitur, revisi, dan privasi di JokiLaporan.id.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="scripts/packages.js" defer></script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .page-container {
+      max-width: 900px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .back-btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .back-btn-link:hover {
+      background: #eff6ff;
+      color: #2563eb;
+      border-color: #bfdbfe;
+    }
+    .main-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.06);
+      padding: 2.25rem;
+    }
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #f8fafc;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+      transition: all 0.2s ease;
+    }
+    .faq-item.active {
+      border-color: #93c5fd;
+      background: #ffffff;
+      box-shadow: 0 4px 15px -2px rgba(37, 99, 235, 0.08);
+    }
+    .faq-header {
+      padding: 1.15rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .faq-header:hover {
+      color: #2563eb;
+    }
+    .faq-body {
+      padding: 0 1.4rem 1.15rem;
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      display: none;
+    }
+    .faq-item.active .faq-body {
+      display: block;
+    }
+    .faq-icon-arrow {
+      transition: transform 0.2s ease;
+      color: #64748b;
+    }
+    .faq-item.active .faq-icon-arrow {
+      transform: rotate(180deg);
+      color: #2563eb;
+    }
+    /* Bottom Taskbar */
+    .web-taskbar-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 999;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.04);
+    }
+    .taskbar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .taskbar-btn:hover {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:0.85rem 1.25rem;position:sticky;top:0;z-index:100">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between">
+    <a href="index.html" style="display:flex;align-items:center;gap:0.6rem;text-decoration:none">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg, #1d4ed8, #2563eb);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center">
+        <i data-lucide="graduation-cap" style="width:20px;height:20px"></i>
+      </div>
+      <div>
+        <span style="font-weight:800;font-size:1.15rem;color:#0f172a">JokiLaporan<span style="color:#2563eb">.id</span></span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <a href="generate.html" class="btn btn-primary btn-sm" style="font-size:0.85rem">Mulai Buat Laporan</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-container">
+  <a href="index.html" class="back-btn-link">
+    <i data-lucide="arrow-left" style="width:16px;height:16px"></i>
+    <span>Kembali ke Beranda</span>
+  </a>
+
+  <div class="main-card">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.75rem">
+      <div style="width:42px;height:42px;border-radius:12px;background:#fff1f2;color:#e11d48;display:flex;align-items:center;justify-content:center">
+        <i data-lucide="help-circle" style="width:22px;height:22px"></i>
+      </div>
+      <div>
+        <h1 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin:0">Tanya Jawab (FAQ)</h1>
+        <p style="color:#64748b;font-size:0.88rem;margin:0.2rem 0 0">Pertanyaan yang sering diajukan seputar penggunaan platform</p>
+      </div>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="faq-list">
+      <!-- 1 -->
+      <div class="faq-item active">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Apakah saya bisa mencoba secara gratis?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Ya. Anda dapat memilih paket <strong>Basic (Gratis)</strong> untuk menyusun laporan dasar. Anda juga dapat mencoba fitur <strong>Mini Generator</strong> untuk melihat contoh hasil susunan kalimat BAB I secara gratis.
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Berapa lama waktu yang dibutuhkan sampai laporan selesai?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Setelah seluruh data identitas, tempat PKL, dan rincian kegiatan selesai Anda isi, sistem AI akan merangkai dokumen lengkap dalam waktu sekitar <strong>15 hingga 45 detik</strong> saja.
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Berapa kali batas revisi yang didapatkan?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Paket Basic tidak menyediakan revisi via sistem. Paket <strong>Pro</strong> mendapatkan hingga <strong>5x revisi</strong> data laporan, dan paket <strong>Premium AI</strong> mendapatkan hingga <strong>10x revisi</strong> data laporan dan asistensi AI. Anda juga dapat menyunting file DOCX secara bebas di komputer Anda sendiri.
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Bagaimana data dan privasi saya diproses?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Data teks dan foto Anda tersimpan di penyimpanan lokal browser Anda. Apabila Anda menggunakan fitur penyusunan AI pada paket Premium, data teks kegiatan dikirimkan melalui proxy server terenkripsi ke Google Gemini API semata-mata untuk penyusunan tata bahasa. Kami tidak menjual data Anda kepada pihak ketiga.
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Apakah AI yang membuat seluruh isi laporan saya?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Tidak. Fakta kegiatan, tempat PKL, nama pembimbing, dan tanggal pelaksanaan wajib diisi oleh Anda sendiri. AI hanya bertindak sebagai asisten bahasa untuk merapikan kalimat pembuka (Latar Belakang), perumusan tujuan, dan simpulan agar sesuai dengan standar bahasa laporan akademis.
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Apakah laporan ini dijamin pasti langsung diterima guru?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Kami tidak memberikan jaminan mutlak karena setiap sekolah dan guru pembimbing memiliki selera serta format khusus tersendiri. Namun struktur template kami mengikuti panduan umum SMK Indonesia. Dengan tersedianya format DOCX, Anda dapat dengan mudah menyesuaikan bagian kecil jika terdapat koreksi dari guru.
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Bagaimana jika saya menemukan kesalahan ketik setelah download?</span>
+          <i data-lucide="chevron-down" class="faq-icon-arrow" style="width:18px;height:18px"></i>
+        </div>
+        <div class="faq-body">
+          Untuk pengguna paket Pro &amp; Premium, Anda dapat memanfaatkan tombol "Edit Kembali Data" di dashboard/halaman hasil (sesuai kuota revisi), atau langsung mengedit teks yang keliru di dalam dokumen DOCX Word yang telah Anda unduh.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM TASKBAR -->
+<nav class="web-taskbar-nav" id="webTaskbar" aria-label="Taskbar Navigasi">
+  <a href="generate.html" class="taskbar-btn">
+    <i data-lucide="file-plus" style="width:18px;height:18px"></i>
+    <span>Buat Laporan</span>
+  </a>
+  <a href="contoh-laporan.html" class="taskbar-btn">
+    <i data-lucide="file-text" style="width:18px;height:18px"></i>
+    <span>Contoh Laporan</span>
+  </a>
+  <a href="track.html" class="taskbar-btn">
+    <i data-lucide="package-search" style="width:18px;height:18px"></i>
+    <span>Cek Pesanan</span>
+  </a>
+  <a href="privacy.html" class="taskbar-btn">
+    <i data-lucide="shield-check" style="width:18px;height:18px"></i>
+    <span>Kebijakan Privasi</span>
+  </a>
+  <a href="terms.html" class="taskbar-btn">
+    <i data-lucide="file-check-2" style="width:18px;height:18px"></i>
+    <span>Syarat &amp; Ketentuan</span>
+  </a>
+</nav>
+
+<script>
+  function toggleFaq(headerEl) {
+    const item = headerEl.parentElement;
+    item.classList.toggle('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  });
+</script>
+</body>
+</html>

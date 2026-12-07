@@ -1,0 +1,28 @@
+{
+  "name": "web-joki-laporan",
+  "version": "2.0.0",
+  "description": "Platform generator laporan PKL otomatis berbasis AI untuk siswa SMK Indonesia karya Neo Restu Yuano — JokiLaporan.id",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "laporan-pkl",
+    "smk",
+    "generator",
+    "docx",
+    "gemini-ai",
+    "ai-assisted",
+    "neo-restu-yuano"
+  ],
+  "author": "Neo Restu Yuano",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=20.x"
+  },
+  "dependencies": {
+    "docx": "^7.8.2"
+  }
+}

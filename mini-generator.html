@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coba Mini Generator — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="description" content="Coba Mini Generator JokiLaporan.id secara gratis. Uji coba langsung penyusunan BAB I Pendahuluan laporan PKL SMK berbasis AI.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <script src="scripts/packages.js" defer></script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .back-btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .back-btn-link:hover {
+      background: #eff6ff;
+      color: #2563eb;
+      border-color: #bfdbfe;
+    }
+    .main-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.06);
+      padding: 2rem;
+    }
+    .form-label {
+      color: #1e293b !important;
+      font-weight: 700 !important;
+      font-size: 0.88rem !important;
+      margin-bottom: 0.35rem !important;
+      display: block !important;
+    }
+    .form-input, .form-select, .form-textarea {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      font-weight: 600 !important;
+      -webkit-text-fill-color: #0f172a !important;
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+      outline: none;
+    }
+    /* Bottom Taskbar */
+    .web-taskbar-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 999;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.04);
+    }
+    .taskbar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .taskbar-btn:hover {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:0.85rem 1.25rem;position:sticky;top:0;z-index:100">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between">
+    <a href="index.html" style="display:flex;align-items:center;gap:0.6rem;text-decoration:none">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg, #1d4ed8, #2563eb);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center">
+        <i data-lucide="graduation-cap" style="width:20px;height:20px"></i>
+      </div>
+      <div>
+        <span style="font-weight:800;font-size:1.15rem;color:#0f172a">JokiLaporan<span style="color:#2563eb">.id</span></span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <a href="generate.html" class="btn btn-primary btn-sm" style="font-size:0.85rem">Buat Laporan Lengkap</a>
+    </div>
+  </div>
+</header>
+
+<div class="page-container">
+  <a href="index.html" class="back-btn-link">
+    <i data-lucide="arrow-left" style="width:16px;height:16px"></i>
+    <span>Kembali ke Beranda</span>
+  </a>
+
+  <div class="main-card">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
+      <div style="width:42px;height:42px;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center">
+        <i data-lucide="sparkles" style="width:22px;height:22px"></i>
+      </div>
+      <div>
+        <h1 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin:0">Coba Mini Generator</h1>
+        <p style="color:#64748b;font-size:0.88rem;margin:0.2rem 0 0">Live Demo Interaktif Penyusunan BAB I Pendahuluan</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;margin-bottom:1.75rem">
+      <!-- Kolom Kiri: Form Input -->
+      <div>
+        <h2 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:0 0 1rem">Isi Data Ringkas</h2>
+        <div style="display:flex;flex-direction:column;gap:0.9rem">
+          <div>
+            <label class="form-label">Nama Siswa</label>
+            <input type="text" id="mg-nama" class="form-input" value="Ahmad Rizki">
+          </div>
+          <div>
+            <label class="form-label">Nama Sekolah (SMK)</label>
+            <input type="text" id="mg-sekolah" class="form-input" value="SMK Negeri 1 Bandung">
+          </div>
+          <div>
+            <label class="form-label">Kompetensi Keahlian (Jurusan)</label>
+            <select id="mg-jurusan" class="form-select">
+              <option value="Rekayasa Perangkat Lunak (RPL)">Rekayasa Perangkat Lunak (RPL)</option>
+              <option value="Teknik Komputer & Jaringan (TKJ)">Teknik Komputer &amp; Jaringan (TKJ)</option>
+              <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+              <option value="Akuntansi & Keuangan Lembaga (AKL)">Akuntansi &amp; Keuangan (AKL)</option>
+              <option value="Manajemen Perkantoran (MPLB)">Manajemen Perkantoran (MPLB)</option>
+              <option value="Kuliner / Tata Boga">Kuliner / Tata Boga</option>
+              <option value="Teknik Lainnya">Jurusan Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Nama Tempat PKL (Instansi/Perusahaan)</label>
+            <input type="text" id="mg-pt" class="form-input" value="PT. Inovasi Digital Nusantara">
+          </div>
+          <div>
+            <label class="form-label">Kegiatan Utama Selama PKL</label>
+            <textarea id="mg-kegiatan" class="form-textarea" rows="3">Membantu perancangan modul antarmuka aplikasi web dan pengujian sistem.</textarea>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" onclick="generateMiniPreview()" style="font-weight:700">
+            <i data-lucide="play" style="width:16px;height:16px"></i> Rangkai Preview Otomatis
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Lembar Hasil Preview -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h2 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:0">Lembar Hasil (A4 Standar)</h2>
+          <span style="font-size:0.75rem;padding:0.2rem 0.55rem;background:#eff6ff;color:#2563eb;border-radius:6px;font-weight:700">Live Render</span>
+        </div>
+
+        <div id="mini-preview-output" style="background:#ffffff;border:1.5px solid #cbd5e1;padding:1.5rem;border-radius:14px;font-family:'Times New Roman', serif;font-size:0.95rem;line-height:1.75;color:#0f172a;min-height:320px;box-shadow:inset 0 2px 6px rgba(0,0,0,0.02)">
+          <h3 style="text-align:center;margin-bottom:0.75rem;font-weight:bold;font-size:1.1rem">BAB I<br>PENDAHULUAN</h3>
+          <p><strong>1.1 Latar Belakang</strong></p>
+          <p id="mg-out-latar" style="text-indent:1.5rem;text-align:justify;margin-bottom:0.75rem">
+            Praktik Kerja Lapangan (PKL) merupakan program penting bagi siswa <strong>SMK Negeri 1 Bandung</strong> khususnya kompetensi keahlian <strong>Rekayasa Perangkat Lunak (RPL)</strong>. Melalui kegiatan di <strong>PT. Inovasi Digital Nusantara</strong>, siswa secara langsung mengaplikasikan kompetensi kejuruan dalam aktivitas nyata seperti membantu perancangan modul antarmuka aplikasi web dan pengujian sistem.
+          </p>
+          <p><strong>1.2 Tujuan Pelaksanaan</strong></p>
+          <p id="mg-out-tujuan" style="text-indent:1.5rem;text-align:justify;margin:0">
+            Tujuan penulisan laporan ini adalah mendokumentasikan pencapaian kompetensi siswa, melatih penyusunan dokumen kerja akademis yang terstruktur, serta memenuhi prasyarat evaluasi pembelajaran vokasi.
+          </p>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;margin-top:1.25rem">
+          <button type="button" class="btn btn-outline" onclick="copyMiniPreview()" style="flex:1;border-color:#cbd5e1;color:#334155;font-weight:700">
+            <i data-lucide="copy" style="width:16px;height:16px"></i> Salin Teks
+          </button>
+          <button type="button" class="btn btn-primary" onclick="continueToFullGenerator()" style="flex:1.5;font-weight:700">
+            Buat Laporan Penuh &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM TASKBAR -->
+<nav class="web-taskbar-nav" id="webTaskbar" aria-label="Taskbar Navigasi">
+  <a href="generate.html" class="taskbar-btn">
+    <i data-lucide="file-plus" style="width:18px;height:18px"></i>
+    <span>Buat Laporan</span>
+  </a>
+  <a href="contoh-laporan.html" class="taskbar-btn">
+    <i data-lucide="file-text" style="width:18px;height:18px"></i>
+    <span>Contoh Laporan</span>
+  </a>
+  <a href="track.html" class="taskbar-btn">
+    <i data-lucide="package-search" style="width:18px;height:18px"></i>
+    <span>Cek Pesanan</span>
+  </a>
+  <a href="privacy.html" class="taskbar-btn">
+    <i data-lucide="shield-check" style="width:18px;height:18px"></i>
+    <span>Kebijakan Privasi</span>
+  </a>
+  <a href="terms.html" class="taskbar-btn">
+    <i data-lucide="file-check-2" style="width:18px;height:18px"></i>
+    <span>Syarat &amp; Ketentuan</span>
+  </a>
+</nav>
+
+<script>
+  function generateMiniPreview() {
+    const nama = document.getElementById('mg-nama')?.value.trim() || 'Ahmad Rizki';
+    const sekolah = document.getElementById('mg-sekolah')?.value.trim() || 'SMK Negeri 1 Bandung';
+    const jurusan = document.getElementById('mg-jurusan')?.value || 'Rekayasa Perangkat Lunak (RPL)';
+    const pt = document.getElementById('mg-pt')?.value.trim() || 'PT. Inovasi Digital Nusantara';
+    const kegiatan = document.getElementById('mg-kegiatan')?.value.trim() || 'Membantu tugas operasional dan teknis kejuruan.';
+
+    const latarEl = document.getElementById('mg-out-latar');
+    const tujuanEl = document.getElementById('mg-out-tujuan');
+
+    if (latarEl && tujuanEl) {
+      latarEl.innerHTML = `Praktik Kerja Lapangan (PKL) merupakan wahana strategis bagi siswa <strong>${sekolah}</strong>, khususnya kompetensi keahlian <strong>${jurusan}</strong>. Selama menjalankan kegiatan di <strong>${pt}</strong>, siswa atas nama <strong>${nama}</strong> secara nyata mempraktikkan keterampilan melalui serangkaian tugas utama seperti: <em>${kegiatan}</em>. Hal ini selaras dengan tujuan penguatan kompetensi vokasi kejuruan.`;
+
+      tujuanEl.innerHTML = `Tujuan utama dari penulisan laporan ini adalah mendokumentasikan pencapaian kompetensi siswa di <strong>${pt}</strong>, menganalisis keselarasan materi sekolah dengan tuntutan industri, serta melatih kemampuan pelaporan ilmiah secara sistematis.`;
+    }
+  }
+
+  function copyMiniPreview() {
+    const el = document.getElementById('mini-preview-output');
+    if (el) {
+      navigator.clipboard.writeText(el.innerText).then(() => {
+        alert('Teks preview berhasil disalin ke clipboard!');
+      }).catch(() => {
+        alert('Gagal menyalin teks.');
+      });
+    }
+  }
+
+  function continueToFullGenerator() {
+    window.location.href = 'generate.html';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  });
+</script>
+</body>
+</html>

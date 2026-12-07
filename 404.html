@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404: Halaman Tidak Ditemukan — JokiLaporan.id</title>
+  <meta name="description" content="Maaf, halaman yang kamu cari tidak ditemukan di JokiLaporan.id. Silakan kembali ke beranda atau buat laporan PKL baru.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    .error-page-wrapper {
+      min-height: calc(100vh - 160px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .error-card {
+      max-width: 580px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-2xl);
+      padding: 3rem 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .error-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .error-code {
+      font-size: clamp(4.5rem, 12vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .error-title {
+      font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+    .error-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .helpful-links {
+      border-top: 1px solid var(--border-primary);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .helpful-links a {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color var(--transition-fast);
+    }
+    .helpful-links a:hover {
+      color: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="/index.html" class="navbar-logo">
+        <div class="logo-icon"><i data-lucide="file-text"></i></div>
+        <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
+      </a>
+
+      <button class="nav-mobile-toggle" aria-label="Buka Menu" onclick="APP.toggleMobileNav()">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <ul class="navbar-links">
+        <li><a href="/index.html">Beranda</a></li>
+        <li><a href="/contoh-laporan.html">Contoh Laporan</a></li>
+        <li><a href="/index.html#pricing">Harga</a></li>
+        <li><a href="/dashboard.html">Dashboard</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <a href="/generate.html" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Buat Laporan</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN 404 CONTENT -->
+<main class="error-page-wrapper">
+  <div class="error-card">
+    <div class="error-code">404</div>
+    <div class="error-badge">
+      <i data-lucide="alert-triangle" style="width:14px;height:14px"></i>
+      Halaman Tidak Ditemukan
+    </div>
+    
+    <h1 class="error-title">Nyasar di Luar Panduan PKL?</h1>
+    <p class="error-desc">
+      Halaman yang kamu cari mungkin salah ketik, telah dipindahkan, atau belum diterbitkan. Jangan khawatir, kamu bisa kembali ke jalur laporan yang benar!
+    </p>
+
+    <div class="error-actions">
+      <a href="/index.html" class="btn btn-primary btn-lg">
+        <i data-lucide="home"></i> Kembali ke Beranda
+      </a>
+      <a href="/generate.html" class="btn btn-outline btn-lg">
+        <i data-lucide="file-plus"></i> Mulai Buat Laporan
+      </a>
+    </div>
+
+    <div class="helpful-links">
+      <a href="/dashboard.html"><i data-lucide="layout-dashboard" style="width:14px;height:14px"></i> Dashboard Siswa</a>
+      <a href="/contoh-laporan.html"><i data-lucide="book-open" style="width:14px;height:14px"></i> Contoh Laporan</a>
+      <a href="https://wa.me/6287758175436" target="_blank" rel="noopener"><i data-lucide="message-circle" style="width:14px;height:14px"></i> Bantuan WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border-primary);padding:2rem 0;text-align:center;color:var(--text-muted);font-size:0.82rem">
+  <div class="container">
+    <p>© <span id="footer-year"></span> JokiLaporan.id — Platform Penyusunan Laporan PKL Berbantuan AI</p>
+  </div>
+</footer>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    APP.setupNavbar();
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  });
+</script>
+</body>
+</html>
+

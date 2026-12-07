@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Sekolah — Admin JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/admin/admin-theme.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" style="position:sticky;z-index:100;border-bottom:1px solid var(--border-primary)">
+  <div class="container" style="max-width:100%">
+    <div class="navbar-inner">
+      <a href="/admin/index.html" class="brand-group-nav">
+        <div class="brand-icon-box">
+          <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+          <span class="brand-tagline">Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions" style="display:flex;align-items:center;gap:1rem">
+        <span class="badge badge-primary">Mode Admin</span>
+        <a href="/index.html" class="btn btn-ghost btn-sm" target="_blank"><i data-lucide="external-link"></i> Ke Website</a>
+        <button onclick="APP.logout()" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Menu Utama</div>
+    <a href="/admin/index.html" class="admin-nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="/admin/schools.html" class="admin-nav-item active"><i data-lucide="school"></i> Data Sekolah &amp; Jurusan</a>
+    <a href="/admin/templates.html" class="admin-nav-item"><i data-lucide="layout-template"></i> Engine Template</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Penjualan &amp; User</div>
+    <a href="/admin/payments.html" class="admin-nav-item"><i data-lucide="check-circle-2"></i> Konfirmasi Pembayaran <span class="nav-badge" id="sidebar-pending-count" style="display:none">0</span></a>
+    <a href="/admin/plans.html" class="admin-nav-item"><i data-lucide="credit-card"></i> Paket &amp; Harga</a>
+    <a href="/admin/users.html" class="admin-nav-item"><i data-lucide="users"></i> Pengguna</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Sistem</div>
+    <a href="#" class="admin-nav-item" onclick="event.preventDefault(); resetDb()" style="background:#ef4444 !important;color:#ffffff !important;border:1px solid #dc2626 !important;font-weight:700;box-shadow:0 2px 8px rgba(239,68,68,0.3)"><i data-lucide="refresh-cw" style="color:#ffffff"></i> Reset Database</a>
+  </aside>
+  
+  <!-- CONTENT -->
+  <main class="admin-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">Kelola Data Sekolah</h1>
+        <p style="color:var(--text-secondary)">Tambahkan sekolah dan jurusan agar muncul di opsi pilihan siswa</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="openModal('modalSchool')"><i data-lucide="plus"></i> Tambah Sekolah</button>
+      </div>
+    </div>
+    
+    <div class="card" style="margin-bottom:2rem">
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Sekolah</th>
+              <th>Kota / Provinsi</th>
+              <th>Jumlah Jurusan</th>
+              <th>Status</th>
+              <th style="text-align:right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="school-list">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JURUSAN SECTION -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <div>
+        <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:0.25rem">Data Jurusan</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Daftar kompetensi keahlian per sekolah</p>
+      </div>
+      <div style="display:flex;gap:1rem">
+        <select id="filter-school" class="form-select" onchange="loadDepartments()" style="width:200px">
+          <option value="">Semua Sekolah</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalDept')"><i data-lucide="plus"></i> Tambah Jurusan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nama Jurusan</th>
+              <th>Singkatan</th>
+              <th>Sekolah Terkait</th>
+              <th>Template Laporan</th>
+              <th style="text-align:right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dept-list">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Modal School -->
+<div class="modal-overlay" id="modalSchool">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="school"></i> Form Sekolah</h3>
+      <button class="modal-close" onclick="closeModal('modalSchool')">×</button>
+    </div>
+    <form onsubmit="saveSchool(event)">
+      <input type="hidden" id="sch-id">
+      
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nama Sekolah *</label>
+        <input type="text" id="sch-name" class="form-input" placeholder="Contoh: SMKN 1 Wonogiri" required>
+      </div>
+      
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group">
+          <label class="form-label">Kota / Kabupaten *</label>
+          <input type="text" id="sch-city" class="form-input" placeholder="Wonogiri" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Provinsi *</label>
+          <input type="text" id="sch-province" class="form-input" placeholder="Jawa Tengah" required>
+        </div>
+      </div>
+      
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Alamat Lengkap</label>
+        <textarea id="sch-address" class="form-input" rows="2" placeholder="Jl. Raya..."></textarea>
+      </div>
+
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+          <input type="checkbox" id="sch-active" checked>
+          <span>Aktif (Dapat dipilih oleh siswa)</span>
+        </label>
+      </div>
+      
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalSchool')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Dept -->
+<div class="modal-overlay" id="modalDept">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="book-open"></i> Form Jurusan</h3>
+      <button class="modal-close" onclick="closeModal('modalDept')">×</button>
+    </div>
+    <form onsubmit="saveDept(event)">
+      <input type="hidden" id="dep-id">
+      
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Pilih Sekolah *</label>
+        <select id="dep-school" class="form-select" required></select>
+      </div>
+      
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group">
+          <label class="form-label">Nama Jurusan *</label>
+          <input type="text" id="dep-name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Singkatan *</label>
+          <input type="text" id="dep-short" class="form-input" placeholder="Misal: TKJ" required>
+        </div>
+      </div>
+      
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Pilih Template Laporan *</label>
+        <select id="dep-template" class="form-select" required></select>
+        <div class="form-hint">Template menentukan format pertanyaan di wizard</div>
+      </div>
+      
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalDept')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script src="/scripts/db.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!APP.requireAdmin()) return;
+  
+  loadSchools();
+  loadDepartments();
+  populateDropdowns();
+  updateSidebarPendingBadge();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+function updateSidebarPendingBadge() {
+  const payOrders = APP.storage.get('joki_payment_orders') || [];
+  const pending = payOrders.filter(o => o.status === 'pending').length;
+  const badge = document.getElementById('sidebar-pending-count');
+  if (badge) {
+    badge.textContent = pending;
+    badge.style.display = pending > 0 ? 'inline-block' : 'none';
+  }
+}
+
+function loadSchools() {
+  const schools = DB.schools.getAll();
+  const depts = DB.departments.getAll();
+  
+  const tbody = document.getElementById('school-list');
+  tbody.innerHTML = schools.map(s => {
+    const deptCount = depts.filter(d => d.schoolId === s.id).length;
+    return `
+    <tr>
+      <td style="font-family:monospace;font-size:0.8rem">${s.id}</td>
+      <td style="font-weight:600">${s.name}</td>
+      <td>${s.city}, ${s.province}</td>
+      <td>${deptCount} Jurusan</td>
+      <td><span class="badge ${s.active ? 'badge-success' : 'badge-neutral'}">${s.active ? 'Aktif' : 'Nonaktif'}</span></td>
+      <td style="text-align:right">
+        <button class="btn btn-ghost btn-sm" onclick="editSchool('${s.id}')"><i data-lucide="edit"></i> Edit</button>
+        ${s.id !== 'sch_custom' ? `<button class="btn btn-ghost btn-sm" onclick="deleteSchool('${s.id}')" style="color:#fca5a5"><i data-lucide="trash-2"></i></button>` : ''}
+      </td>
+    </tr>
+  `}).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function loadDepartments() {
+  const filterId = document.getElementById('filter-school').value;
+  let depts = DB.departments.getAll();
+  
+  if (filterId) {
+    depts = depts.filter(d => d.schoolId === filterId);
+  }
+  
+  const schools = DB.schools.getAll();
+  
+  const tbody = document.getElementById('dept-list');
+  tbody.innerHTML = depts.map(d => {
+    const school = schools.find(s => s.id === d.schoolId);
+    const schName = school ? school.name : '-';
+    return `
+    <tr>
+      <td style="font-weight:600">${d.name}</td>
+      <td><span class="badge badge-neutral">${d.shortName}</span></td>
+      <td>${schName}</td>
+      <td style="font-family:monospace;font-size:0.8rem">${d.templateId}</td>
+      <td style="text-align:right">
+        <button class="btn btn-ghost btn-sm" onclick="editDept('${d.id}')"><i data-lucide="edit"></i> Edit</button>
+        ${d.id !== 'dep_generic' ? `<button class="btn btn-ghost btn-sm" onclick="deleteDept('${d.id}')" style="color:#fca5a5"><i data-lucide="trash-2"></i></button>` : ''}
+      </td>
+    </tr>
+  `}).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function populateDropdowns() {
+  const schools = DB.schools.getAll().filter(s => s.id !== 'sch_custom');
+  const tpls = DB.templates.getAll();
+  
+  // School filter & dept modal select
+  const filterEl = document.getElementById('filter-school');
+  const depSchEl = document.getElementById('dep-school');
+  
+  filterEl.innerHTML = '<option value="">Semua Sekolah</option>' + 
+    schools.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    
+  depSchEl.innerHTML = schools.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  
+  // Template select
+  document.getElementById('dep-template').innerHTML = 
+    tpls.map(t => `<option value="${t.id}">${t.name} (${t.departmentType})</option>`).join('');
+}
+
+// School CRUD
+function editSchool(id) {
+  const s = DB.schools.getById(id);
+  if (!s) return;
+  
+  document.getElementById('sch-id').value = s.id;
+  document.getElementById('sch-name').value = s.name;
+  document.getElementById('sch-city').value = s.city;
+  document.getElementById('sch-province').value = s.province;
+  document.getElementById('sch-address').value = s.address || '';
+  document.getElementById('sch-active').checked = s.active !== false;
+  
+  openModal('modalSchool');
+}
+
+function saveSchool(e) {
+  e.preventDefault();
+  const id = document.getElementById('sch-id').value;
+  const data = {
+    name: document.getElementById('sch-name').value,
+    city: document.getElementById('sch-city').value,
+    province: document.getElementById('sch-province').value,
+    address: document.getElementById('sch-address').value,
+    active: document.getElementById('sch-active').checked
+  };
+  
+  if (id) {
+    DB.schools.update(id, data);
+    APP.notify('Sekolah berhasil diperbarui', 'success');
+  } else {
+    data.id = 'sch_' + Date.now().toString(36);
+    DB.schools.create(data);
+    APP.notify('Sekolah berhasil ditambahkan', 'success');
+  }
+  
+  closeModal('modalSchool');
+  document.getElementById('sch-id').value = '';
+  loadSchools();
+  populateDropdowns();
+}
+
+function deleteSchool(id) {
+  APP.confirm('Hapus sekolah ini? Jurusan terkait juga mungkin terpengaruh.', () => {
+    DB.schools.delete(id);
+    APP.notify('Sekolah berhasil dihapus', 'success');
+    loadSchools();
+    loadDepartments();
+    populateDropdowns();
+  });
+}
+
+// Dept CRUD
+function editDept(id) {
+  const d = DB.departments.getById(id);
+  if (!d) return;
+  
+  document.getElementById('dep-id').value = d.id;
+  document.getElementById('dep-school').value = d.schoolId;
+  document.getElementById('dep-name').value = d.name;
+  document.getElementById('dep-short').value = d.shortName;
+  document.getElementById('dep-template').value = d.templateId;
+  
+  openModal('modalDept');
+}
+
+function saveDept(e) {
+  e.preventDefault();
+  const id = document.getElementById('dep-id').value;
+  const data = {
+    schoolId: document.getElementById('dep-school').value,
+    name: document.getElementById('dep-name').value,
+    shortName: document.getElementById('dep-short').value,
+    templateId: document.getElementById('dep-template').value
+  };
+  
+  if (id) {
+    DB.departments.update(id, data);
+    APP.notify('Jurusan berhasil diperbarui', 'success');
+  } else {
+    data.id = 'dep_' + Date.now().toString(36);
+    DB.departments.create(data);
+    APP.notify('Jurusan berhasil ditambahkan', 'success');
+  }
+  
+  closeModal('modalDept');
+  document.getElementById('dep-id').value = '';
+  loadDepartments();
+  loadSchools();
+}
+
+function deleteDept(id) {
+  APP.confirm('Hapus jurusan ini?', () => {
+    DB.departments.delete(id);
+    APP.notify('Jurusan berhasil dihapus', 'success');
+    loadDepartments();
+    loadSchools();
+  });
+}
+</script>
+</body>
+</html>
+

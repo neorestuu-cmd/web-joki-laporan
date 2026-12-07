@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --ui-bg: #f8fafc;
+      --ui-card: #ffffff;
+      --ui-border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --primary-light: #2563eb;
+      --border-primary: #e2e8f0;
+      --border: #e2e8f0;
+      --bg-card: #ffffff;
+      --bg-glass: #eff6ff;
+    }
+
+    html, body {
+      background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .brand-group-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .brand-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .nav-profile-trigger {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    .nav-profile-menu {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    .nav-profile-name {
+      color: #0f172a !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .nav-profile-logout {
+      color: #334155 !important;
+    }
+
+    .nav-profile-logout:hover {
+      background: #f8fafc !important;
+    }
+
+    .admin-sidebar,
+    .admin-nav {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    .admin-nav-item {
+      color: #475569 !important;
+      border-radius: 10px !important;
+    }
+
+    .admin-nav-item:hover {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+
+    .admin-nav-item.active {
+      background: #eff6ff !important;
+      color: #2563eb !important;
+      font-weight: 700 !important;
+    }
+
+    .card,
+    .stat-card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+      color: #334155 !important;
+    }
+
+    h1, h2, h3, h4, .stat-value, .stat-card-value {
+      color: #0f172a !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    .stat-card-value, .stat-value {
+      font-weight: 800 !important;
+      font-variant-numeric: tabular-nums !important;
+      letter-spacing: -0.02em !important;
+    }
+
+    .text-muted, .stat-label {
+      color: #475569 !important;
+    }
+
+    .form-input, select.form-input, textarea.form-input {
+      background: #f8fafc !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    .form-input:focus, select.form-input:focus, textarea.form-input:focus {
+      background: #ffffff !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    }
+
+    #feedback-section select option,
+    select.form-input option {
+      color: #000000 !important;
+      background-color: #ffffff !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    }
+
+    .btn-outline {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    .btn-ghost {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    .badge-primary {
+      background: #eff6ff !important;
+      color: #2563eb !important;
+      border: 1px solid #bfdbfe !important;
+    }
+
+    .badge-neutral {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    table {
+      border-collapse: collapse !important;
+      width: max-content !important;
+      min-width: 100% !important;
+    }
+
+    table th {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 0.65rem 0.75rem !important;
+    }
+
+    table td {
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 0.65rem 0.75rem !important;
+    }
+
+    #audit-section {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      border: 1.5px solid #3b82f6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px -8px rgba(37, 99, 235, 0.4) !important;
+    }
+
+    #audit-section h3,
+    #audit-section h3 i {
+      color: #ffffff !important;
+    }
+
+    #audit-section > div:first-child p {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    #audit-section .form-input,
+    #audit-section select.form-input {
+      background: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      color: #0f172a !important;
+    }
+
+    #audit-section .btn-outline {
+      background: #ffffff !important;
+      color: #1d4ed8 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+
+    #audit-summary .badge {
+      font-weight: 700 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    #audit-summary .badge-neutral {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    #audit-list {
+      background: #ffffff !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #334155 !important;
+    }
+
+    #system-health-bar {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      border: 1.5px solid #3b82f6 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35) !important;
+    }
+
+    #system-health-bar .badge {
+      font-weight: 700 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    #system-health-bar .badge-success {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border: 1px solid #86efac !important;
+    }
+
+    #system-health-bar .badge-warning {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border: 1px solid #fde68a !important;
+    }
+
+    #system-health-bar .badge-danger {
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+      border: 1px solid #fca5a5 !important;
+    }
+
+    #system-health-bar .badge-neutral {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    #system-health-bar .btn-outline {
+      background: #ffffff !important;
+      color: #1d4ed8 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+
+    /* 1. Buat Akun Super Admin / Admin Baru (Ungu) */
+    #superadmin-section {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+      border: 1.5px solid #8b5cf6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px -8px rgba(124, 58, 237, 0.4) !important;
+    }
+    #superadmin-section h3,
+    #superadmin-section h3 i,
+    #superadmin-section label,
+    #superadmin-section strong {
+      color: #ffffff !important;
+    }
+    #superadmin-section > div:first-child p {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+    #superadmin-section .badge {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+    #superadmin-section .form-input,
+    #superadmin-section select.form-input {
+      background: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      color: #0f172a !important;
+    }
+    #superadmin-section #sa-submit-btn {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    #superadmin-section #admin-roster-list {
+      background: #ffffff !important;
+      border-radius: 12px !important;
+      padding: 0.5rem !important;
+      color: #334155 !important;
+    }
+
+    /* 2. Transaksi & Pembayaran Terbaru (Hijau) */
+    .panel-transactions {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      border: 1.5px solid #34d399 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px -8px rgba(16, 185, 129, 0.38) !important;
+    }
+    .panel-transactions h3,
+    .panel-transactions h3 i {
+      color: #ffffff !important;
+    }
+    .panel-transactions .btn-primary,
+    .panel-transactions .btn-outline {
+      background: #ffffff !important;
+      color: #047857 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+    }
+    .panel-transactions > div:last-child {
+      background: #ffffff !important;
+      border-radius: 12px !important;
+      color: #334155 !important;
+      width: 100% !important;
+      overflow-x: auto !important;
+    }
+    .panel-transactions .data-table th,
+    .panel-transactions .data-table td {
+      padding: 0.5rem 0.55rem !important;
+      font-size: 0.78rem !important;
+      white-space: nowrap;
+    }
+
+    /* 3. Ringkasan Sistem & Keamanan (Biru Tua) */
+    .panel-system-summary {
+      background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+      border: 1.5px solid #3b82f6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px -8px rgba(30, 58, 138, 0.45) !important;
+    }
+    .panel-system-summary h3,
+    .panel-system-summary h3 i {
+      color: #ffffff !important;
+    }
+    .panel-system-summary .btn-outline {
+      background: #ffffff !important;
+      color: #1e3a8a !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+    .panel-system-summary #db-stats li {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-radius: 10px !important;
+      padding: 0.65rem 0.85rem !important;
+      color: #ffffff !important;
+    }
+    .panel-system-summary #db-stats li span:not(.badge),
+    .panel-system-summary #db-stats li strong {
+      color: #ffffff !important;
+    }
+    .panel-system-summary #db-stats li .badge {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    .panel-system-summary #db-stats li .badge-danger {
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+    .panel-system-summary #db-stats li .badge-success {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+    }
+
+    /* 4. Pool API Key Gemini (Ungu Gradasi Biru) */
+    #ai-pool-section {
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%) !important;
+      border: 1.5px solid #818cf8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 14px 32px -8px rgba(99, 102, 241, 0.45) !important;
+    }
+    #ai-pool-section > div:first-child h3 {
+      color: #ffffff !important;
+    }
+    #ai-pool-section > div:first-child p {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    #ai-pool-section > div:not(:first-child) {
+      color: #334155 !important;
+    }
+    #ai-pool-section > div:not(:first-child) h4,
+    #ai-pool-section > div:not(:first-child) label,
+    #ai-pool-section > div:not(:first-child) strong {
+      color: #0f172a !important;
+    }
+    #ai-pool-section > div:not(:first-child) p,
+    #ai-pool-section > div:not(:first-child) li,
+    #ai-pool-section > div:not(:first-child) span:not(.badge) {
+      color: #334155 !important;
+    }
+    #ai-pool-section > div:not(:first-child) .text-muted {
+      color: #475569 !important;
+    }
+    #ai-pool-section > div:not(:first-child) code {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    #ai-pool-section .form-input {
+      background: #f8fafc !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    #ai-pool-section .btn-outline,
+    #ai-pool-section #admin-ai-badge {
+      background: #ffffff !important;
+      color: #1d4ed8 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+    #ai-pool-section .btn-primary {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    #ai-pool-section #gemini-pool-list {
+      background: #ffffff !important;
+      border-radius: 12px !important;
+      padding: 0.75rem !important;
+      color: #334155 !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (Admin) -->
+<nav class="navbar" style="position:sticky;z-index:100;border-bottom:1px solid var(--border-primary)">
+  <div class="container" style="max-width:100%">
+    <div class="navbar-inner">
+      <a href="/admin/index.html" class="brand-group-nav">
+        <div class="brand-icon-box">
+          <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+          <span class="brand-tagline">Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions" style="display:flex;align-items:center;gap:1rem">
+        <span class="badge badge-primary">Mode Admin</span>
+        <a href="/index.html" class="btn btn-ghost btn-sm" target="_blank"><i data-lucide="external-link"></i> Ke Website</a>
+        <button onclick="APP.logout()" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Menu Utama</div>
+    <a href="/admin/index.html" class="admin-nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="/admin/schools.html" class="admin-nav-item"><i data-lucide="school"></i> Data Sekolah &amp; Jurusan</a>
+    <a href="/admin/templates.html" class="admin-nav-item"><i data-lucide="layout-template"></i> Engine Template</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Penjualan &amp; User</div>
+    <a href="/admin/payments.html" class="admin-nav-item"><i data-lucide="check-circle-2"></i> Konfirmasi Pembayaran <span class="nav-badge" id="sidebar-pending-count" style="display:none">0</span></a>
+    <a href="/admin/plans.html" class="admin-nav-item"><i data-lucide="credit-card"></i> Paket &amp; Harga</a>
+    <a href="/admin/users.html" class="admin-nav-item"><i data-lucide="users"></i> Pengguna</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Keamanan &amp; Sistem</div>
+    <a href="#audit-section" class="admin-nav-item" onclick="loadAuditLogs()"><i data-lucide="shield-alert"></i> Pantau Aktivitas Client <span class="nav-badge" id="sidebar-fraud-count" style="display:none;background:#ef4444">0</span></a>
+    <a href="#superadmin-section" class="admin-nav-item"><i data-lucide="user-plus"></i> Buat Super Admin</a>
+    <a href="#feedback-section" class="admin-nav-item" onclick="loadFeedback()"><i data-lucide="message-circle"></i> Feedback Pengguna</a>
+    <a href="#" class="admin-nav-item" onclick="event.preventDefault(); resetDb()" style="background:#ef4444 !important;color:#ffffff !important;border:1px solid #dc2626 !important;font-weight:700;box-shadow:0 2px 8px rgba(239,68,68,0.3)"><i data-lucide="refresh-cw" style="color:#ffffff"></i> Reset Database</a>
+  </aside>
+
+  
+  <!-- CONTENT -->
+  <main class="admin-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h1 style="font-size:1.75rem;font-weight:800;margin-bottom:0.25rem">Dashboard Admin</h1>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Pusat kendali sistem, pemantauan aktivitas client, dan anti-kecurangan JokiLaporan.id</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap">
+        <a href="#superadmin-section" class="btn btn-primary btn-sm"><i data-lucide="shield-plus" style="width:14px;height:14px"></i> + Super Admin</a>
+        <a href="/admin/users.html" class="btn btn-outline btn-sm"><i data-lucide="users" style="width:14px;height:14px"></i> Kelola User &amp; Blokir</a>
+        <span class="text-muted" style="font-size:0.78rem">Diperbarui: <span id="current-time"></span></span>
+      </div>
+    </div>
+    
+    <!-- SYSTEM HEALTH BAR -->
+    <div id="system-health-bar" style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.25rem;padding:0.75rem 1rem;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid var(--border-primary);align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center">
+        <span id="health-server" class="badge badge-neutral">Server: Memeriksa...</span>
+        <span id="health-db" class="badge badge-neutral">Supabase DB: Memeriksa...</span>
+        <span id="health-ai" class="badge badge-neutral">Gemini AI: Memeriksa...</span>
+        <a href="/admin/payments.html" id="health-pending-pay" class="badge badge-warning" style="text-decoration:none;display:none">⏳ 0 Pembayaran Pending</a>
+        <a href="/admin/users.html" id="health-blocked" class="badge badge-danger" style="text-decoration:none;display:none">⛔ 0 Diblokir</a>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllDashboard()" style="font-size:0.76rem;padding:0.3rem 0.65rem">
+        <i data-lucide="refresh-cw" style="width:13px;height:13px"></i> Refresh Semua Data
+      </button>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid-4" style="margin-bottom:1.75rem">
+      <div class="stat-card">
+        <div class="stat-card-label">Total Pengguna</div>
+        <div class="stat-card-value" id="stat-users">0</div>
+        <div class="stat-card-change" style="color:var(--text-muted);font-size:0.75rem" id="stat-users-sub"><i data-lucide="users" style="width:12px;height:12px;display:inline"></i> Memuat data Supabase...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Laporan &amp; Order</div>
+        <div class="stat-card-value" id="stat-reports">0</div>
+        <div class="stat-card-change" style="color:var(--text-muted);font-size:0.75rem" id="stat-reports-sub">0 PKL • 0 PKWU</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Pendapatan</div>
+        <div class="stat-card-value" id="stat-revenue">Rp 0</div>
+        <div class="stat-card-change" style="color:#4ade80;font-size:0.75rem" id="stat-revenue-sub">0 transaksi tercatat</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer" onclick="document.getElementById('audit-section')?.scrollIntoView({behavior:'smooth'})">
+        <div class="stat-card-label">Peringatan Kecurangan</div>
+        <div class="stat-card-value" id="stat-fraud-alerts" style="color:#f87171">0</div>
+        <div class="stat-card-change" style="color:var(--text-muted);font-size:0.75rem" id="stat-security-sub"><span id="stat-schools">0</span> Sekolah • <span id="stat-depts-count">0</span> Jurusan</div>
+      </div>
+    </div>
+
+    <!-- CLIENT ACTIVITY & ANTI-FRAUD MONITORING -->
+    <div class="card" id="audit-section" style="margin-bottom:1.75rem;border:1px solid rgba(239,68,68,0.28)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem">
+        <div>
+          <h3 style="font-size:1.1rem;margin:0;display:flex;align-items:center;gap:0.5rem">
+            <i data-lucide="shield-alert" style="color:#f87171"></i> Monitoring Aktivitas Client &amp; Anti-Kecurangan
+          </h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.2rem 0 0">Pantau login, ekspor dokumen, penggunaan AI, percobaan bypass paket/kuota, dan pemblokiran secara real-time.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+          <input type="text" id="audit-search" class="form-input" placeholder="Cari email, IP, atau aktivitas..." style="font-size:0.8rem;padding:0.35rem 0.65rem;width:210px" oninput="renderAuditLogs()">
+          <select id="audit-filter-severity" class="form-input" style="font-size:0.8rem;padding:0.35rem 0.5rem;width:auto" onchange="renderAuditLogs()">
+            <option value="">Semua Level</option>
+            <option value="danger">🚨 Mencurigakan</option>
+            <option value="warning">⚠️ Peringatan</option>
+            <option value="info">ℹ️ Normal</option>
+          </select>
+          <select id="audit-filter-category" class="form-input" style="font-size:0.8rem;padding:0.35rem 0.5rem;width:auto" onchange="renderAuditLogs()">
+            <option value="">Semua Kategori</option>
+            <option value="security">Keamanan</option>
+            <option value="export">Ekspor PDF/DOCX</option>
+            <option value="ai">AI</option>
+            <option value="auth">Auth / Login</option>
+            <option value="payment">Pembayaran</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()" style="font-size:0.78rem">
+            <i data-lucide="refresh-cw" style="width:13px;height:13px"></i> Refresh
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="exportAuditCSV()" style="font-size:0.78rem">
+            <i data-lucide="download" style="width:13px;height:13px"></i> CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="audit-summary" style="display:flex;gap:0.65rem;margin-bottom:1rem;flex-wrap:wrap"></div>
+
+      <div id="audit-list" style="max-height:400px;overflow:auto">
+        <div class="text-center text-muted" style="padding:2rem">Memuat log aktivitas client...</div>
+      </div>
+    </div>
+
+    <!-- SUPER ADMIN CREATION CARD -->
+    <div class="card" id="superadmin-section" style="margin-bottom:1.75rem;border:1px solid rgba(168,85,247,0.35);background:linear-gradient(135deg, rgba(88,28,135,0.14), rgba(30,41,59,0.25))">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+        <div>
+          <h3 style="font-size:1.1rem;margin:0;display:flex;align-items:center;gap:0.5rem">
+            <i data-lucide="shield-check" style="color:#c084fc"></i> Buat Akun Super Admin / Admin Baru
+          </h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin:0.2rem 0 0">Akun yang dibuat langsung terverifikasi (email confirmed) dan memiliki akses penuh ke seluruh Admin Dashboard.</p>
+        </div>
+        <span class="badge" style="background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(168,85,247,0.4)">Hak Akses Tertinggi</span>
+      </div>
+
+      <form id="create-superadmin-form" onsubmit="handleCreateSuperAdmin(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.85rem;align-items:end">
+        <div class="form-group" style="margin:0">
+          <label class="form-label" style="font-size:0.78rem">Nama Lengkap</label>
+          <input type="text" id="sa-name" class="form-input" placeholder="Contoh: Admin Utama" required>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label" style="font-size:0.78rem">Email</label>
+          <input type="email" id="sa-email" class="form-input" placeholder="superadmin@jokilaporan.id" required>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label" style="font-size:0.78rem">Password (min. 8 karakter)</label>
+          <input type="password" id="sa-password" class="form-input" placeholder="Minimal 8 karakter" minlength="8" required>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label" style="font-size:0.78rem">Role</label>
+          <select id="sa-role" class="form-input">
+            <option value="superadmin">Super Admin</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" id="sa-submit-btn" class="btn btn-primary" style="width:100%;background:#7c3aed;border-color:#7c3aed">
+            <i data-lucide="user-plus" style="width:15px;height:15px"></i> Buat Akun
+          </button>
+        </div>
+      </form>
+      <div id="sa-result-msg" style="margin-top:0.85rem;font-size:0.82rem"></div>
+
+      <!-- DAFTAR ADMIN & SUPER ADMIN AKTIF -->
+      <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.65rem">
+          <strong style="font-size:0.88rem;color:#e2e8f0">Daftar Akun Admin &amp; Super Admin Terdaftar</strong>
+          <span id="admin-roster-count" class="badge badge-neutral" style="font-size:0.74rem">0 akun</span>
+        </div>
+        <div id="admin-roster-list" style="overflow-x:auto">
+          <div class="text-muted" style="font-size:0.8rem">Memuat daftar administrator...</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- DATA GRIDS -->
+    <div class="grid-2">
+      <div class="card panel-transactions">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+          <h3 style="font-size:1.1rem;margin:0;display:flex;align-items:center;gap:0.5rem"><i data-lucide="file-text"></i> Transaksi &amp; Pembayaran Terbaru</h3>
+          <div style="display:flex;gap:0.45rem">
+            <a href="/admin/payments.html" class="btn btn-primary btn-sm" style="font-size:0.75rem;padding:0.3rem 0.65rem">Verifikasi Bayar</a>
+            <button class="btn btn-outline btn-sm" onclick="exportOrdersToCSV()" style="font-size:0.75rem;padding:0.3rem 0.65rem">
+              <i data-lucide="download" style="width:13px;height:13px"></i> CSV
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Order</th>
+                <th>Client &amp; Paket</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="card panel-system-summary">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+          <h3 style="font-size:1.1rem;margin:0;display:flex;align-items:center;gap:0.5rem"><i data-lucide="database"></i> Ringkasan Sistem &amp; Keamanan</h3>
+          <a href="/admin/users.html" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:0.3rem 0.65rem">Kelola Blokir →</a>
+        </div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin:0;padding:0" id="db-stats">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- AI CONFIGURATION CARD (DYNAMIC API KEY POOL) -->
+    <div class="card" id="ai-pool-section" style="margin-top:2rem;background:linear-gradient(135deg, rgba(37,99,235,0.12), rgba(2,132,199,0.06));border:1px solid rgba(56,189,248,0.35)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:1rem">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(37,99,235,0.25);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:1.2rem">
+            ✨
+          </div>
+          <div>
+            <h3 style="font-size:1.1rem;font-weight:700;margin:0">Pool API Key Gemini (Hot-Swap Tanpa Coding Ulang)</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin:2px 0 0">Tambahkan atau ganti API Key Gemini langsung dari dashboard. Semua endpoint AI otomatis merotasi key yang aktif.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+          <span id="admin-ai-badge" class="badge badge-neutral">Memuat...</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadGeminiKeyPool()"><i data-lucide="refresh-cw"></i> Muat Ulang</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;gap:1.5rem;margin-bottom:1.25rem">
+        <form onsubmit="addGeminiPoolKey(event)" style="background:var(--bg-glass);padding:1rem;border-radius:var(--radius-md);border:1px solid var(--border)">
+          <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <span>Tambah Gemini API Key Baru</span>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--primary-light);font-size:0.75rem;text-decoration:underline">Dapatkan Key di Google AI Studio →</a>
+          </div>
+          <div class="form-group" style="margin-bottom:0.65rem">
+            <label class="form-label" style="font-size:0.78rem">Label Key (Opsional)</label>
+            <input type="text" id="pool-key-label" class="form-input" placeholder="Contoh: Key Cadangan 1 / Akun Gmail 2" maxlength="60">
+          </div>
+          <div class="form-group" style="margin-bottom:0.65rem">
+            <label class="form-label" style="font-size:0.78rem">Gemini API Key</label>
+            <input type="password" id="pool-key-value" class="form-input" placeholder="AIzaSy..." required style="font-family:monospace">
+          </div>
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.85rem;cursor:pointer">
+            <input type="checkbox" id="pool-key-test" checked>
+            <span>Tes koneksi ke Google Gemini sebelum menyimpan</span>
+          </label>
+          <div style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap">
+            <button type="submit" id="btn-add-pool-key" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Tambah ke Pool</button>
+            <span id="admin-ai-test-result" style="font-size:0.8rem"></span>
+          </div>
+        </form>
+
+        <div style="background:var(--bg-glass);padding:1rem;border-radius:var(--radius-md);font-size:0.8rem;line-height:1.6;color:var(--text-secondary);border:1px solid var(--border)">
+          <strong style="color:var(--text-primary)">📌 Cara Kerja Rotasi Multi-Key:</strong>
+          <ul style="padding-left:1.2rem;margin-top:0.5rem;margin-bottom:0">
+            <li><strong>Server Env + Pool Dashboard:</strong> Backend menggabungkan key dari <code>.env</code> server dengan seluruh key berstatus <strong>Aktif</strong> di pool ini (cache max 30 detik, langsung refresh saat ditambah/diubah).</li>
+            <li><strong>Anti-Limit Saat Client Ramai:</strong> Jika satu key terkena limit/429, server otomatis berpindah ke key berikutnya di pool tanpa coding ulang atau redeploy.</li>
+            <li><strong>Keamanan:</strong> Key disimpan di database server (Supabase) dan selalu disamarkan (masked) saat ditampilkan kembali.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="gemini-pool-list" style="overflow-x:auto">
+        <div class="text-muted" style="font-size:0.82rem;padding:0.75rem 0">Memuat daftar API Key...</div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK PANEL -->
+    <div class="card" id="feedback-section" style="margin-top:2rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+        <h3 style="font-size:1.1rem;margin:0;display:flex;align-items:center;gap:0.5rem">
+          <i data-lucide="message-circle"></i> Feedback Pengguna
+        </h3>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+          <select id="fb-filter-type" class="form-input" style="font-size:0.8rem;padding:0.3rem 0.5rem;width:auto" onchange="renderFeedbackList()">
+            <option value="">Semua Tipe</option>
+            <option value="bug">Bug</option>
+            <option value="saran">Saran</option>
+            <option value="pujian">Pujian</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+          <select id="fb-filter-rating" class="form-input" style="font-size:0.8rem;padding:0.3rem 0.5rem;width:auto" onchange="renderFeedbackList()">
+            <option value="">Semua Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadFeedback()" style="font-size:0.78rem">
+            <i data-lucide="refresh-cw" style="width:13px;height:13px"></i> Muat Ulang
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="exportFeedbackCSV()" style="font-size:0.78rem">
+            <i data-lucide="download" style="width:13px;height:13px"></i> Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="fb-summary" style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap"></div>
+
+      <div id="fb-list">
+        <div class="text-center text-muted" style="padding:2rem">
+          <i data-lucide="loader" style="width:20px;height:20px;display:inline"></i>
+          Klik "Muat Ulang" untuk memuat feedback.
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script src="/scripts/db.js"></script>
+<script src="/scripts/ai.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Check admin role via Gatekeeper
+  if (!APP.requireAdmin()) return;
+
+  document.getElementById('current-time').textContent = new Date().toLocaleString('id-ID');
+
+  loadStats();
+  updateSidebarPendingBadge();
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+function updateSidebarPendingBadge(payOrdersList) {
+  const payOrders = Array.isArray(payOrdersList) ? payOrdersList : (APP.storage.get('joki_payment_orders') || []);
+  const pending = payOrders.filter(o => o.status === 'pending').length;
+  const badge = document.getElementById('sidebar-pending-count');
+  if (badge) {
+    badge.textContent = pending;
+    badge.style.display = pending > 0 ? 'inline-block' : 'none';
+  }
+  const healthPay = document.getElementById('health-pending-pay');
+  if (healthPay) {
+    healthPay.textContent = `⏳ ${pending} Pembayaran Pending`;
+    healthPay.style.display = pending > 0 ? 'inline-flex' : 'none';
+  }
+}
+
+async function loadSystemHealth() {
+  const srvEl = document.getElementById('health-server');
+  const dbEl = document.getElementById('health-db');
+  const aiEl = document.getElementById('health-ai');
+  try {
+    const r = await fetch('/api/health');
+    const d = await r.json().catch(() => ({}));
+    if (srvEl) {
+      srvEl.className = `badge ${r.ok ? 'badge-success' : 'badge-danger'}`;
+      srvEl.textContent = r.ok ? '🟢 Server Online' : '🔴 Server Bermasalah';
+    }
+    if (dbEl) {
+      dbEl.className = `badge ${d.supabaseReady ? 'badge-success' : 'badge-warning'}`;
+      dbEl.textContent = d.supabaseReady ? '🟢 Supabase Terhubung' : '🟡 Supabase Lokal';
+    }
+  } catch {
+    if (srvEl) { srvEl.className = 'badge badge-danger'; srvEl.textContent = '🔴 Server Offline'; }
+  }
+  try {
+    const r = await fetch('/api/ai/generate');
+    const d = await r.json().catch(() => ({}));
+    if (aiEl) {
+      const ok = r.ok && d.status === 'online' && d.hasKey;
+      aiEl.className = `badge ${ok ? 'badge-success' : 'badge-warning'}`;
+      aiEl.textContent = ok ? `✨ Gemini AI Siap (${d.poolSize || 1} key)` : '⚠️ Gemini AI Belum Siap';
+    }
+  } catch {
+    if (aiEl) { aiEl.className = 'badge badge-danger'; aiEl.textContent = '🔴 Gemini AI Offline'; }
+  }
+}
+
+async function loadSupabaseAdminSummary() {
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : '';
+    const r = await fetch('/api/auth/security?action=admin-data', {
+      headers: { Authorization: token ? `Bearer ${token}` : '' }
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) return;
+
+    const users = data.users || [];
+    const blockedUsers = data.blockedUsers || [];
+    const blockedDevices = data.blockedDevices || [];
+    const admins = users.filter(u => u.role === 'superadmin' || u.role === 'admin');
+    const studentsCount = users.length - admins.length;
+
+    const statUsersEl = document.getElementById('stat-users');
+    if (statUsersEl) statUsersEl.textContent = users.length;
+    const statUsersSub = document.getElementById('stat-users-sub');
+    if (statUsersSub) statUsersSub.textContent = `${studentsCount} Siswa • ${admins.length} Admin/Super Admin`;
+
+    const totalBlocked = blockedUsers.length + blockedDevices.length;
+    const healthBlocked = document.getElementById('health-blocked');
+    if (healthBlocked) {
+      healthBlocked.textContent = `⛔ ${blockedUsers.length} Akun & ${blockedDevices.length} Perangkat Diblokir`;
+      healthBlocked.style.display = totalBlocked > 0 ? 'inline-flex' : 'none';
+    }
+
+    // Render Admin & Super Admin Roster
+    const rosterCount = document.getElementById('admin-roster-count');
+    if (rosterCount) rosterCount.textContent = `${admins.length} akun`;
+    const rosterEl = document.getElementById('admin-roster-list');
+    if (rosterEl) {
+      const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      if (admins.length === 0) {
+        rosterEl.innerHTML = '<div class="text-muted" style="font-size:0.8rem">Belum ada akun Admin/Super Admin tercatat di Supabase Auth.</div>';
+      } else {
+        rosterEl.innerHTML = `<table class="data-table">
+          <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Login Terakhir</th><th>Status</th></tr></thead>
+          <tbody>${admins.map(a => {
+            const isSuper = a.role === 'superadmin';
+            const roleBadge = isSuper
+              ? '<span class="badge" style="background:rgba(168,85,247,0.22);color:#d8b4fe;font-size:0.72rem">👑 Super Admin</span>'
+              : '<span class="badge badge-primary" style="font-size:0.72rem">Admin</span>';
+            const lastSign = a.lastSignInAt ? new Date(a.lastSignInAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Belum pernah';
+            const statusBadge = a.isBlocked ? '<span class="badge badge-danger" style="font-size:0.7rem">Diblokir</span>' : '<span class="badge badge-success" style="font-size:0.7rem">Aktif</span>';
+            return `<tr>
+              <td style="font-size:0.82rem;font-weight:600">${esc(a.name || '-')}</td>
+              <td style="font-size:0.8rem;font-family:monospace">${esc(a.email)}</td>
+              <td>${roleBadge}</td>
+              <td style="font-size:0.76rem;color:var(--text-secondary)">${lastSign}</td>
+              <td>${statusBadge}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>`;
+      }
+    }
+
+    // Append security summary to #db-stats
+    renderSystemSummaryList(blockedUsers.length, blockedDevices.length, (data.userDevices || []).length);
+  } catch (_) {}
+}
+
+function renderSystemSummaryList(blockedUsersCount = 0, blockedDevicesCount = 0, totalDevicesCount = 0) {
+  const schools = DB.schools.getAll();
+  const depts = DB.departments.getAll();
+  const dbLists = [
+    { name: 'Akun Diblokir', count: `${blockedUsersCount} akun`, badgeClass: blockedUsersCount > 0 ? 'badge-danger' : 'badge-neutral' },
+    { name: 'Perangkat (HP) Diblokir', count: `${blockedDevicesCount} perangkat`, badgeClass: blockedDevicesCount > 0 ? 'badge-danger' : 'badge-neutral' },
+    { name: 'Total Perangkat Terdeteksi', count: `${totalDevicesCount} perangkat`, badgeClass: 'badge-primary' },
+    { name: 'Sekolah & Jurusan', count: `${schools.length} sekolah • ${depts.length} jurusan`, badgeClass: 'badge-neutral' },
+    { name: 'Template Report (PKL & PKWU)', count: `${DB.templates.getAll().length + 1} template`, badgeClass: 'badge-neutral' },
+    { name: 'Paket (Plans)', count: `${DB.plans.getAll().length} paket`, badgeClass: 'badge-neutral' }
+  ];
+  const el = document.getElementById('db-stats');
+  if (el) {
+    el.innerHTML = dbLists.map(d => `
+      <li style="display:flex;align-items:center;justify-content:space-between;padding-bottom:0.65rem;border-bottom:1px solid var(--border)">
+        <span style="font-size:0.84rem">${d.name}</span>
+        <span class="badge ${d.badgeClass}">${d.count}</span>
+      </li>
+    `).join('');
+  }
+}
+
+function refreshAllDashboard() {
+  document.getElementById('current-time').textContent = new Date().toLocaleString('id-ID');
+  loadStats();
+  updateSidebarPendingBadge();
+  loadSystemHealth();
+  loadGeminiKeyPool();
+  loadSupabaseAdminSummary();
+  loadAuditLogs();
+  loadFeedback();
+  if (typeof APP !== 'undefined' && APP.notify) APP.notify('🔄 Data Dashboard Admin diperbarui.', 'info');
+}
+
+
+function loadStats() {
+  // Users
+  const users = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+  document.getElementById('stat-users').textContent = users.length;
+  
+  // Orders & Revenue
+  const orders = APP.getAllOrders();
+  const pkwuCount = orders.filter(o => o.formData?.reportType === 'pkwu' || o.formData?.tipeLaporan === 'pkwu' || !!(o.formData?.namaProduk || o.formData?.kategoriProduk || o.formData?.ketuaKelompok)).length;
+  const pklCount = orders.length - pkwuCount;
+  document.getElementById('stat-reports').textContent = orders.length;
+  const repSub = document.getElementById('stat-reports-sub');
+  if (repSub) repSub.textContent = `${pklCount} PKL • ${pkwuCount} PKWU`;
+  
+  let rev = 0;
+  orders.forEach(o => {
+    const plan = APP.PLANS[o.planId];
+    if (plan && plan.price) rev += plan.price;
+  });
+  document.getElementById('stat-revenue').textContent = 'Rp ' + (rev/1000).toFixed(0) + 'K';
+  const revSub = document.getElementById('stat-revenue-sub');
+  if (revSub) revSub.textContent = `${orders.length} transaksi tercatat`;
+  
+  // Schools & Depts
+  const schools = DB.schools.getAll();
+  const depts = DB.departments.getAll();
+  document.getElementById('stat-schools').textContent = schools.length;
+  const deptsCountEl = document.getElementById('stat-depts-count');
+  if (deptsCountEl) deptsCountEl.textContent = depts.length;
+  
+  // Recent Orders Table
+  const tbody = document.getElementById('recent-orders');
+  if (orders.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Belum ada transaksi</td></tr>';
+  } else {
+    const payOrders = APP.storage.get('joki_payment_orders') || [];
+    tbody.innerHTML = orders.slice(0, 6).map(o => {
+      const isPkwu = o.formData?.reportType === 'pkwu' || o.formData?.tipeLaporan === 'pkwu' || !!(o.formData?.namaProduk || o.formData?.kategoriProduk || o.formData?.ketuaKelompok);
+      const typeBadge = isPkwu
+        ? '<span class="badge" style="background:#fef3c7;color:#b45309;font-size:0.68rem;padding:2px 6px">PKWU</span>'
+        : '<span class="badge" style="background:#e0f2fe;color:#0369a1;font-size:0.68rem;padding:2px 6px">PKL</span>';
+      const payRec = payOrders.find(p => p.orderId === o.id || p.id === o.id);
+      const st = String(payRec?.status || o.status || 'paid').toLowerCase();
+      const stBadge = st === 'pending'
+        ? '<span class="badge badge-warning" style="font-size:0.68rem">Pending</span>'
+        : '<span class="badge badge-success" style="font-size:0.68rem">Lunas</span>';
+      const clientName = o.formData?.namaSiswa || o.formData?.namaKelompok || o.clientName || '-';
+      return `
+      <tr>
+        <td style="font-family:monospace;font-size:0.78rem">${o.id.split('-')[1] || o.id}</td>
+        <td>
+          <div style="font-size:0.8rem;font-weight:600;margin-bottom:2px">${String(clientName).replace(/</g,'&lt;')}</div>
+          <div style="display:flex;align-items:center;gap:0.35rem">
+            ${typeBadge}
+            <span class="badge ${o.planId === 'pro' ? 'badge-primary' : o.planId === 'premium' ? 'badge-warning' : 'badge-neutral'}" style="font-size:0.68rem">${o.planName}</span>
+          </div>
+        </td>
+        <td>${stBadge}</td>
+        <td style="font-size:0.78rem">${APP.formatDateShort(o.createdAt)}</td>
+      </tr>
+    `}).join('');
+  }
+  
+  renderSystemSummaryList(0, 0, 0);
+}
+
+function exportOrdersToCSV() {
+  const orders = APP.getAllOrders();
+  if (!orders || orders.length === 0) {
+    alert('Belum ada transaksi untuk di-export.');
+    return;
+  }
+
+  const headers = ['Order ID', 'Tipe Laporan', 'Paket', 'Harga (Rp)', 'Status', 'Tanggal Dibuat', 'Nama Pengguna/Siswa', 'Sekolah'];
+  const rows = orders.map(o => {
+    const isPkwu = o.formData?.reportType === 'pkwu' || o.formData?.tipeLaporan === 'pkwu';
+    const plan = APP.PLANS[o.planId] || {};
+    const nama = o.formData?.namaSiswa || o.formData?.namaKelompok || o.clientName || '-';
+    const sekolah = o.formData?.sekolah || '-';
+    return [
+      `"${o.id}"`,
+      `"${isPkwu ? 'PKWU' : 'PKL'}"`,
+      `"${o.planName || o.planId}"`,
+      plan.price || 0,
+      `"${o.status || 'paid'}"`,
+      `"${new Date(o.createdAt).toLocaleString('id-ID')}"`,
+      `"${nama.replace(/"/g, '""')}"`,
+      `"${sekolah.replace(/"/g, '""')}"`
+    ].join(',');
+  });
+
+  const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement('a');
+  link.setAttribute('href', encodedUri);
+  link.setAttribute('download', `transaksi_jokilaporan_${new Date().toISOString().slice(0,10)}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function resetDb() {
+  APP.confirm('⚠️ PERINGATAN: Reset database akan mengembalikan semua data sekolah, template, dan pertanyaan ke data awal (seed). Lanjutkan?', () => {
+    APP.storage.remove('joki_db_seeded');
+    DB.seed();
+    APP.notify('Database berhasil direset!', 'success');
+    setTimeout(() => window.location.reload(), 1000);
+  });
+}
+
+async function loadGeminiKeyPool() {
+  const badge = document.getElementById('admin-ai-badge');
+  const listEl = document.getElementById('gemini-pool-list');
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+    const r = await fetch('/api/auth/security?action=get-ai-keys', {
+      headers: { Authorization: token ? `Bearer ${token}` : '' }
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) {
+      if (badge) {
+        badge.className = 'badge badge-warning';
+        badge.textContent = 'Gagal Memuat Pool';
+      }
+      if (listEl) listEl.innerHTML = `<div style="color:#f87171;font-size:0.82rem;padding:0.5rem 0">Gagal memuat pool key: ${d.error || 'Akses ditolak'}</div>`;
+      return;
+    }
+
+    const keys = d.keys || [];
+    const activePoolCount = keys.filter(k => k.active !== false).length;
+    const totalActive = (d.envCount || 0) + activePoolCount;
+    if (badge) {
+      badge.className = totalActive > 0 ? 'badge badge-success' : 'badge badge-warning';
+      badge.textContent = `${d.envCount || 0} Server Env + ${activePoolCount} Dashboard Key Aktif`;
+    }
+
+    if (!listEl) return;
+    if (keys.length === 0) {
+      listEl.innerHTML = `<div class="text-muted" style="font-size:0.82rem;padding:0.75rem;background:var(--bg-glass);border-radius:var(--radius-md);border:1px dashed var(--border)">Belum ada API Key tambahan di dashboard. Saat ini menggunakan ${d.envCount || 0} key dari environment server.</div>`;
+      return;
+    }
+
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    listEl.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>API Key (Masked)</th>
+            <th>Status</th>
+            <th>Ditambahkan Oleh</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${keys.map(k => {
+            const isActive = k.active !== false;
+            const dateStr = k.addedAt ? new Date(k.addedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-';
+            return `
+              <tr>
+                <td style="font-weight:600;font-size:0.84rem">${esc(k.label || 'Gemini Key')}</td>
+                <td style="font-family:monospace;font-size:0.8rem">${esc(k.maskedKey)}</td>
+                <td>${isActive ? '<span class="badge badge-success" style="font-size:0.72rem">Aktif</span>' : '<span class="badge badge-neutral" style="font-size:0.72rem">Nonaktif</span>'}</td>
+                <td style="font-size:0.78rem;color:var(--text-secondary)">${esc(k.addedBy || 'admin')}<br><span style="font-size:0.72rem">${dateStr}</span></td>
+                <td>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:0.25rem 0.55rem;font-size:0.74rem" onclick="testGeminiPoolKey('${esc(k.id)}')">Tes</button>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:0.25rem 0.55rem;font-size:0.74rem" onclick="toggleGeminiPoolKey('${esc(k.id)}', ${!isActive})">${isActive ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:0.25rem 0.55rem;font-size:0.74rem;color:#f87171;border-color:rgba(248,113,113,0.4)" onclick="deleteGeminiPoolKey('${esc(k.id)}')">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  } catch (err) {
+    if (listEl) listEl.innerHTML = `<div style="color:#f87171;font-size:0.82rem">Error memuat pool: ${err.message}</div>`;
+  }
+}
+
+async function addGeminiPoolKey(e) {
+  if (e) e.preventDefault();
+  const labelEl = document.getElementById('pool-key-label');
+  const keyEl = document.getElementById('pool-key-value');
+  const testEl = document.getElementById('pool-key-test');
+  const resEl = document.getElementById('admin-ai-test-result');
+  const btn = document.getElementById('btn-add-pool-key');
+
+  const label = (labelEl?.value || '').trim();
+  const key = (keyEl?.value || '').trim();
+  const testFirst = testEl ? !!testEl.checked : true;
+
+  if (!key) {
+    if (resEl) resEl.innerHTML = '<span style="color:#f87171">Harap masukkan Gemini API Key.</span>';
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (resEl) resEl.innerHTML = testFirst
+    ? '<span style="color:#60a5fa">Menguji koneksi key & menyimpan ke pool...</span>'
+    : '<span style="color:#60a5fa">Menyimpan key ke pool...</span>';
+
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+    const r = await fetch('/api/auth/security?action=add-ai-key', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      },
+      body: JSON.stringify({ label, key, testFirst })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) {
+      if (resEl) resEl.innerHTML = `<span style="color:#f87171">Gagal: ${d.error || 'Tidak dapat menyimpan key'}</span>`;
+      return;
+    }
+
+    if (labelEl) labelEl.value = '';
+    if (keyEl) keyEl.value = '';
+    if (resEl) resEl.innerHTML = '<span style="color:#86efac">✓ Key berhasil ditambahkan ke pool dan langsung aktif!</span>';
+    APP.notify('API Key Gemini berhasil ditambahkan ke pool!', 'success');
+    await loadGeminiKeyPool();
+    loadSystemHealth();
+  } catch (err) {
+    if (resEl) resEl.innerHTML = `<span style="color:#f87171">Error: ${err.message}</span>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function toggleGeminiPoolKey(id, active) {
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+    const r = await fetch('/api/auth/security?action=toggle-ai-key', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      },
+      body: JSON.stringify({ id, active })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) {
+      APP.notify(d.error || 'Gagal mengubah status key', 'error');
+      return;
+    }
+    APP.notify(active ? 'API Key diaktifkan' : 'API Key dinonaktifkan', 'info');
+    await loadGeminiKeyPool();
+    loadSystemHealth();
+  } catch (err) {
+    APP.notify('Error: ' + err.message, 'error');
+  }
+}
+
+async function deleteGeminiPoolKey(id) {
+  APP.confirm('Hapus API Key ini dari pool? Key tidak akan dipakai lagi oleh server.', async () => {
+    try {
+      const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+      const r = await fetch('/api/auth/security?action=delete-ai-key', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: token ? `Bearer ${token}` : ''
+        },
+        body: JSON.stringify({ id })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.success) {
+        APP.notify(d.error || 'Gagal menghapus key', 'error');
+        return;
+      }
+      APP.notify('API Key dihapus dari pool', 'success');
+      await loadGeminiKeyPool();
+      loadSystemHealth();
+    } catch (err) {
+      APP.notify('Error: ' + err.message, 'error');
+    }
+  });
+}
+
+async function testGeminiPoolKey(id) {
+  const resEl = document.getElementById('admin-ai-test-result');
+  if (resEl) resEl.innerHTML = '<span style="color:#60a5fa">Menguji koneksi key dari pool...</span>';
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+    const r = await fetch('/api/auth/security?action=test-ai-key', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      },
+      body: JSON.stringify({ id })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) {
+      if (resEl) resEl.innerHTML = `<span style="color:#f87171">Tes gagal: ${d.error || 'Key bermasalah'}</span>`;
+      APP.notify('Tes key gagal: ' + (d.error || 'Error'), 'error');
+      return;
+    }
+    if (resEl) resEl.innerHTML = `<span style="color:#86efac">✓ Key valid! Terhubung ke model ${d.model || 'Gemini AI'}.</span>`;
+    APP.notify(`Key valid (${d.model || 'Gemini AI'})`, 'success');
+  } catch (err) {
+    if (resEl) resEl.innerHTML = `<span style="color:#f87171">Error: ${err.message}</span>`;
+  }
+}
+
+// Call loadGeminiKeyPool, loadSystemHealth, loadSupabaseAdminSummary, loadAuditLogs, loadFeedback on ready
+document.addEventListener('DOMContentLoaded', () => {
+  loadGeminiKeyPool();
+  loadSystemHealth();
+  loadSupabaseAdminSummary();
+  loadAuditLogs();
+  loadFeedback();
+});
+
+// ==================== CLIENT ACTIVITY & ANTI-FRAUD MONITORING ====================
+let _auditLogs = [];
+
+async function loadAuditLogs() {
+  const listEl = document.getElementById('audit-list');
+  if (!listEl) return;
+  listEl.innerHTML = '<div class="text-center text-muted" style="padding:1.5rem">Memuat log aktivitas client...</div>';
+
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : (APP.getToken ? APP.getToken() : '');
+    const r = await fetch('/api/auth/security?action=get-audit-logs', {
+      headers: { Authorization: token ? `Bearer ${token}` : '' }
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) {
+      listEl.innerHTML = `<div class="text-center text-muted" style="padding:1.5rem;color:#f87171">Gagal memuat log: ${data.error || 'Error tidak diketahui'}</div>`;
+      return;
+    }
+    _auditLogs = data.logs || [];
+    const sum = data.summary || {};
+
+    const fraudStatEl = document.getElementById('stat-fraud-alerts');
+    if (fraudStatEl) fraudStatEl.textContent = sum.suspiciousCount || 0;
+
+    const sideBadge = document.getElementById('sidebar-fraud-count');
+    if (sideBadge) {
+      const alertTotal = (sum.suspiciousCount || 0) + (sum.warningCount || 0);
+      sideBadge.textContent = alertTotal;
+      sideBadge.style.display = alertTotal > 0 ? 'inline-block' : 'none';
+    }
+
+    const sumEl = document.getElementById('audit-summary');
+    if (sumEl) {
+      sumEl.innerHTML = `
+        <span class="badge badge-neutral" style="font-size:0.78rem">Total Log: ${sum.total || 0}</span>
+        <span class="badge badge-danger" style="font-size:0.78rem">🚨 Mencurigakan: ${sum.suspiciousCount || 0}</span>
+        <span class="badge badge-warning" style="font-size:0.78rem">⚠️ Peringatan: ${sum.warningCount || 0}</span>
+        <span class="badge badge-primary" style="font-size:0.78rem">📅 Hari Ini: ${sum.todayCount || 0}</span>
+      `;
+    }
+    renderAuditLogs();
+  } catch (err) {
+    listEl.innerHTML = `<div class="text-center text-muted" style="padding:1.5rem;color:#f87171">Error: ${err.message}</div>`;
+  }
+}
+
+function renderAuditLogs() {
+  const listEl = document.getElementById('audit-list');
+  if (!listEl) return;
+
+  const q = (document.getElementById('audit-search')?.value || '').trim().toLowerCase();
+  const sev = document.getElementById('audit-filter-severity')?.value || '';
+  const cat = document.getElementById('audit-filter-category')?.value || '';
+
+  let rows = _auditLogs;
+  if (sev) rows = rows.filter(l => l.severity === sev);
+  if (cat) rows = rows.filter(l => l.category === cat);
+  if (q) {
+    rows = rows.filter(l =>
+      String(l.email || '').toLowerCase().includes(q) ||
+      String(l.ip || '').toLowerCase().includes(q) ||
+      String(l.eventAction || '').toLowerCase().includes(q) ||
+      String(l.detail || '').toLowerCase().includes(q) ||
+      String(l.deviceId || '').toLowerCase().includes(q)
+    );
+  }
+
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div class="text-center text-muted" style="padding:2rem">Belum ada aktivitas client yang cocok dengan filter.</div>';
+    return;
+  }
+
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const sevBadge = (s) => {
+    if (s === 'danger') return '<span class="badge badge-danger" style="font-size:0.7rem">🚨 Mencurigakan</span>';
+    if (s === 'warning') return '<span class="badge badge-warning" style="font-size:0.7rem">⚠️ Peringatan</span>';
+    return '<span class="badge badge-neutral" style="font-size:0.7rem">Normal</span>';
+  };
+
+  listEl.innerHTML = `<table class="data-table">
+    <thead><tr>
+      <th>Waktu</th>
+      <th>Level</th>
+      <th>Kategori</th>
+      <th>Client / Email</th>
+      <th>IP / Perangkat</th>
+      <th>Aktivitas &amp; Detail</th>
+      <th>Aksi</th>
+    </tr></thead>
+    <tbody>${rows.slice(0, 120).map(l => {
+      const t = l.createdAt ? new Date(l.createdAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-';
+      const canBlock = Boolean(l.email || l.userId || l.deviceId);
+      return `<tr>
+        <td style="font-size:0.75rem;white-space:nowrap;color:var(--text-secondary)">${t}</td>
+        <td>${sevBadge(l.severity)}</td>
+        <td><span class="badge badge-primary" style="font-size:0.7rem">${esc(l.category || '-')}</span></td>
+        <td style="font-size:0.78rem">${esc(l.email || 'Tamu / Anonim')}</td>
+        <td style="font-size:0.74rem;font-family:monospace;color:var(--text-secondary)">${esc(l.ip || '-')}${l.deviceId ? `<br><span title="${esc(l.deviceId)}">${esc(l.deviceId.slice(0, 12))}…</span>` : ''}</td>
+        <td style="font-size:0.78rem;max-width:300px"><strong>${esc(l.eventAction)}</strong><br><span style="color:var(--text-secondary)">${esc(l.detail || l.page || '-')}</span></td>
+        <td>${canBlock ? `<button type="button" class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:0.2rem 0.5rem;color:#f87171;border-color:rgba(239,68,68,0.4)" onclick="quickBlockFromLog('${esc(l.userId)}','${esc(l.email)}','${esc(l.deviceId)}')">Blokir</button>` : '-'}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+async function quickBlockFromLog(userId, email, deviceId) {
+  const target = email || deviceId || userId;
+  if (!target) return;
+  if (!confirm(`Blokir akses untuk ${target}?`)) return;
+  const token = APP.getAccessToken ? APP.getAccessToken() : '';
+  try {
+    if (email || userId) {
+      const r = await fetch('/api/auth/security?action=toggle-user-block', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ userId, email, block: true, reason: 'Diblokir dari Monitoring Anti-Kecurangan Admin' })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.success) throw new Error(d.error || 'Gagal memblokir user');
+    } else if (deviceId) {
+      const r = await fetch('/api/auth/security?action=toggle-device-block', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ deviceId, block: true, reason: 'Diblokir dari Monitoring Anti-Kecurangan Admin' })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.success) throw new Error(d.error || 'Gagal memblokir perangkat');
+    }
+    APP.notify(`✅ ${target} berhasil diblokir.`, 'success');
+    loadAuditLogs();
+  } catch (err) {
+    APP.notify('❌ ' + err.message, 'error');
+  }
+}
+
+function exportAuditCSV() {
+  if (!_auditLogs.length) { alert('Belum ada log aktivitas untuk di-export.'); return; }
+  const headers = ['Waktu', 'Level', 'Kategori', 'Email', 'IP', 'Device ID', 'Aktivitas', 'Detail'];
+  const rows = _auditLogs.map(l => [
+    `"${l.createdAt || ''}"`,
+    `"${l.severity || ''}"`,
+    `"${l.category || ''}"`,
+    `"${(l.email || '').replace(/"/g, '""')}"`,
+    `"${l.ip || ''}"`,
+    `"${l.deviceId || ''}"`,
+    `"${(l.eventAction || '').replace(/"/g, '""')}"`,
+    `"${(l.detail || '').replace(/"/g, '""')}"`
+  ].join(','));
+  const csv = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const link = document.createElement('a');
+  link.href = encodeURI(csv);
+  link.download = `audit_aktivitas_jokilaporan_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ==================== CREATE SUPER ADMIN ====================
+async function handleCreateSuperAdmin(e) {
+  e.preventDefault();
+  const name = document.getElementById('sa-name')?.value?.trim() || '';
+  const email = document.getElementById('sa-email')?.value?.trim().toLowerCase() || '';
+  const password = document.getElementById('sa-password')?.value || '';
+  const role = document.getElementById('sa-role')?.value || 'superadmin';
+  const btn = document.getElementById('sa-submit-btn');
+  const msgEl = document.getElementById('sa-result-msg');
+
+  if (password.length < 8) {
+    if (msgEl) msgEl.innerHTML = '<span style="color:#f87171">Password minimal 8 karakter.</span>';
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (msgEl) msgEl.innerHTML = '<span style="color:#60a5fa">Membuat akun Super Admin di Supabase Auth...</span>';
+
+  try {
+    const token = APP.getAccessToken ? APP.getAccessToken() : '';
+    const r = await fetch('/api/auth/security?action=create-superadmin', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      },
+      body: JSON.stringify({ name, email, password, role })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) {
+      throw new Error(data.error || `HTTP ${r.status}`);
+    }
+    if (msgEl) msgEl.innerHTML = `<span style="color:#4ade80">✅ ${data.message}</span>`;
+    document.getElementById('create-superadmin-form')?.reset();
+    APP.notify(data.message, 'success');
+    loadSupabaseAdminSummary();
+    loadAuditLogs();
+  } catch (err) {
+    if (msgEl) msgEl.innerHTML = `<span style="color:#f87171">❌ Gagal: ${err.message}</span>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// ==================== FEEDBACK PANEL ====================
+let _feedbackData = [];
+
+async function loadFeedback() {
+  const listEl = document.getElementById('fb-list');
+  if (!listEl) return;
+  listEl.innerHTML = '<div class="text-center text-muted" style="padding:2rem"><i data-lucide="loader" style="width:20px;height:20px;display:inline"></i> Memuat feedback...</div>';
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+
+  try {
+    const token = APP.getToken ? APP.getToken() : (localStorage.getItem('joki_session_token') || '');
+    const r = await fetch('/api/feedback', {
+      headers: { Authorization: token ? `Bearer ${token}` : '' }
+    });
+    const data = await r.json();
+    if (!r.ok || !data.success) {
+      listEl.innerHTML = `<div class="text-center text-muted" style="padding:2rem;color:#f87171">Gagal memuat: ${data.error || 'Error tidak diketahui'}</div>`;
+      return;
+    }
+    _feedbackData = data.items || [];
+    renderFeedbackList();
+  } catch (err) {
+    listEl.innerHTML = `<div class="text-center text-muted" style="padding:2rem;color:#f87171">Error: ${err.message}</div>`;
+  }
+}
+
+function renderFeedbackList() {
+  const listEl = document.getElementById('fb-list');
+  const summaryEl = document.getElementById('fb-summary');
+  if (!listEl) return;
+
+  const typeFilter = (document.getElementById('fb-filter-type')?.value || '').toLowerCase();
+  const ratingFilter = document.getElementById('fb-filter-rating')?.value || '';
+
+  let items = _feedbackData;
+  if (typeFilter) items = items.filter(f => (f.type || '').toLowerCase() === typeFilter);
+  if (ratingFilter) items = items.filter(f => String(f.rating) === ratingFilter);
+
+  // Summary stats
+  if (summaryEl && _feedbackData.length > 0) {
+    const avg = (_feedbackData.reduce((s, f) => s + (Number(f.rating) || 0), 0) / _feedbackData.filter(f => f.rating).length).toFixed(1);
+    const byType = {};
+    _feedbackData.forEach(f => { const t = f.type || 'lainnya'; byType[t] = (byType[t] || 0) + 1; });
+    summaryEl.innerHTML = [
+      `<span class="badge badge-neutral" style="font-size:0.8rem">Total: ${_feedbackData.length}</span>`,
+      `<span class="badge badge-primary" style="font-size:0.8rem">⭐ Rata-rata: ${avg || '-'}</span>`,
+      ...Object.entries(byType).map(([t, c]) => `<span class="badge badge-neutral" style="font-size:0.78rem">${t}: ${c}</span>`)
+    ].join('');
+  }
+
+  if (items.length === 0) {
+    listEl.innerHTML = '<div class="text-center text-muted" style="padding:2rem">Belum ada feedback.</div>';
+    return;
+  }
+
+  // Sort newest first
+  const sorted = [...items].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+  listEl.innerHTML = `<div style="overflow-x:auto"><table class="data-table">
+    <thead><tr>
+      <th style="min-width:140px">Waktu</th>
+      <th>Tipe</th>
+      <th style="min-width:40px">⭐</th>
+      <th style="min-width:280px">Pesan</th>
+      <th>Halaman</th>
+      <th>Jurusan</th>
+    </tr></thead>
+    <tbody>${sorted.map(f => {
+    const stars = '⭐'.repeat(Number(f.rating) || 0);
+    const typeClass = f.type === 'bug' ? 'badge-danger' : f.type === 'saran' ? 'badge-primary' : f.type === 'pujian' ? 'badge-success' : 'badge-neutral';
+    const esc = s => String(s || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const dateStr = f.createdAt ? new Date(f.createdAt).toLocaleString('id-ID', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '-';
+    return `<tr>
+      <td style="font-size:0.78rem;white-space:nowrap;color:var(--text-secondary)">${dateStr}</td>
+      <td><span class="badge ${typeClass}" style="font-size:0.72rem">${esc(f.type || 'umum')}</span></td>
+      <td style="font-size:0.82rem">${stars || '-'}</td>
+      <td style="font-size:0.8rem;max-width:320px">${esc(f.message)}</td>
+      <td style="font-size:0.76rem;color:var(--text-secondary)">${esc(f.page || '-')}</td>
+      <td style="font-size:0.76rem;color:var(--text-secondary)">${esc(f.jurusan || '-')}</td>
+    </tr>`;
+  }).join('')}</tbody>
+  </table></div>`;
+}
+
+function exportFeedbackCSV() {
+  if (!_feedbackData.length) { alert('Belum ada data feedback untuk di-export.'); return; }
+  const headers = ['Waktu', 'Tipe', 'Rating', 'Pesan', 'Halaman', 'Jurusan', 'User Agent'];
+  const rows = _feedbackData.map(f => [
+    `"${f.createdAt || ''}"`,
+    `"${f.type || ''}"`,
+    f.rating || '',
+    `"${String(f.message || '').replace(/"/g, '""')}"`,
+    `"${f.page || ''}"`,
+    `"${f.jurusan || ''}"`,
+    `"${String(f.userAgent || '').slice(0, 60).replace(/"/g, '')}"`
+  ].join(','));
+  const csv = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const link = document.createElement('a');
+  link.href = encodeURI(csv);
+  link.download = `feedback_jokilaporan_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Status Pesanan — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JokiLaporan">
+  <meta name="description" content="Lacak status pesanan laporan PKL kamu secara real-time tanpa perlu login. Cukup masukkan ID pesanan atau nomor HP.">
+  <meta property="og:site_name" content="JokiLaporan.id">
+  <meta property="og:title" content="Cek Status Pesanan — JokiLaporan.id">
+  <meta property="og:description" content="Lacak status pesanan laporan PKL kamu secara real-time. Masukkan ID pesanan untuk cek status pembayaran dan unduh laporan.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://web-joki-laporan.vercel.app/track.html">
+  <meta name="twitter:card" content="summary_large_image">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <script src="scripts/packages.js"></script>
+
+  <style>
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-base, #0a0a0f);
+    }
+
+    /* ─── Track Hero ─── */
+    .track-hero {
+      padding: 7rem 1.25rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .track-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 9999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 1.5rem;
+    }
+    .track-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #fff 40%, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .track-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary, #94a3b8);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* ─── Search Card ─── */
+    .track-search-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--bg-card, #111118);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,102,241,0.1);
+      position: relative;
+      z-index: 1;
+    }
+    .search-method-tabs {
+      display: flex;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .search-tab {
+      flex: 1;
+      padding: 0.55rem;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary, #94a3b8);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .search-tab.active {
+      background: rgba(99,102,241,0.25);
+      color: #a5b4fc;
+      border: 1px solid rgba(99,102,241,0.35);
+    }
+    .search-tab:hover:not(.active) {
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+    }
+
+    .track-input-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .track-input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted, #64748b);
+      pointer-events: none;
+    }
+    .track-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.2s;
+      box-sizing: border-box;
+      letter-spacing: 0.02em;
+    }
+    .track-input:focus {
+      outline: none;
+      border-color: rgba(99,102,241,0.5);
+      background: rgba(99,102,241,0.06);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+    }
+    .track-input::placeholder {
+      color: var(--text-muted, #64748b);
+    }
+    .track-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+    }
+    .track-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+      transform: translateY(-1px);
+    }
+    .track-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .track-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    /* ─── Result Area ─── */
+    .track-result-area {
+      max-width: 640px;
+      margin: 2.5rem auto 4rem;
+      display: none;
+    }
+    .track-result-area.visible {
+      display: block;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    /* Status Card */
+    .status-result-card {
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid;
+    }
+    .status-result-card.status-pending {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(180,83,9,0.05) 100%);
+      border-color: rgba(245,158,11,0.4);
+    }
+    .status-result-card.status-paid {
+      background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(5,150,105,0.05) 100%);
+      border-color: rgba(16,185,129,0.4);
+    }
+    .status-result-card.status-cancelled {
+      background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(185,28,28,0.05) 100%);
+      border-color: rgba(239,68,68,0.4);
+    }
+    .status-result-card.status-processing {
+      background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(37,99,235,0.05) 100%);
+      border-color: rgba(59,130,246,0.4);
+    }
+
+    .status-result-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      opacity: 0.06;
+      background: radial-gradient(circle, white, transparent);
+      transform: translate(40%, -40%);
+      pointer-events: none;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .status-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .status-pending .status-icon-wrap { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .status-paid .status-icon-wrap { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .status-cancelled .status-icon-wrap { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .status-processing .status-icon-wrap { background: rgba(59,130,246,0.2); color: #93c5fd; }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+    .status-pending .status-label { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .status-paid .status-label { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .status-cancelled .status-label { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .status-processing .status-label { background: rgba(59,130,246,0.2); color: #93c5fd; }
+
+    .status-order-id {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      font-family: ui-monospace, monospace;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 480px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    .info-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+    .info-item-label {
+      font-size: 0.72rem;
+      color: var(--text-muted, #64748b);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+    .info-item-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 1.5rem;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 36px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+    .timeline-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .timeline-dot.done {
+      background: rgba(16,185,129,0.2);
+      color: #6ee7b7;
+      border: 2px solid rgba(16,185,129,0.4);
+    }
+    .timeline-dot.active {
+      background: rgba(245,158,11,0.2);
+      color: #fcd34d;
+      border: 2px solid rgba(245,158,11,0.5);
+      animation: pulseDot 1.5s infinite;
+    }
+    .timeline-dot.pending {
+      background: rgba(255,255,255,0.04);
+      color: #475569;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(245,158,11,0); }
+    }
+    .timeline-content {
+      padding: 0.25rem 0 1.2rem;
+    }
+    .timeline-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 0.15rem;
+    }
+    .timeline-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    /* CTA Buttons */
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .wa-confirm-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem;
+      background: #25d366;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(37,211,102,0.25);
+    }
+    .wa-confirm-btn:hover {
+      background: #1ebe5b;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+      transform: translateY(-1px);
+    }
+    .view-preview-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem;
+      background: rgba(99,102,241,0.15);
+      border: 1.5px solid rgba(99,102,241,0.35);
+      border-radius: 12px;
+      color: #a5b4fc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .view-preview-btn:hover {
+      background: rgba(99,102,241,0.25);
+      border-color: rgba(99,102,241,0.5);
+    }
+    .copy-id-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: var(--text-secondary, #94a3b8);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-id-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+    }
+
+    /* Error / Empty State */
+    .track-not-found {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-card, #111118);
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 18px;
+    }
+    .track-not-found-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(239,68,68,0.12);
+      color: #fca5a5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    /* Recent Searches */
+    .recent-searches {
+      max-width: 560px;
+      margin: 0 auto 3rem;
+    }
+    .recent-searches-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted, #64748b);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.65rem;
+      padding: 0 0.25rem;
+    }
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: ui-monospace, monospace;
+      margin: 0 0.3rem 0.4rem 0;
+    }
+    .recent-chip:hover {
+      background: rgba(99,102,241,0.12);
+      border-color: rgba(99,102,241,0.3);
+      color: #a5b4fc;
+    }
+
+    /* FAQ Mini */
+    .track-faq {
+      max-width: 560px;
+      margin: 0 auto 4rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .faq-q {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .faq-a {
+      font-size: 0.82rem;
+      color: var(--text-secondary, #94a3b8);
+      line-height: 1.55;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin { animation: spin 1s linear infinite; }
+
+    /* ─── Light Theme Overrides (Matching Main Theme) ─── */
+    :root {
+      --ui-bg: #f8fafc;
+      --ui-card: #ffffff;
+      --ui-border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+    }
+
+    html, body {
+      background: #f8fafc !important;
+      color: #334155 !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+      padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 80px !important;
+      }
+    }
+
+    .track-faq {
+      margin-bottom: 1.75rem !important;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 0;
+    }
+
+    .top-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .top-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .top-link {
+        display: inline-block;
+      }
+    }
+
+    .top-link:hover, .top-link.active {
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .track-hero {
+      padding: 1.5rem 1.25rem 2.5rem !important;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    }
+
+    .track-hero::before {
+      display: none;
+    }
+
+    .track-hero-badge {
+      background: #eff6ff !important;
+      border-color: #bfdbfe !important;
+      color: #2563eb !important;
+    }
+
+    .track-title {
+      background: linear-gradient(135deg, #0f172a 40%, #2563eb) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+
+    .track-subtitle {
+      color: #475569 !important;
+    }
+
+    .track-search-card {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      border: 1.5px solid #3b82f6 !important;
+      box-shadow: 0 18px 40px -8px rgba(37, 99, 235, 0.45) !important;
+      color: #ffffff !important;
+    }
+
+    .track-search-card p,
+    .track-search-card span {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .search-method-tabs {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .search-tab {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+
+    .search-tab.active {
+      background: #ffffff !important;
+      color: #1d4ed8 !important;
+      border: none !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    .search-tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+    }
+
+    .track-input {
+      background: #ffffff !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+      color: #0f172a !important;
+    }
+
+    .track-input:focus {
+      background: #ffffff !important;
+      border-color: #fde047 !important;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35) !important;
+    }
+
+    .track-btn {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.3) !important;
+    }
+
+    .track-btn:hover:not(:disabled) {
+      background: #1e293b !important;
+      transform: translateY(-1px);
+    }
+
+    .order-card, .track-not-found {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 8px 25px -4px rgba(15, 23, 42, 0.07) !important;
+    }
+
+    .status-order-id, .info-item-value, .faq-q {
+      color: #0f172a !important;
+    }
+
+    .info-item, .faq-item {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .faq-a, .info-item-label {
+      color: #475569 !important;
+    }
+
+    .recent-chip {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    .recent-chip:hover {
+      background: #eff6ff !important;
+      border-color: #93c5fd !important;
+      color: #2563eb !important;
+    }
+
+    .copy-id-btn {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    .view-preview-btn {
+      background: #eff6ff !important;
+      border-color: #bfdbfe !important;
+      color: #2563eb !important;
+    }
+
+    .dashboard-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .dashboard-footer strong {
+      color: #0f172a;
+    }
+
+    .web-taskbar-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0.4rem 0.2rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 1024px) {
+      .web-taskbar-nav {
+        max-width: 720px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1.25rem;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 14px 35px -6px rgba(15, 23, 42, 0.18);
+        padding: 0.5rem 1.25rem;
+      }
+    }
+
+    .taskbar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.25rem 0.2rem;
+      border-radius: 12px;
+      transition: all 0.18s ease;
+      flex: 1;
+      text-align: center;
+      gap: 0.18rem;
+    }
+
+    @media (min-width: 640px) {
+      .taskbar-btn {
+        font-size: 0.76rem;
+        gap: 0.25rem;
+        padding: 0.35rem 0.6rem;
+      }
+    }
+
+    .taskbar-btn:hover,
+    .taskbar-btn:active {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .taskbar-btn.active {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .taskbar-icon-box {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+
+    .taskbar-btn:hover .taskbar-icon-box {
+      transform: scale(1.12);
+    }
+
+    .taskbar-btn-text {
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <a href="index.html" class="brand-group">
+      <div class="brand-icon-box">
+        <i data-lucide="graduation-cap" style="width:22px;height:22px"></i>
+      </div>
+      <div class="brand-text-col">
+        <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+        <span class="brand-tagline">Laporan Jadi Lebih Mudah</span>
+      </div>
+    </a>
+
+    <div class="top-actions" style="flex-wrap:wrap;justify-content:flex-end">
+      <a href="index.html" class="top-link">Beranda</a>
+      <a href="generate.html" class="top-link">Laporan PKL</a>
+      <a href="generate-pkwu.html" class="top-link" style="color:#b45309">PKWU Wirausaha</a>
+      <a href="contoh-laporan.html" class="top-link">Contoh Laporan</a>
+      <a href="track.html" class="top-link active">Cek Pesanan</a>
+      <a href="index.html" class="btn btn-outline btn-sm" style="border-color:#cbd5e1;color:#1e293b;background:#ffffff;display:inline-flex;align-items:center;gap:0.3rem;padding:0.42rem 0.7rem;font-size:0.78rem;white-space:nowrap;text-decoration:none">
+        <i data-lucide="arrow-left" style="width:13px;height:13px"></i> Kembali ke Beranda
+      </a>
+      <a href="generate.html" class="btn btn-primary btn-sm" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.42rem 0.75rem;font-size:0.78rem;white-space:nowrap">
+        <i data-lucide="plus-circle" style="width:13px;height:13px"></i> Buat Laporan
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="track-hero">
+  <div class="track-hero-badge">
+    <i data-lucide="search" style="width:14px;height:14px"></i>
+    Lacak Pesanan Real-time
+  </div>
+  <h1 class="track-title">Cek Status Pesanan</h1>
+  <p class="track-subtitle">Masukkan ID pesanan untuk melihat status pembayaran & mengunduh laporan kamu secara langsung.</p>
+
+  <!-- Search Card -->
+  <div class="track-search-card">
+    <!-- Tab Method -->
+    <div class="search-method-tabs">
+      <button class="search-tab active" id="tab-id" onclick="switchTab('id')">
+        <i data-lucide="hash" style="width:14px;height:14px"></i> ID Pesanan
+      </button>
+      <button class="search-tab" id="tab-phone" onclick="switchTab('phone')">
+        <i data-lucide="phone" style="width:14px;height:14px"></i> Nomor HP
+      </button>
+    </div>
+
+    <!-- Input ID Pesanan -->
+    <div id="input-id-wrap" class="track-input-wrap">
+      <i data-lucide="package" style="width:16px;height:16px" class="track-input-icon"></i>
+      <input
+        type="text"
+        id="order-id-input"
+        class="track-input"
+        placeholder="Contoh: ORD-1234567890"
+        maxlength="40"
+        autocomplete="off"
+        autocapitalize="characters"
+        oninput="this.value = this.value.toUpperCase()"
+        onkeydown="if(event.key==='Enter') doSearch()"
+      >
+    </div>
+
+    <!-- Input Nomor HP -->
+    <div id="input-phone-wrap" class="track-input-wrap" style="display:none">
+      <i data-lucide="phone" style="width:16px;height:16px" class="track-input-icon"></i>
+      <input
+        type="tel"
+        id="phone-input"
+        class="track-input"
+        placeholder="Contoh: 08xxxxxxxxxx"
+        maxlength="15"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') doSearch()"
+      >
+    </div>
+
+    <button class="track-btn" id="search-btn" onclick="doSearch()">
+      <i data-lucide="search" style="width:16px;height:16px" id="search-icon"></i>
+      <span id="search-label">Lacak Pesanan</span>
+    </button>
+
+    <p class="track-hint">
+      <i data-lucide="shield-check" style="width:12px;height:12px"></i>
+      Data pesanan aman & hanya bisa diakses oleh kamu
+    </p>
+  </div>
+</section>
+
+<!-- RECENT SEARCHES -->
+<div class="recent-searches" id="recent-searches-wrap" style="display:none">
+  <div class="recent-searches-title">Pencarian Terakhir</div>
+  <div id="recent-chips"></div>
+</div>
+
+<!-- RESULT AREA -->
+<div class="track-result-area" id="result-area"></div>
+
+<!-- FAQ MINI -->
+<div class="track-faq">
+  <div class="faq-item">
+    <div class="faq-q"><i data-lucide="help-circle" style="width:15px;height:15px;flex-shrink:0;color:#a5b4fc;margin-top:1px"></i> Di mana saya bisa menemukan ID Pesanan?</div>
+    <div class="faq-a">ID Pesanan dikirim ke WhatsApp kamu saat melakukan pemesanan, atau bisa dilihat di halaman pembayaran setelah mengisi form laporan PKL.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><i data-lucide="help-circle" style="width:15px;height:15px;flex-shrink:0;color:#a5b4fc;margin-top:1px"></i> Berapa lama verifikasi pembayaran?</div>
+    <div class="faq-a">Rata-rata 5–15 menit setelah konfirmasi WhatsApp. Admin aktif 08.00–22.00 WIB setiap hari.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q"><i data-lucide="help-circle" style="width:15px;height:15px;flex-shrink:0;color:#a5b4fc;margin-top:1px"></i> Pesanan saya sudah lunas tapi dokumen masih terkunci?</div>
+    <div class="faq-a">Coba refresh halaman preview. Jika masih terkunci, hubungi admin via WhatsApp dengan menyertakan ID Pesanan kamu.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+  <div>
+    <strong>JokiLaporan.id</strong> — Platform Penyusunan Laporan PKL &amp; PKWU SMK Otomatis Berbasis AI.
+    <br><span style="font-size:0.82rem">Karya <strong>NEVARO TECNO SOLUTION</strong> &bull; Hak Cipta Dilindungi &copy; 2026&#8211;2026</span>
+  </div>
+</footer>
+
+<!-- WEB & MOBILE BOTTOM TASKBAR -->
+<nav class="web-taskbar-nav" id="webTaskbar" aria-label="Taskbar Navigasi">
+  <a href="generate.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-plus" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Buat Laporan</span>
+  </a>
+
+  <a href="contoh-laporan.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-text" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Contoh Laporan</span>
+  </a>
+
+  <a href="track.html" class="taskbar-btn active">
+    <div class="taskbar-icon-box">
+      <i data-lucide="package-search" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Cek Pesanan</span>
+  </a>
+
+  <a href="privacy.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="shield-check" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Kebijakan Privasi</span>
+  </a>
+
+  <a href="terms.html" class="taskbar-btn">
+    <div class="taskbar-icon-box">
+      <i data-lucide="file-check-2" style="width:19px;height:19px"></i>
+    </div>
+    <span class="taskbar-btn-text">Syarat &amp; Ketentuan</span>
+  </a>
+</nav>
+
+<script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
+<script src="scripts/db.js"></script>
+
+<script>
+// ── State ──
+let activeTab = 'id';
+const RECENT_KEY = 'joki_recent_track_ids';
+const WA_NUMBER = '6287758175436';
+
+// ── Tab Switch ──
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById('tab-id').classList.toggle('active', tab === 'id');
+  document.getElementById('tab-phone').classList.toggle('active', tab === 'phone');
+  document.getElementById('input-id-wrap').style.display = tab === 'id' ? '' : 'none';
+  document.getElementById('input-phone-wrap').style.display = tab === 'phone' ? '' : 'none';
+}
+
+// ── Recent Searches ──
+function getRecent() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; }
+}
+function addRecent(id) {
+  let arr = getRecent().filter(x => x !== id);
+  arr.unshift(id);
+  arr = arr.slice(0, 5);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
+  renderRecent();
+}
+function renderRecent() {
+  const arr = getRecent();
+  const wrap = document.getElementById('recent-searches-wrap');
+  const chips = document.getElementById('recent-chips');
+  if (!arr.length) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  chips.innerHTML = arr.map(id => `
+    <span class="recent-chip" onclick="fillAndSearch('${id}')">
+      <i data-lucide="clock" style="width:11px;height:11px"></i> ${id}
+    </span>
+  `).join('');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+function fillAndSearch(id) {
+  document.getElementById('order-id-input').value = id;
+  switchTab('id');
+  doSearch();
+}
+
+// ── Search ──
+async function doSearch() {
+  const isId = activeTab === 'id';
+  const query = isId
+    ? document.getElementById('order-id-input').value.trim().toUpperCase()
+    : document.getElementById('phone-input').value.trim();
+
+  if (!query) {
+    showError('Harap masukkan ' + (isId ? 'ID Pesanan' : 'Nomor HP') + ' terlebih dahulu.');
+    return;
+  }
+  if (isId && query.length < 5) {
+    showError('ID Pesanan tidak valid. Contoh format: ORD-1234567890');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    // 1. Cari di localStorage (client-side)
+    let order = findOrderLocal(query, isId ? 'id' : 'phone');
+
+    // 2. Fallback: cari via server (Supabase) jika tidak ditemukan lokal
+    if (!order) {
+      order = await findOrderRemote(query, isId ? 'id' : 'phone');
+    }
+
+    if (!order) {
+      if (isId) addRecent(query);
+      showNotFound(query, isId);
+    } else {
+      if (isId) addRecent(order.id);
+      else if (order.id) addRecent(order.id);
+      showResult(order);
+    }
+  } catch (err) {
+    showError('Terjadi kesalahan saat mencari pesanan. Coba lagi.');
+    console.error('[Track]', err);
+  } finally {
+    setLoading(false);
+  }
+}
+
+function findOrderLocal(query, by) {
+  try {
+    // cek joki_payment_orders
+    const payOrders = JSON.parse(localStorage.getItem('joki_payment_orders') || '[]');
+    // cek joki_orders
+    const appOrders = JSON.parse(localStorage.getItem('joki_orders') || '[]');
+    const allOrders = [...payOrders, ...appOrders];
+
+    if (by === 'id') {
+      return allOrders.find(o => (o.id || '').toUpperCase() === query) || null;
+    } else {
+      // search by phone
+      const normalized = query.replace(/\D/g, '');
+      return allOrders.find(o => {
+        const phone = String(o.phone || o.noHp || o.whatsapp || o.formData?.noHp || '').replace(/\D/g, '');
+        return phone && phone.includes(normalized);
+      }) || null;
+    }
+  } catch { return null; }
+}
+
+async function findOrderRemote(query, by) {
+  try {
+    // Query Supabase app_storage for the order
+    const SUPABASE_URL = 'https://yylmssucqswwmhpgyuhc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_RqwU3bqCwGqNA6oAvb8EgQ_j0HQxpFW';
+
+    // Try payment orders key
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/app_storage?select=value&key=eq.joki_payment_orders`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || !rows.length) return null;
+    const allOrders = Array.isArray(rows[0]?.value) ? rows[0].value : [];
+
+    if (by === 'id') {
+      return allOrders.find(o => (o.id || '').toUpperCase() === query) || null;
+    } else {
+      const normalized = query.replace(/\D/g, '');
+      return allOrders.find(o => {
+        const phone = String(o.phone || o.noHp || o.whatsapp || o.formData?.noHp || '').replace(/\D/g, '');
+        return phone && phone.includes(normalized);
+      }) || null;
+    }
+  } catch { return null; }
+}
+
+// ── UI Helpers ──
+function setLoading(on) {
+  const btn = document.getElementById('search-btn');
+  const icon = document.getElementById('search-icon');
+  const label = document.getElementById('search-label');
+  btn.disabled = on;
+  if (on) {
+    icon.setAttribute('data-lucide', 'loader');
+    icon.classList.add('spin');
+    label.textContent = 'Mencari...';
+  } else {
+    icon.setAttribute('data-lucide', 'search');
+    icon.classList.remove('spin');
+    label.textContent = 'Lacak Pesanan';
+  }
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function getStatusInfo(order) {
+  const status = String(order.status || 'unpaid').toLowerCase();
+  if (status === 'paid' || status === 'completed' || status === 'active') {
+    return { cls: 'status-paid', icon: 'check-circle-2', label: 'Lunas', color: '#6ee7b7', timelineStep: 3 };
+  }
+  if (status === 'pending') {
+    return { cls: 'status-pending', icon: 'clock', label: 'Menunggu Verifikasi', color: '#fcd34d', timelineStep: 2 };
+  }
+  if (status === 'rejected' || status === 'cancelled') {
+    return { cls: 'status-cancelled', icon: 'x-circle', label: 'Dibatalkan', color: '#fca5a5', timelineStep: -1 };
+  }
+  if (status === 'processing') {
+    return { cls: 'status-processing', icon: 'loader', label: 'Sedang Diproses', color: '#93c5fd', timelineStep: 2 };
+  }
+  // unpaid / default
+  return { cls: 'status-pending', icon: 'alert-circle', label: 'Belum Bayar', color: '#fcd34d', timelineStep: 1 };
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '-';
+  try {
+    return new Date(dateStr).toLocaleString('id-ID', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+  } catch { return dateStr; }
+}
+
+function getPlanLabel(order) {
+  const plan = String(order.planId || order.plan || 'basic').toLowerCase();
+  const map = { premium: 'Premium (AI-Assisted)', pro: 'Pro', basic: 'Basic (Gratis)', free: 'Basic (Gratis)' };
+  return map[plan] || plan;
+}
+
+function getStudentName(order) {
+  return order.studentName || order.namaSiswa || order.formData?.namaSiswa || order.formData?.namaKelompok || '-';
+}
+
+function showResult(order) {
+  const si = getStatusInfo(order);
+  const isPaid = si.timelineStep >= 3;
+  const isUnpaid = si.timelineStep <= 1;
+  const isCancelled = si.timelineStep < 0;
+
+  const timeline = [
+    { label: 'Pesanan Dibuat', desc: formatDate(order.createdAt || order.date), step: 1 },
+    { label: 'Menunggu Verifikasi Transfer', desc: 'Admin akan memverifikasi bukti transfer Anda', step: 2 },
+    { label: 'Pembayaran Terverifikasi', desc: 'Dokumen penuh dapat diunduh', step: 3 },
+  ];
+
+  const waMsg = `Halo Admin JokiLaporan, saya ingin konfirmasi transfer pesanan ID: *${order.id}* untuk laporan *${getStudentName(order)}* (Paket ${getPlanLabel(order)}). Terlampir bukti transfer. Terima kasih! 🙏`;
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+  const previewUrl = `preview.html?id=${encodeURIComponent(order.id)}`;
+
+  const resultHtml = `
+    <div class="status-result-card ${si.cls}">
+      <div class="status-header">
+        <div class="status-icon-wrap">
+          <i data-lucide="${si.icon}" style="width:26px;height:26px"></i>
+        </div>
+        <div>
+          <div class="status-label">
+            <i data-lucide="${si.icon}" style="width:10px;height:10px"></i>
+            ${si.label}
+          </div>
+          <div class="status-order-id">${order.id}</div>
+        </div>
+      </div>
+
+      <!-- Info Grid -->
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-item-label">Nama / Kelompok</div>
+          <div class="info-item-value">${getStudentName(order)}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Paket</div>
+          <div class="info-item-value">${getPlanLabel(order)}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Tanggal Pesan</div>
+          <div class="info-item-value">${formatDate(order.createdAt || order.date)}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-label">Harga</div>
+          <div class="info-item-value">${order.totalPrice ? 'Rp ' + Number(order.totalPrice).toLocaleString('id-ID') : (order.price ? 'Rp ' + Number(order.price).toLocaleString('id-ID') : '-')}</div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline" ${isCancelled ? 'style="display:none"' : ''}>
+        ${timeline.map(t => {
+          let dotCls = 'pending';
+          if (isCancelled) dotCls = 'pending';
+          else if (si.timelineStep > t.step) dotCls = 'done';
+          else if (si.timelineStep === t.step) dotCls = 'active';
+          const icon = dotCls === 'done' ? 'check' : dotCls === 'active' ? 'clock' : 'circle';
+          return `
+            <div class="timeline-item">
+              <div class="timeline-dot ${dotCls}">
+                <i data-lucide="${icon}" style="width:14px;height:14px"></i>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-title" style="color:${dotCls === 'pending' ? '#475569' : '#e2e8f0'}">${t.label}</div>
+                <div class="timeline-desc">${t.desc}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Actions -->
+      <div class="result-actions">
+        ${isPaid ? `
+          <a href="${previewUrl}" class="view-preview-btn">
+            <i data-lucide="eye" style="width:16px;height:16px"></i>
+            Buka & Unduh Laporan
+          </a>
+        ` : isCancelled ? `
+          <a href="generate.html" class="view-preview-btn" style="border-color:rgba(239,68,68,0.3);color:#fca5a5">
+            <i data-lucide="refresh-cw" style="width:16px;height:16px"></i>
+            Buat Laporan Baru
+          </a>
+        ` : `
+          <a href="${waUrl}" target="_blank" class="wa-confirm-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Konfirmasi Transfer via WhatsApp
+          </a>
+          <a href="${previewUrl}" class="view-preview-btn">
+            <i data-lucide="eye" style="width:16px;height:16px"></i>
+            Lihat Preview Laporan
+          </a>
+        `}
+        <button class="copy-id-btn" onclick="copyOrderId('${order.id}')">
+          <i data-lucide="copy" style="width:13px;height:13px"></i>
+          Salin ID Pesanan (${order.id})
+        </button>
+      </div>
+    </div>
+  `;
+
+  const area = document.getElementById('result-area');
+  area.innerHTML = resultHtml;
+  area.classList.add('visible');
+  area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function showNotFound(query, isId) {
+  const waMsg = `Halo Admin JokiLaporan, saya tidak menemukan pesanan dengan ${isId ? 'ID' : 'Nomor HP'}: *${query}*. Mohon bantuannya. Terima kasih!`;
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+  const area = document.getElementById('result-area');
+  area.innerHTML = `
+    <div class="track-not-found">
+      <div class="track-not-found-icon">
+        <i data-lucide="package-x" style="width:28px;height:28px"></i>
+      </div>
+      <h3 style="font-size:1.1rem;font-weight:700;color:#fca5a5;margin-bottom:0.5rem">Pesanan Tidak Ditemukan</h3>
+      <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:1.5rem;line-height:1.6">
+        ${isId ? 'ID pesanan' : 'Nomor HP'} <strong style="color:#e2e8f0">"${query}"</strong> tidak ditemukan dalam sistem kami.<br>
+        Pastikan ${isId ? 'ID pesanan' : 'nomor HP'} yang dimasukkan sudah benar.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;max-width:360px;margin:0 auto">
+        <a href="${waUrl}" target="_blank" class="wa-confirm-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hubungi Admin via WhatsApp
+        </a>
+        <a href="generate.html" class="view-preview-btn">
+          <i data-lucide="plus" style="width:15px;height:15px"></i>
+          Buat Laporan Baru
+        </a>
+      </div>
+    </div>
+  `;
+  area.classList.add('visible');
+  area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function showError(msg) {
+  const area = document.getElementById('result-area');
+  area.innerHTML = `
+    <div style="text-align:center;padding:1.5rem;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;color:#fca5a5;font-size:0.88rem">
+      <i data-lucide="alert-circle" style="width:20px;height:20px;display:block;margin:0 auto 0.5rem"></i>
+      ${msg}
+    </div>
+  `;
+  area.classList.add('visible');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function copyOrderId(id) {
+  navigator.clipboard.writeText(id).then(() => {
+    if (typeof APP !== 'undefined') {
+      APP.notify('ID Pesanan berhasil disalin!', 'success');
+    } else {
+      alert('ID disalin: ' + id);
+    }
+  }).catch(() => {
+    if (typeof APP !== 'undefined') APP.notify('Salin manual: ' + id, 'info');
+  });
+}
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  renderRecent();
+
+  // Pre-fill from URL query param ?id=ORD-...
+  const params = new URLSearchParams(window.location.search);
+  const urlId = params.get('id') || params.get('orderId');
+  if (urlId) {
+    document.getElementById('order-id-input').value = urlId.toUpperCase();
+    doSearch();
+  }
+});
+</script>
+
+</body>
+</html>

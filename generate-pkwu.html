@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Laporan PKWU Wirausaha — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JokiLaporan">
+  <meta name="description" content="Generator Laporan Hasil Praktik PKWU (Prakarya dan Kewirausahaan) SMK/SMA lengkap dengan identitas kelompok, analisis produk, SWOT, alur produksi, kalkulasi otomatis HPP & BEP, serta lampiran dokumentasi.">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <script src="scripts/packages.js"></script>
+  <style>
+    /* ====== LIGHT DASHBOARD SAAS THEME (MATCHING HOMEPAGE & PKWU AMBER) ====== */
+    :root {
+      --primary: #d97706;
+      --primary-light: #f59e0b;
+      --primary-dark: #b45309;
+      --secondary: #ea580c;
+      --secondary-light: #fb923c;
+      --accent: #d97706;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #2563eb;
+
+      /* Light Theme Surface Colors */
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-glass: #ffffff;
+      --bg-glass-hover: #f1f5f9;
+
+      /* Crisp Light Borders */
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-primary: #d97706;
+
+      /* Clear Slate Typography */
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      /* Gradients */
+      --grad-primary: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      --grad-secondary: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --grad-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+      /* Soft Modern Shadows */
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.08);
+      --shadow-primary: 0 4px 14px rgba(217, 119, 6, 0.25);
+    }
+
+    body {
+      background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    .pkwu-container h1, .pkwu-container h2, .pkwu-container h3, .pkwu-container h4, .pkwu-container h5, .pkwu-container h6 {
+      color: #0f172a !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    .pkwu-container p {
+      color: #64748b !important;
+    }
+
+    /* Modern Light Navbar & Logo */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    }
+    .navbar-logo {
+      color: #0f172a !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-weight: 800 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.6rem !important;
+      font-size: 1.35rem !important;
+      text-decoration: none !important;
+    }
+    .navbar-logo .text-gradient,
+    .text-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 800 !important;
+      display: inline-block !important;
+    }
+    .navbar-logo span:last-child {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-radius: 10px !important;
+      width: 36px !important;
+      height: 36px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25) !important;
+      flex-shrink: 0 !important;
+    }
+    .navbar .badge {
+      background: #fffbeb !important;
+      color: #b45309 !important;
+      border: 1px solid #fde68a !important;
+      font-weight: 600 !important;
+    }
+    .navbar a.btn-ghost {
+      color: #475569 !important;
+      font-weight: 500 !important;
+    }
+    .navbar a.btn-ghost:hover {
+      color: #0f172a !important;
+      background: #f1f5f9 !important;
+    }
+
+    /* Wizard Step Indicators */
+    .wizard-steps::before {
+      background: #e2e8f0 !important;
+    }
+    .wizard-step-node {
+      background: #ffffff !important;
+      border: 2px solid #cbd5e1 !important;
+      color: #64748b !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+    }
+    .wizard-step-label {
+      color: #64748b !important;
+    }
+    .wizard-step-node.active {
+      border-color: #d97706 !important;
+      background: #d97706 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
+    }
+    .wizard-step-node.active .wizard-step-label {
+      color: #d97706 !important;
+      font-weight: 700 !important;
+    }
+    .wizard-step-node.completed {
+      border-color: #059669 !important;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+    }
+    .wizard-step-node.completed .wizard-step-label {
+      color: #059669 !important;
+      font-weight: 700 !important;
+    }
+    }
+
+    /* Autosave and action bar */
+    #pkwu-autosave-status {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      color: #1e40af !important;
+    }
+    #pkwu-autosave-icon {
+      color: #2563eb !important;
+    }
+    #btn-pkwu-save {
+      background: #ffffff !important;
+      border: 1.5px solid #fde68a !important;
+      color: #d97706 !important;
+    }
+    #btn-pkwu-save:hover {
+      background: #fffbeb !important;
+    }
+
+    /* Cards */
+    .pkwu-container .card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+      color: #0f172a !important;
+    }
+
+    /* Form Inputs */
+    .pkwu-container .form-label {
+      color: #1e293b !important;
+      font-weight: 600 !important;
+    }
+    .pkwu-container .form-input,
+    .pkwu-container .form-select,
+    .pkwu-container .form-textarea,
+    .pkwu-container input[type="text"],
+    .pkwu-container input[type="number"],
+    .pkwu-container input[type="date"],
+    .pkwu-container textarea,
+    .pkwu-container select {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      border-radius: 10px !important;
+      font-size: 0.92rem !important;
+    }
+    .pkwu-container input::placeholder,
+    .pkwu-container textarea::placeholder {
+      color: #94a3b8 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+    }
+    .pkwu-container input:focus,
+    .pkwu-container textarea:focus,
+    .pkwu-container select:focus {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15) !important;
+      background: #ffffff !important;
+    }
+    .pkwu-container .form-hint {
+      color: #64748b !important;
+    }
+
+    /* Category Cards */
+    .cat-card {
+      border: 1.5px solid #e2e8f0 !important;
+      background: #ffffff !important;
+      border-radius: 14px !important;
+      color: #0f172a !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    }
+    .cat-card:hover {
+      border-color: #f59e0b !important;
+      background: #fffbeb !important;
+    }
+    .cat-card.active {
+      border-color: #d97706 !important;
+      background: #fef3c7 !important;
+      box-shadow: 0 0 0 2px #d97706 !important;
+    }
+    .cat-card-title {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    .cat-card-desc {
+      color: #64748b !important;
+    }
+
+    /* Financial Calculator Card */
+    .calc-card {
+      background: #ffffff !important;
+      border: 1.5px solid #fed7aa !important;
+      border-radius: 16px !important;
+      box-shadow: 0 4px 20px rgba(217, 119, 6, 0.08) !important;
+    }
+    .calc-card > div:first-child {
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .calc-card > div:first-child > div:first-child {
+      color: #0f172a !important;
+    }
+    .calc-stat-box {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px !important;
+    }
+    .calc-stat-box > div:first-child {
+      color: #64748b !important;
+      font-weight: 500 !important;
+    }
+    .calc-stat-box.highlight {
+      border-color: #86efac !important;
+      background: #ecfdf5 !important;
+    }
+    .calc-stat-val {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+    .calc-stat-val.profit {
+      color: #059669 !important;
+    }
+    .calc-stat-val.warning {
+      color: #d97706 !important;
+    }
+
+    /* Photo Slots */
+    .pkwu-photo-slot {
+      border: 2px dashed #cbd5e1 !important;
+      border-radius: 14px !important;
+      background: #f8fafc !important;
+    }
+    .pkwu-photo-slot:hover {
+      border-color: #d97706 !important;
+      background: #fffbeb !important;
+    }
+    .pkwu-photo-slot [style*="color:white"],
+    .pkwu-photo-slot div[style*="color:white"] {
+      color: #0f172a !important;
+    }
+    .pkwu-photo-slot [style*="color:#94a3b8"],
+    .pkwu-photo-slot div[style*="color:#94a3b8"] {
+      color: #64748b !important;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25) !important;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #b45309 0%, #92400e 100%) !important;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35) !important;
+    }
+    .btn-outline {
+      background: #ffffff !important;
+      color: #d97706 !important;
+      border: 1.5px solid #d97706 !important;
+      font-weight: 600 !important;
+    }
+    .btn-outline:hover {
+      background: #fffbeb !important;
+    }
+    .btn-ghost {
+      background: transparent !important;
+      color: #475569 !important;
+    }
+    .btn-ghost:hover {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+
+    /* Step 5 Final Success Box */
+    .pkwu-container div[style*="background:rgba(245,158,11,0.08)"] {
+      background: #fffbeb !important;
+      border: 1.5px solid #fde68a !important;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.08) !important;
+    }
+    .pkwu-container div[style*="background:rgba(245,158,11,0.08)"] h4 {
+      color: #92400e !important;
+    }
+    .pkwu-container div[style*="background:rgba(245,158,11,0.08)"] p {
+      color: #78350f !important;
+    }
+
+    .pkwu-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6.5rem 1.25rem 5rem;
+    }
+    .wizard-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .wizard-steps::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+    .wizard-step-node {
+      position: relative;
+      z-index: 2;
+      background: #111118;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .wizard-step-node.active {
+      border-color: #f59e0b;
+      background: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 0 16px rgba(245,158,11,0.5);
+    }
+    .wizard-step-node.completed {
+      border-color: #10b981;
+      background: #10b981;
+      color: white;
+    }
+    .wizard-step-label {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .pkwu-container .card,
+    .pkwu-container .card * {
+      min-width: 0;
+    }
+    .pkwu-container .card .btn {
+      max-width: 100%;
+      white-space: normal;
+      line-height: 1.3;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .pkwu-container .card [style*="justify-content:space-between"],
+    .pkwu-container .card [style*="justify-content: space-between"] {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .pkwu-container .card input,
+    .pkwu-container .card textarea {
+      width: 100%;
+      max-width: 100%;
+    }
+    .wizard-step-node.active .wizard-step-label {
+      color: #f59e0b;
+    }
+    @media (max-width: 600px) {
+      .pkwu-container {
+        padding: 7.5rem 1rem 3rem;
+      }
+      .navbar {
+        padding: 0.55rem 0;
+      }
+      .navbar-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem;
+      }
+      .navbar-logo {
+        width: auto !important;
+        justify-content: flex-start !important;
+      }
+      .navbar-inner > div:last-child {
+        display: flex;
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 0.5rem !important;
+      }
+      .navbar-inner > div:last-child .badge {
+        min-width: 0;
+        white-space: normal;
+        line-height: 1.25;
+      }
+      .navbar-inner > div:last-child .btn {
+        flex-shrink: 0;
+      }
+      .pkwu-container > div:first-child {
+        margin-bottom: 1.75rem !important;
+      }
+      .pkwu-container > div:first-child h1 {
+        font-size: clamp(1.55rem, 7vw, 2rem) !important;
+        overflow-wrap: anywhere;
+      }
+      .wizard-steps {
+        gap: 0.1rem;
+        margin-bottom: 3.75rem !important;
+      }
+      .wizard-step-node {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+      }
+      .wizard-step-label {
+        top: 44px;
+        width: min(70px, 18vw);
+        white-space: normal;
+        text-align: center;
+        font-size: 0.68rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      .pkwu-container .card {
+        padding: 1.25rem !important;
+      }
+      .pkwu-container .card h3 {
+        align-items: flex-start !important;
+        font-size: 1.08rem !important;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .member-item {
+        align-items: stretch;
+      }
+      .cat-grid,
+      .calc-stat-grid,
+      .pkwu-photo-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      }
+      .calc-card {
+        padding: 1rem;
+      }
+      .calc-stat-val {
+        font-size: clamp(1rem, 5vw, 1.25rem);
+        overflow-wrap: anywhere;
+      }
+    }
+    @media (min-width: 601px) and (max-width: 800px) {
+      .pkwu-container .card { padding: 1.5rem !important; }
+      .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Category Cards */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .cat-card {
+      border: 1.5px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cat-card:hover {
+      border-color: #f59e0b;
+      background: rgba(245,158,11,0.06);
+      transform: translateY(-2px);
+    }
+    .cat-card.active {
+      border-color: #f59e0b;
+      background: rgba(245,158,11,0.14);
+      box-shadow: 0 0 15px rgba(245,158,11,0.25);
+    }
+    .cat-card-icon {
+      font-size: 2rem;
+    }
+    .cat-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: white;
+    }
+    .cat-card-desc {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    /* Financial Calculator Card */
+    .calc-card {
+      background: linear-gradient(145deg, rgba(30,41,59,0.7), rgba(15,23,42,0.9));
+      border: 1.5px solid rgba(56,189,248,0.25);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .calc-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .calc-stat-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .calc-stat-box.highlight {
+      border-color: #10b981;
+      background: rgba(16,185,129,0.1);
+    }
+    .calc-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+    .calc-stat-val.profit {
+      color: #34d399;
+    }
+    .calc-stat-val.warning {
+      color: #fbbf24;
+    }
+
+    /* Photo Slots */
+    .pkwu-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .pkwu-photo-slot {
+      border: 2px dashed rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      min-width: 0;
+    }
+    .pkwu-photo-slot:hover {
+      border-color: #f59e0b;
+      background: rgba(245,158,11,0.04);
+    }
+    .pkwu-photo-preview {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: none;
+      margin-bottom: 0.5rem;
+      background: #fff;
+    }
+
+    /* Member List items */
+    .member-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-step {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .form-step.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-mobile-toggle {
+      display: none !important;
+    }
+
+    /* Hide injected Masuk/Daftar buttons — replaced by custom dropdown */
+    .navbar-actions .btn-ghost.btn-sm:not(.btn-pwa-nav):not([href]),
+    .navbar-actions .btn-primary.btn-sm:not([href]) {
+      display: none !important;
+    }
+
+    /* Custom Masuk dropdown */
+    .nav-auth-dropdown {
+      position: relative;
+      display: inline-flex;
+    }
+    .nav-auth-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 1rem;
+      background: #d97706;
+      color: #fff !important;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .nav-auth-btn:hover { background: #b45309; }
+    .nav-auth-btn svg { transition: transform 0.2s; }
+    .nav-auth-dropdown.open .nav-auth-btn svg { transform: rotate(180deg); }
+    .nav-auth-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 160px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      overflow: hidden;
+      z-index: 9999;
+    }
+    .nav-auth-dropdown.open .nav-auth-menu { display: block; }
+    .nav-auth-menu button {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.7rem 1.1rem;
+      background: none;
+      border: none;
+      font-size: 0.875rem;
+      color: #0f172a;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .nav-auth-menu button:hover { background: #fef3c7; }
+    .nav-auth-menu .auth-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><i data-lucide="file-text"></i></div>
+        <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="badge" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-weight:600">
+          <i data-lucide="shopping-bag" style="width:13px;height:13px"></i> Mode PKWU Wirausaha
+        </span>
+        <a href="generate.html" class="btn btn-ghost btn-sm" style="color:#475569;font-weight:500">
+          <i data-lucide="refresh-cw" style="width:13px;height:13px"></i> Mode PKL
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="pkwu-container">
+
+  <!-- Header Title -->
+  <div style="text-align:center;margin-bottom:2.5rem">
+    <h1 style="font-size:2rem;font-weight:800;color:#0f172a;margin:0 0 0.5rem;">
+      Susun Laporan PKWU Wirausaha Lengkap
+    </h1>
+    <p style="color:#94a3b8;font-size:0.95rem;max-width:650px;margin:0 auto;">
+      Isi identitas kelompok, produk, alur produksi, dan data biaya. Sistem akan menyusun 6 BAB, analisis SWOT, strategi pemasaran, serta perhitungan HPP dan perkiraan target pengembalian modal.
+    </p>
+
+    <!-- Switcher between PKL and PKWU -->
+    <div style="display:flex;justify-content:center;margin-top:1.5rem">
+      <div style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
+        <a href="generate.html" class="btn btn-sm btn-ghost" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem;color:var(--text-secondary)">
+          <i data-lucide="file-text"></i> Laporan PKL (Individu)
+        </a>
+        <a href="generate-pkwu.html" class="btn btn-sm btn-primary" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem;background:linear-gradient(135deg, #d97706, #b45309);border-color:#f59e0b">
+          <i data-lucide="shopping-bag"></i> Laporan PKWU (Kelompok)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wizard Steps Indicator -->
+  <div class="wizard-steps" style="margin-bottom:3.5rem;">
+    <div class="wizard-step-node active" id="step-node-1" onclick="goToStep(1)">
+      1
+      <span class="wizard-step-label">1. Sekolah &amp; Tim</span>
+    </div>
+    <div class="wizard-step-node" id="step-node-2" onclick="goToStep(2)">
+      2
+      <span class="wizard-step-label">2. Profil Produk</span>
+    </div>
+    <div class="wizard-step-node" id="step-node-3" onclick="goToStep(3)">
+      3
+      <span class="wizard-step-label">3. Operasional</span>
+    </div>
+    <div class="wizard-step-node" id="step-node-4" onclick="goToStep(4)">
+      4
+      <span class="wizard-step-label">4. Finansial &amp; HPP</span>
+    </div>
+    <div class="wizard-step-node" id="step-node-5" onclick="goToStep(5)">
+      5
+      <span class="wizard-step-label">5. Lampiran</span>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin:1rem 0 1.5rem">
+    <a href="dashboard.html" class="btn btn-ghost btn-sm" style="color:var(--text-secondary)">
+      <i data-lucide="arrow-left"></i> Kembali ke Dashboard
+    </a>
+    <div style="display:inline-flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+      <div id="pkwu-autosave-status" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);background:rgba(255,255,255,0.04);padding:0.35rem 0.75rem;border-radius:20px;border:1px solid rgba(255,255,255,0.1)">
+        <i data-lucide="cloud" id="pkwu-autosave-icon" style="width:14px;height:14px;color:#f59e0b"></i>
+        <span id="pkwu-autosave-text">Tersimpan otomatis</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-manual-save-pkwu" onclick="manualSavePkwuDraft()" style="padding:0.35rem 0.85rem;font-size:0.8rem;background:#2563eb;border-color:#2563eb;color:#fff">
+        <i data-lucide="save" style="width:13px;height:13px"></i> Simpan Draft
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="clearPkwuDraft()" style="padding:0.35rem 0.65rem;font-size:0.8rem;color:var(--text-muted)" title="Mulai ulang dari awal">
+        <i data-lucide="rotate-ccw" style="width:13px;height:13px"></i> Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- FORM CONTAINER -->
+  <div class="card" style="background:#111118;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2rem;box-shadow:0 12px 36px rgba(0,0,0,0.3);">
+
+    <!-- STEP 1: SEKOLAH & TIM KELOMPOK -->
+    <div class="form-step active" id="step-1">
+      <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="users" style="color:#f59e0b"></i> Langkah 1: Identitas Sekolah &amp; Tim Kelompok
+      </h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Sekolah *</label>
+          <input type="text" id="sekolah" class="form-input" placeholder="Contoh: SMK Negeri 1 Pracimantoro">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kota Sekolah *</label>
+          <input type="text" id="kota" class="form-input" placeholder="Contoh: Wonogiri">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kelas *</label>
+          <input type="text" id="kelas" class="form-input" placeholder="Contoh: XII TKJ 1 / XII IPA 2">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tahun Ajaran *</label>
+          <input type="text" id="tahunAjaran" class="form-input" placeholder="Contoh: 2026/2027">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Tanggal Praktik *</label>
+          <input type="date" id="tanggalPraktik" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tempat Praktik *</label>
+          <input type="text" id="tempatPraktik" class="form-input" placeholder="Contoh: Ruang kelas atau rumah anggota">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Guru Pembimbing / Pengampu PKWU *</label>
+          <input type="text" id="guru" class="form-input" placeholder="Contoh: Dra. Sri Wahyuni, M.Pd.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mata Pelajaran</label>
+          <input type="text" id="mataPelajaran" class="form-input" value="Prakarya dan Kewirausahaan (PKWU)">
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.08);margin:1.5rem 0;padding-top:1.5rem;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nama Kelompok Wirausaha *</label>
+            <input type="text" id="namaKelompok" class="form-input" placeholder="Contoh: Kelompok 3 Jamur Crispy">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Ketua Kelompok *</label>
+            <input type="text" id="ketuaKelompok" class="form-input" placeholder="Nama ketua kelompok">
+            <small style="color:#94a3b8;font-size:0.75rem;display:block;margin-top:0.35rem;line-height:1.4;">Cover laporan murni memuat nama anggota kelompok tanpa jabatan. Nama Ketua dan rincian seksi tugas (Produksi, Promosi, Keuangan, Logistik) ditempatkan di BAB II Struktur Tim.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Daftar Anggota Kelompok (Minimal 2-5 Orang)</span>
+            <button type="button" class="btn btn-xs btn-outline" onclick="addMemberField()" style="color:#f59e0b;border-color:rgba(245,158,11,0.4)">
+              <i data-lucide="plus" style="width:12px;height:12px"></i> Tambah Anggota
+            </button>
+          </label>
+          <div id="members-list">
+            <div class="member-item">
+              <input type="text" class="form-input member-name" placeholder="Nama Anggota 1">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()" style="color:#ef4444" title="Hapus"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
+            </div>
+            <div class="member-item">
+              <input type="text" class="form-input member-name" placeholder="Nama Anggota 2">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()" style="color:#ef4444" title="Hapus"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
+            </div>
+            <div class="member-item">
+              <input type="text" class="form-input member-name" placeholder="Nama Anggota 3">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()" style="color:#ef4444" title="Hapus"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:2rem;">
+        <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+          Lanjut ke Profil Produk <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: PROFIL PRODUK & ANALISIS BISNIS -->
+    <div class="form-step" id="step-2">
+      <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="package" style="color:#f59e0b"></i> Langkah 2: Profil &amp; Karakteristik Produk Wirausaha
+      </h3>
+
+      <div class="form-group">
+        <label class="form-label">Pilih Kategori Produk *</label>
+        <div class="cat-grid">
+          <div class="cat-card active" data-cat="MAKANAN" onclick="selectCategory('MAKANAN', this)">
+            <span class="cat-card-icon">🍔</span>
+            <span class="cat-card-title">Makanan &amp; Minuman</span>
+            <span class="cat-card-desc">Kuliner, snack, pastry, boba</span>
+          </div>
+          <div class="cat-card" data-cat="KERAJINAN" onclick="selectCategory('KERAJINAN', this)">
+            <span class="cat-card-icon">🎨</span>
+            <span class="cat-card-title">Kerajinan Tangan</span>
+            <span class="cat-card-desc">Handmade, hiasan, anyaman</span>
+          </div>
+          <div class="cat-card" data-cat="FASHION" onclick="selectCategory('FASHION', this)">
+            <span class="cat-card-icon">👕</span>
+            <span class="cat-card-title">Fashion &amp; Aksesoris</span>
+            <span class="cat-card-desc">Totebag, kaos, gelang, jilbab</span>
+          </div>
+          <div class="cat-card" data-cat="AGROBISNIS" onclick="selectCategory('AGROBISNIS', this)">
+            <span class="cat-card-icon">🌿</span>
+            <span class="cat-card-title">Tanaman &amp; Agrobisnis</span>
+            <span class="cat-card-desc">Hidroponik, sukulen, olahan tani</span>
+          </div>
+          <div class="cat-card" data-cat="TEKNOLOGI" onclick="selectCategory('TEKNOLOGI', this)">
+            <span class="cat-card-icon">💻</span>
+            <span class="cat-card-title">Teknologi &amp; Digital</span>
+            <span class="cat-card-desc">Desain grafis, web, aplikasi</span>
+          </div>
+          <div class="cat-card" data-cat="JASA" onclick="selectCategory('JASA', this)">
+            <span class="cat-card-icon">🛠️</span>
+            <span class="cat-card-title">Jasa &amp; Servis</span>
+            <span class="cat-card-desc">Servis PC, cuci sepatu, printing</span>
+          </div>
+        </div>
+        <input type="hidden" id="kategori" value="MAKANAN">
+      </div>
+
+      <p style="color:#cbd5e1;font-size:0.82rem;margin:-0.5rem 0 1rem;">Template unggulan admin: Jamur Crispy dengan harga awal Rp4.500 per pcs. Nama produk dan harga bisa disesuaikan; biaya serta jumlah produksi wajib diisi berdasarkan data kegiatan klien.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Produk / Merek *</label>
+          <input type="text" id="namaProduk" class="form-input" placeholder="Contoh: Jamur Crispy" value="Jamur Crispy">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Segmen Konsumen Utama</label>
+          <input type="text" id="targetPasar" class="form-input" placeholder="Contoh: Siswa dan warga sekolah">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Deskripsi Singkat Produk</label>
+        <textarea id="deskripsiProduk" class="form-textarea" rows="3" placeholder="Jelaskan produk berdasarkan bahan, rasa, ukuran, dan kemasan yang benar-benar digunakan."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Keunggulan &amp; Nilai Jual Produk (Unique Selling Point)</label>
+        <textarea id="keunggulanProduk" class="form-textarea" rows="2" placeholder="Tuliskan keunggulan yang memang dimiliki produk, misalnya tekstur, bumbu, atau kemasan."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Cara Pemasaran yang Benar-Benar Dilakukan</label>
+        <textarea id="strategiPemasaran" class="form-textarea" rows="2" placeholder="Contoh: Menawarkan langsung kepada teman sekelas dan menerima pesanan melalui WhatsApp."></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;">
+        <button type="button" class="btn btn-outline" onclick="goToStep(1)">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+          Lanjut ke Operasional <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: METODE PRODUKSI & OPERASIONAL -->
+    <div class="form-step" id="step-3">
+      <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="cog" style="color:#f59e0b"></i> Langkah 3: Alat, Bahan &amp; Alur Kerja Produksi
+      </h3>
+
+      <div class="form-group">
+        <label class="form-label">Alat dan Perlengkapan yang Digunakan (Satu per baris)</label>
+        <textarea id="alat" class="form-textarea" rows="4" placeholder="Tulis alat yang benar-benar digunakan, satu alat per baris. Contoh: kompor, wajan, saringan."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Jenis Kemasan yang Digunakan</label>
+        <textarea id="kemasanProduk" class="form-textarea" rows="2" placeholder="Contoh: Plastik bening dan stiker label. Isi sesuai kemasan yang benar-benar digunakan."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="jamurKg">Jamur tiram (kg) — khusus Jamur Crispy</label>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="jamurKg">Jumlah jamur (kg)</label>
+            <input type="number" id="jamurKg" class="form-input" min="0" step="0.01" placeholder="Contoh: 2" oninput="calculateFinances()">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hargaJamurPerKg">Harga jamur per kg (Rp)</label>
+            <input type="number" id="hargaJamurPerKg" class="form-input" min="0" step="1" placeholder="Contoh: 25.000" oninput="calculateFinances()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subtotal jamur</label>
+            <output id="subtotalJamur" class="form-input" style="display:block;min-height:42px;">Rp 0</output>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bahanLainnya">Bahan lain dan harga (manual)</label>
+        <p style="color:#94a3b8;font-size:0.82rem;margin:0 0 0.5rem;">Tulis satu bahan per baris dengan format <strong>Nama bahan: Rp harga</strong>. Contoh: Tepung: Rp 12.000 · Minyak: Rp 8.000 · Bumbu: Rp 3.000. Sistem membaca angka setelah “Rp” dan menjumlahkannya otomatis.</p>
+        <textarea id="bahanLainnya" class="form-textarea" rows="4" placeholder="Tepung: Rp 12.000&#10;Minyak: Rp 8.000&#10;Bumbu: Rp 3.000" oninput="calculateFinances()"></textarea>
+        <p id="bahanLainnyaError" role="status" style="display:none;color:#fca5a5;font-size:0.82rem;margin:0.4rem 0 0;"></p>
+        <p style="color:#cbd5e1;font-size:0.85rem;margin:0.75rem 0 0;">Total rincian bahan: <strong id="ingredient-total">Rp 0</strong></p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Langkah-Langkah Proses Pembuatan (Alur Produksi)</label>
+        <textarea id="langkahProduksi" class="form-textarea" rows="5" placeholder="Jelaskan urutan produksi yang benar-benar dilakukan dari persiapan bahan sampai pengemasan."></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;">
+        <button type="button" class="btn btn-outline" onclick="goToStep(2)">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(4)">
+          Lanjut ke Kalkulasi Keuangan <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: KEUANGAN, HPP & HITUNG OTOMATIS BEP -->
+    <div class="form-step" id="step-4">
+      <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="calculator" style="color:#f59e0b"></i> Langkah 4: Laporan Finansial &amp; Perhitungan HPP
+      </h3>
+
+      <div class="form-group">
+        <label class="form-label">Total Modal Produksi (Rp) *</label>
+        <input type="number" id="totalModal" class="form-input" min="0" step="1" placeholder="Isi total seluruh pengeluaran produksi" oninput="calculateFinances()">
+        <p style="color:#94a3b8;font-size:0.78rem;margin:0.4rem 0 0;">Masukkan satu angka total yang sudah mencakup bahan, kemasan, dan biaya operasional lainnya. Rincian harga bahan di langkah sebelumnya hanya sebagai detail pendukung, bukan biaya tambahan.</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Jumlah Produksi (Pcs) *</label>
+          <input type="number" id="jumlahProduksi" class="form-input" min="1" step="1" placeholder="Contoh: 50" oninput="calculateFinances()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Harga Jual per Pcs (Rp) *</label>
+          <input type="number" id="hargaJual" class="form-input" min="1" step="1" value="4500" oninput="calculateFinances()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jumlah Terjual (Pcs) *</label>
+          <input type="number" id="jumlahTerjual" class="form-input" min="0" step="1" placeholder="Isi jumlah yang benar-benar terjual" oninput="calculateFinances()">
+        </div>
+      </div>
+
+      <!-- LIVE FINANCIAL SUMMARY CARD -->
+      <div class="calc-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:0.75rem;">
+          <div style="font-weight:700;color:white;display:flex;align-items:center;gap:0.5rem;">
+            <i data-lucide="bar-chart-2" style="color:#38bdf8"></i> Rangkuman Finansial Otomatis
+          </div>
+          <span id="badge-profit-status" class="badge badge-warning">Lengkapi data keuangan</span>
+        </div>
+
+        <div class="calc-stat-grid">
+          <div class="calc-stat-box">
+            <div style="font-size:0.75rem;color:#94a3b8">Total Modal Usaha</div>
+            <div class="calc-stat-val" id="stat-total-modal">—</div>
+          </div>
+          <div class="calc-stat-box">
+            <div style="font-size:0.75rem;color:#94a3b8">HPP (Modal per Unit)</div>
+            <div class="calc-stat-val" id="stat-hpp">—</div>
+          </div>
+          <div class="calc-stat-box">
+            <div style="font-size:0.75rem;color:#94a3b8">Total Omset Penjualan</div>
+            <div class="calc-stat-val" id="stat-omset">—</div>
+          </div>
+          <div class="calc-stat-box highlight">
+            <div style="font-size:0.75rem;color:#94a3b8">Selisih Omzet dan Total Modal</div>
+            <div class="calc-stat-val" id="stat-laba">—</div>
+          </div>
+          <div class="calc-stat-box">
+            <div style="font-size:0.75rem;color:#94a3b8">Target Pengembalian Modal (Unit)</div>
+            <div class="calc-stat-val" id="stat-bep-unit">—</div>
+          </div>
+          <div class="calc-stat-box">
+            <div style="font-size:0.75rem;color:#94a3b8">Rasio Selisih terhadap Omzet</div>
+            <div class="calc-stat-val" id="stat-margin">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:2rem;">
+        <button type="button" class="btn btn-outline" onclick="goToStep(3)">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(5)">
+          Lanjut ke Lampiran Foto <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 5: LAMPIRAN FOTO DOKUMENTASI -->
+    <div class="form-step" id="step-5">
+      <h3 style="font-size:1.25rem;font-weight:700;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;">
+        <i data-lucide="camera" style="color:#f59e0b"></i> Langkah 5: Lampiran Dokumentasi Kegiatan Wirausaha
+      </h3>
+      <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:1rem;">
+        Upload foto kegiatan untuk dilampirkan pada laporan. Foto potret maupun lanskap akan disesuaikan ke bidang foto tanpa dipotong; pastikan foto yang diunggah adalah dokumentasi kegiatan kelompok.
+      </p>
+
+      <div class="pkwu-photo-grid">
+        <!-- Photo 1: Persiapan -->
+        <div class="pkwu-photo-slot" onclick="document.getElementById('file-photo-1').click()">
+          <img id="preview-photo-1" class="pkwu-photo-preview" alt="Foto Persiapan">
+          <div id="placeholder-photo-1">
+            <i data-lucide="image" style="width:36px;height:36px;color:#f59e0b;margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.85rem;font-weight:700;color:white">1. Persiapan &amp; Bahan</div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:4px">Klik untuk upload foto</div>
+          </div>
+          <input type="file" id="file-photo-1" accept="image/*" style="display:none" onchange="handlePhotoUpload(1, this)">
+        </div>
+
+        <!-- Photo 2: Produksi -->
+        <div class="pkwu-photo-slot" onclick="document.getElementById('file-photo-2').click()">
+          <img id="preview-photo-2" class="pkwu-photo-preview" alt="Foto Produksi">
+          <div id="placeholder-photo-2">
+            <i data-lucide="image" style="width:36px;height:36px;color:#f59e0b;margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.85rem;font-weight:700;color:white">2. Proses Produksi</div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:4px">Klik untuk upload foto</div>
+          </div>
+          <input type="file" id="file-photo-2" accept="image/*" style="display:none" onchange="handlePhotoUpload(2, this)">
+        </div>
+
+        <!-- Photo 3: Produk Jadi -->
+        <div class="pkwu-photo-slot" onclick="document.getElementById('file-photo-3').click()">
+          <img id="preview-photo-3" class="pkwu-photo-preview" alt="Foto Produk Jadi">
+          <div id="placeholder-photo-3">
+            <i data-lucide="image" style="width:36px;height:36px;color:#f59e0b;margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.85rem;font-weight:700;color:white">3. Produk Akhir &amp; Kemasan</div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:4px">Klik untuk upload foto</div>
+          </div>
+          <input type="file" id="file-photo-3" accept="image/*" style="display:none" onchange="handlePhotoUpload(3, this)">
+        </div>
+
+        <!-- Photo 4: Pemasaran -->
+        <div class="pkwu-photo-slot" onclick="document.getElementById('file-photo-4').click()">
+          <img id="preview-photo-4" class="pkwu-photo-preview" alt="Foto Pemasaran">
+          <div id="placeholder-photo-4">
+            <i data-lucide="image" style="width:36px;height:36px;color:#f59e0b;margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.85rem;font-weight:700;color:white">4. Pemasaran / Penjualan</div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:4px">Klik untuk upload foto</div>
+          </div>
+          <input type="file" id="file-photo-4" accept="image/*" style="display:none" onchange="handlePhotoUpload(4, this)">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:1.5rem;">
+        <label class="form-label">Sumber Referensi (opsional, satu sumber per baris)</label>
+        <textarea id="sumberReferensi" class="form-textarea" rows="3" placeholder="Cantumkan buku, artikel, atau sumber lain yang benar-benar digunakan. Kosongkan jika tidak menggunakan referensi luar."></textarea>
+      </div>
+
+      <!-- Action Final Button -->
+      <div style="background:rgba(245,158,11,0.08);border:1.5px solid rgba(245,158,11,0.3);border-radius:12px;padding:1.5rem;margin-top:2.5rem;text-align:center;">
+        <h4 style="font-size:1.15rem;font-weight:700;color:white;margin:0 0 0.5rem;">
+          🎉 Seluruh Data Praktik PKWU Lengkap Diisi!
+        </h4>
+        <p style="color:#94a3b8;font-size:0.88rem;max-width:600px;margin:0 auto 1.25rem;">
+          Klik tombol di bawah ini untuk melihat pratinjau live seluruh naskah A4 baku, cover, daftar isi, 6 bab lengkap, dan perhitungan finansial.
+        </p>
+
+        <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="goToStep(4)">
+            <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali
+          </button>
+          <button type="button" id="btn-generate-pkwu" class="btn btn-primary btn-lg" onclick="generateAndPreviewPkwu()" style="background:#f59e0b;border-color:#f59e0b;color:#0f172a;font-weight:800;">
+            <i data-lucide="eye" style="width:18px;height:18px"></i> Buka Pratinjau Naskah PKWU (Live Preview A4)
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
+<script src="scripts/pkwu-generator.js"></script>
+<script>
+let currentStep = 1;
+let selectedCategory = 'MAKANAN';
+let uploadedPhotos = [null, null, null, null];
+
+function selectCategory(cat, el) {
+  selectedCategory = cat;
+  document.getElementById('kategori').value = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function addMemberField() {
+  const container = document.getElementById('members-list');
+  const count = container.children.length + 1;
+  const div = document.createElement('div');
+  div.className = 'member-item';
+  div.innerHTML = `
+    <input type="text" class="form-input member-name" placeholder="Nama Anggota ${count}">
+    <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()" style="color:#ef4444" title="Hapus"><i data-lucide="trash-2" style="width:16px;height:16px"></i></button>
+  `;
+  container.appendChild(div);
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function collectIngredientData() {
+  const kgRaw = document.getElementById('jamurKg').value.trim();
+  const pricePerKgRaw = document.getElementById('hargaJamurPerKg').value.trim();
+  const quantityKg = Number(kgRaw);
+  const pricePerKg = Number(pricePerKgRaw);
+  const ingredients = [];
+  const mushroomHasInput = kgRaw !== '' || pricePerKgRaw !== '';
+
+  if (mushroomHasInput) {
+    ingredients.push({
+      nama: 'Jamur tiram',
+      jumlah: quantityKg,
+      satuan: 'kg',
+      hargaSatuan: pricePerKg,
+      subtotal: Number.isFinite(quantityKg) && Number.isFinite(pricePerKg) ? Math.round(quantityKg * pricePerKg) : 0,
+      quantityLabel: `${Number.isFinite(quantityKg) ? quantityKg.toLocaleString('id-ID') : '0'} kg`,
+      unitPriceLabel: formatRupiah(Number.isFinite(pricePerKg) ? pricePerKg : 0) + ' / kg',
+      lengkap: kgRaw !== '' && pricePerKgRaw !== '' && Number.isFinite(quantityKg) && quantityKg > 0 && Number.isFinite(pricePerKg) && pricePerKg >= 0
+    });
+  }
+
+  const rawOtherMaterials = document.getElementById('bahanLainnya').value;
+  const manualLines = rawOtherMaterials.split(/\r?\n/).map((text, index) => {
+    const line = text.trim();
+    if (!line) return null;
+    const match = line.match(/^(.+?)\s*[:=]\s*(?:Rp\s*)?([\d.,]+)\s*$/i);
+    if (!match) return { line, lineNumber: index + 1, valid: false };
+    const nama = match[1].trim();
+    const amountDigits = match[2].replace(/[.,]/g, '');
+    const amount = Number(amountDigits);
+    if (!nama || !Number.isSafeInteger(amount) || amount < 0) return { line, lineNumber: index + 1, valid: false };
+    const item = {
+      nama,
+      jumlah: 0,
+      satuan: '',
+      hargaSatuan: amount,
+      subtotal: amount,
+      quantityLabel: '—',
+      unitPriceLabel: '—',
+      lengkap: true,
+      manual: true
+    };
+    ingredients.push(item);
+    return { line, lineNumber: index + 1, valid: true };
+  }).filter(Boolean);
+
+  return {
+    items: ingredients,
+    manualLines,
+    invalidLines: manualLines.filter(item => !item.valid),
+    mushroomHasInput,
+    complete: (!mushroomHasInput || ingredients[0].lengkap) && manualLines.every(item => item.valid),
+    total: ingredients.reduce((sum, item) => sum + item.subtotal, 0)
+  };
+}
+
+function goToStep(step) {
+  currentStep = step;
+  document.querySelectorAll('.form-step').forEach((el, idx) => {
+    el.classList.toggle('active', (idx + 1) === step);
+  });
+  document.querySelectorAll('.wizard-step-node').forEach((el, idx) => {
+    el.classList.remove('active');
+    if ((idx + 1) === step) {
+      el.classList.add('active');
+    } else if ((idx + 1) < step) {
+      el.classList.add('completed');
+    }
+  });
+  window.scrollTo({ top: 120, behavior: 'smooth' });
+}
+
+function formatRupiah(num) {
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function calculateFinances() {
+  const modalInput = document.getElementById('totalModal').value.trim();
+  const totalModal = Number(modalInput) || 0;
+  const produksi = Number(document.getElementById('jumlahProduksi').value) || 0;
+  const harga = Number(document.getElementById('hargaJual').value) || 0;
+  const terjual = Number(document.getElementById('jumlahTerjual').value) || 0;
+  const ingredientData = collectIngredientData();
+  const totalBahan = ingredientData.total;
+
+  const hpp = produksi > 0 ? Math.round(totalModal / produksi) : 0;
+  const omset = harga * terjual;
+  const laba = omset - totalModal;
+  const bepUnit = harga > 0 ? Math.ceil(totalModal / harga) : null;
+  const margin = omset > 0 ? ((laba / omset) * 100).toFixed(1) : null;
+  const hasRequiredFinance = ['totalModal', 'jumlahProduksi', 'hargaJual', 'jumlahTerjual']
+    .every(id => document.getElementById(id).value.trim() !== '');
+  const costBreakdownValid = totalBahan <= totalModal;
+  const validProduction = produksi > 0 && terjual <= produksi && harga > 0
+    && totalModal >= 0 && costBreakdownValid
+    && ingredientData.complete && ingredientData.items.length > 0;
+
+  document.getElementById('subtotalJamur').textContent = formatRupiah(
+    ingredientData.items.find(item => !item.manual)?.subtotal || 0
+  );
+  document.getElementById('ingredient-total').textContent = formatRupiah(totalBahan);
+  const materialError = document.getElementById('bahanLainnyaError');
+  if (ingredientData.invalidLines.length) {
+    materialError.textContent = `Format baris ${ingredientData.invalidLines.map(item => item.lineNumber).join(', ')} belum terbaca. Gunakan “Nama bahan: Rp 12.000”.`;
+    materialError.style.display = 'block';
+  } else if (!ingredientData.complete) {
+    materialError.textContent = 'Lengkapi jumlah jamur dalam kg dan harga per kg, atau kosongkan keduanya.';
+    materialError.style.display = 'block';
+  } else {
+    materialError.textContent = '';
+    materialError.style.display = 'none';
+  }
+  document.getElementById('stat-total-modal').textContent = hasRequiredFinance ? formatRupiah(totalModal) : '—';
+  document.getElementById('stat-hpp').textContent = hasRequiredFinance && produksi > 0 ? formatRupiah(hpp) : '—';
+  document.getElementById('stat-omset').textContent = hasRequiredFinance && validProduction ? formatRupiah(omset) : '—';
+
+  const labaEl = document.getElementById('stat-laba');
+  labaEl.className = 'calc-stat-val';
+  if (!hasRequiredFinance || !validProduction) {
+    labaEl.textContent = '—';
+  } else if (laba >= 0) {
+    labaEl.textContent = '+ ' + formatRupiah(laba);
+    labaEl.className = 'calc-stat-val profit';
+  } else {
+    labaEl.textContent = '- ' + formatRupiah(Math.abs(laba));
+    labaEl.className = 'calc-stat-val warning';
+  }
+
+  document.getElementById('stat-bep-unit').textContent = !hasRequiredFinance || !validProduction
+    ? '—'
+    : bepUnit === null ? 'Tidak tercapai' : bepUnit + ' pcs';
+  document.getElementById('stat-margin').textContent = margin === null ? '—' : margin + '%';
+
+  const badge = document.getElementById('badge-profit-status');
+  if (!hasRequiredFinance || !validProduction) {
+    badge.textContent = totalBahan > totalModal
+      ? 'Rincian bahan melebihi modal'
+      : ingredientData.invalidLines.length || !ingredientData.complete
+        ? 'Periksa format rincian bahan'
+        : ingredientData.items.length === 0
+          ? 'Isi rincian bahan'
+          : terjual > produksi && produksi > 0
+            ? 'Penjualan melebihi produksi'
+            : 'Lengkapi/periksa data';
+    badge.className = 'badge badge-warning';
+  } else if (laba > 0) {
+    badge.textContent = 'Omzet melebihi total modal';
+    badge.className = 'badge badge-success';
+  } else if (laba === 0) {
+    badge.textContent = 'Omzet sama dengan total modal';
+    badge.className = 'badge badge-warning';
+  } else {
+    badge.textContent = 'Omzet belum menyamai modal';
+    badge.className = 'badge badge-danger';
+  }
+}
+
+function handlePhotoUpload(slotIndex, input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('Pilih file gambar yang valid.');
+    input.value = '';
+    return;
+  }
+  if (file.size > 20 * 1024 * 1024) {
+    alert('Ukuran foto maksimal 20 MB sebelum diproses.');
+    input.value = '';
+    return;
+  }
+  input.disabled = true;
+  const reader = new FileReader();
+  reader.onerror = function() {
+    input.disabled = false;
+    alert('Foto tidak dapat dibaca. Coba pilih file gambar lain.');
+  };
+  reader.onload = function() {
+    const source = new Image();
+    source.onerror = function() {
+      input.disabled = false;
+      alert('Foto tidak dapat dibuka. Gunakan file JPG, PNG, atau WEBP yang valid.');
+    };
+    source.onload = function() {
+      const maxDimension = 1600;
+      const scale = Math.min(1, maxDimension / Math.max(source.naturalWidth, source.naturalHeight));
+      const width = Math.max(1, Math.round(source.naturalWidth * scale));
+      const height = Math.max(1, Math.round(source.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        input.disabled = false;
+        alert('Foto tidak dapat diproses pada browser ini.');
+        return;
+      }
+      try {
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, width, height);
+        context.drawImage(source, 0, 0, width, height);
+        let dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        if (dataUrl.length > 750000) dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+        if (dataUrl.length > 750000) {
+          const smallerScale = 1200 / Math.max(width, height);
+          const smallerWidth = Math.max(1, Math.round(width * smallerScale));
+          const smallerHeight = Math.max(1, Math.round(height * smallerScale));
+          canvas.width = smallerWidth;
+          canvas.height = smallerHeight;
+          context.fillStyle = '#fff';
+          context.fillRect(0, 0, smallerWidth, smallerHeight);
+          context.drawImage(source, 0, 0, smallerWidth, smallerHeight);
+          dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+        }
+        if (!dataUrl.startsWith('data:image/jpeg;base64,')) {
+          throw new Error('Hasil pemrosesan gambar tidak valid.');
+        }
+        const totalPhotoSize = uploadedPhotos.reduce((total, photo, index) =>
+          total + (index === slotIndex - 1 ? dataUrl.length : photo ? photo.dataUrl.length : 0), 0);
+        if (dataUrl.length > 750000 || totalPhotoSize > 3000000) {
+          throw new Error('Ukuran gabungan foto terlalu besar.');
+        }
+        uploadedPhotos[slotIndex - 1] = { dataUrl, width: canvas.width, height: canvas.height };
+        const img = document.getElementById('preview-photo-' + slotIndex);
+        const placeholder = document.getElementById('placeholder-photo-' + slotIndex);
+        img.src = dataUrl;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+      } catch (error) {
+        console.error('Gagal memproses foto lampiran:', error);
+        alert('Foto gagal diproses. Coba simpan ulang foto sebagai JPG atau PNG lalu unggah kembali.');
+      } finally {
+        input.disabled = false;
+      }
+    };
+    source.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function collectPkwuData() {
+  const members = [];
+  document.querySelectorAll('.member-name').forEach(input => {
+    const val = (input.value || '').trim();
+    if (val) members.push(val);
+  });
+  const rincianBahanData = collectIngredientData();
+  const rincianBahan = rincianBahanData.items;
+  const totalBiayaBahan = rincianBahanData.total;
+
+  return {
+    reportType: 'pkwu',
+    sekolah: document.getElementById('sekolah').value.trim(),
+    kota: document.getElementById('kota').value.trim(),
+    kelas: document.getElementById('kelas').value.trim(),
+    tahunAjaran: document.getElementById('tahunAjaran').value.trim(),
+    tanggalPraktik: document.getElementById('tanggalPraktik').value,
+    tempatPraktik: document.getElementById('tempatPraktik').value.trim(),
+    guru: document.getElementById('guru').value.trim(),
+    mataPelajaran: document.getElementById('mataPelajaran').value.trim(),
+    namaKelompok: document.getElementById('namaKelompok').value.trim(),
+    ketuaKelompok: document.getElementById('ketuaKelompok').value.trim(),
+    anggota: members,
+    kategori: selectedCategory,
+    namaProduk: document.getElementById('namaProduk').value.trim(),
+    targetPasar: document.getElementById('targetPasar').value.trim(),
+    deskripsiProduk: document.getElementById('deskripsiProduk').value.trim(),
+    keunggulanProduk: document.getElementById('keunggulanProduk').value.trim(),
+    strategiPemasaran: document.getElementById('strategiPemasaran').value.trim(),
+    alat: document.getElementById('alat').value.trim(),
+    kemasanProduk: document.getElementById('kemasanProduk').value.trim(),
+    bahan: rincianBahan.map(item => item.manual
+      ? `${item.nama}: ${formatRupiah(item.subtotal)}`
+      : `${item.nama} (${item.quantityLabel}; ${item.unitPriceLabel}; subtotal ${formatRupiah(item.subtotal)})`).join('\n'),
+    rincianBahan,
+    bahanLainnya: document.getElementById('bahanLainnya').value.trim(),
+    jumlahJamurKg: Number(document.getElementById('jamurKg').value) || 0,
+    hargaJamurPerKg: Number(document.getElementById('hargaJamurPerKg').value) || 0,
+    rincianBahanValid: rincianBahanData.complete,
+    langkahProduksi: document.getElementById('langkahProduksi').value.trim(),
+    sumberReferensi: document.getElementById('sumberReferensi').value.trim(),
+    biayaBahan: totalBiayaBahan,
+    biayaOperasional: 0,
+    biayaLainnya: 0,
+    totalModal: Number(document.getElementById('totalModal').value) || 0,
+    jumlahProduksi: Number(document.getElementById('jumlahProduksi').value) || 1,
+    hargaJual: Number(document.getElementById('hargaJual').value) || 0,
+    jumlahTerjual: Number(document.getElementById('jumlahTerjual').value) || 0,
+    photos: uploadedPhotos.slice(),
+    selectedPlan: 'pro',
+    createdAt: new Date().toISOString()
+  };
+}
+
+function generateAndPreviewPkwu() {
+  const data = collectPkwuData();
+  const requiredIdentity = [
+    ['sekolah', 'Nama sekolah'],
+    ['kota', 'Kota sekolah'],
+    ['kelas', 'Kelas'],
+    ['tahunAjaran', 'Tahun ajaran'],
+    ['tanggalPraktik', 'Tanggal praktik'],
+    ['tempatPraktik', 'Tempat praktik'],
+    ['guru', 'Guru pembimbing'],
+    ['namaKelompok', 'Nama kelompok'],
+    ['ketuaKelompok', 'Nama ketua kelompok'],
+    ['namaProduk', 'Nama produk']
+  ];
+  for (const [id, label] of requiredIdentity) {
+    if (!document.getElementById(id).value.trim()) {
+      alert(label + ' wajib diisi.');
+      goToStep(id === 'namaProduk' ? 2 : 1);
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+  if (data.anggota.length < 2) {
+    alert('Isi nama minimal dua anggota kelompok.');
+    goToStep(1);
+    return;
+  }
+  if (!data.namaKelompok) {
+    alert('Harap isi Nama Kelompok terlebih dahulu!');
+    goToStep(1);
+    return;
+  }
+  if (!data.namaProduk) {
+    alert('Harap isi Nama Produk terlebih dahulu!');
+    goToStep(2);
+    return;
+  }
+  const requiredFinanceIds = ['totalModal', 'jumlahProduksi', 'hargaJual', 'jumlahTerjual'];
+  if (requiredFinanceIds.some(id => document.getElementById(id).value.trim() === '')) {
+    alert('Lengkapi Total Modal, jumlah produksi, harga jual, dan jumlah terjual.');
+    goToStep(4);
+    return;
+  }
+  if (data.totalModal < 0 || data.biayaBahan < 0) {
+    alert('Modal dan rincian biaya bahan tidak boleh bernilai negatif.');
+    goToStep(4);
+    return;
+  }
+  if (!data.rincianBahanValid || !data.rincianBahan.length) {
+    alert('Isi jumlah dan harga per kg untuk jamur jika dipakai. Bahan lainnya ditulis satu per baris dengan format “Nama bahan: Rp 12.000”. Minimal satu bahan harus dicatat.');
+    goToStep(3);
+    return;
+  }
+  if (data.biayaBahan > data.totalModal) {
+    alert('Total rincian biaya bahan melebihi Total Modal. Periksa kembali harga dan jumlah bahan atau sesuaikan Total Modal.');
+    goToStep(4);
+    return;
+  }
+  if (data.jumlahProduksi < 1 || data.hargaJual < 1 || data.jumlahTerjual < 0) {
+    alert('Jumlah produksi dan harga jual harus lebih dari 0; jumlah terjual tidak boleh kurang dari 0.');
+    goToStep(4);
+    return;
+  }
+  if (data.jumlahTerjual > data.jumlahProduksi) {
+    alert('Jumlah terjual tidak boleh melebihi jumlah produksi.');
+    goToStep(4);
+    return;
+  }
+
+  const btn = document.getElementById('btn-generate-pkwu');
+  const oldText = btn.innerHTML;
+  btn.innerHTML = '<i data-lucide="loader" class="spin"></i> Memproses Naskah PKWU...';
+  btn.disabled = true;
+
+  try {
+    APP.storage.set('joki_preview_data', data);
+    setTimeout(() => {
+      window.location.href = 'preview.html';
+    }, 600);
+  } catch (err) {
+    console.error(err);
+    alert('Terjadi kesalahan saat memproses data: ' + err.message);
+    btn.innerHTML = oldText;
+    btn.disabled = false;
+  }
+}
+
+// ==================== AUTOSAVE PKWU ====================
+const PKWU_AUTOSAVE_KEY = 'joki_pkwu_autosave';
+let pkwuAutosaveTimer = null;
+
+function savePkwuDraft(isManual = false) {
+  const textEl = document.getElementById('pkwu-autosave-text');
+  const iconEl = document.getElementById('pkwu-autosave-icon');
+  if (textEl) {
+    textEl.textContent = isManual ? 'Menyimpan draft...' : 'Menyimpan...';
+    if (iconEl) iconEl.style.color = '#fbbf24';
+  }
+
+  const data = collectPkwuData();
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  APP.storage.set(PKWU_AUTOSAVE_KEY, { ...data, savedAt: now.toISOString(), currentStep });
+
+  clearTimeout(pkwuAutosaveTimer);
+  pkwuAutosaveTimer = setTimeout(() => {
+    if (textEl) {
+      textEl.textContent = `Tersimpan (${timeStr})`;
+      if (iconEl) iconEl.style.color = '#f59e0b';
+    }
+  }, 400);
+
+  if (isManual && typeof APP !== 'undefined' && APP.showToast) {
+    APP.showToast('Draft laporan PKWU berhasil disimpan!', 'success');
+  }
+}
+
+function manualSavePkwuDraft() {
+  savePkwuDraft(true);
+}
+
+function clearPkwuDraft() {
+  const doClear = () => {
+    APP.storage.remove(PKWU_AUTOSAVE_KEY);
+    window.location.reload();
+  };
+  if (typeof APP !== 'undefined' && APP.confirm) {
+    APP.confirm('Hapus draft laporan PKWU dan mulai dari awal? Semua data yang sudah kamu isi akan dibersihkan.', doClear);
+  } else if (confirm('Hapus draft laporan PKWU dan mulai dari awal? Semua data yang sudah kamu isi akan dibersihkan.')) {
+    doClear();
+  }
+}
+
+function loadPkwuDraft() {
+  const saved = APP.storage.get(PKWU_AUTOSAVE_KEY);
+  if (!saved) return;
+
+  if (saved.savedAt) {
+    const d = new Date(saved.savedAt);
+    const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const textEl = document.getElementById('pkwu-autosave-text');
+    if (textEl) textEl.textContent = `Draft dipulihkan (${timeStr})`;
+  }
+
+  const simpleFields = [
+    'sekolah','kota','kelas','tahunAjaran','tanggalPraktik','tempatPraktik','guru','mataPelajaran',
+    'namaKelompok','ketuaKelompok','namaProduk','targetPasar','deskripsiProduk','keunggulanProduk',
+    'strategiPemasaran','alat','kemasanProduk','bahanLainnya','jamurKg','hargaJamurPerKg',
+    'langkahProduksi','sumberReferensi','totalModal','jumlahProduksi','hargaJual','jumlahTerjual'
+  ];
+
+  simpleFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && saved[id] !== undefined && saved[id] !== '') {
+      el.value = saved[id];
+    }
+  });
+
+  if (saved.kategori) {
+    selectCategory(saved.kategori);
+  }
+
+  // Restore members
+  if (Array.isArray(saved.anggota) && saved.anggota.length > 0) {
+    const memberInputs = document.querySelectorAll('.member-name');
+    saved.anggota.forEach((name, idx) => {
+      if (memberInputs[idx]) {
+        memberInputs[idx].value = name;
+      }
+    });
+  }
+
+  // Restore exact wizard step
+  if (saved.currentStep && saved.currentStep > 1) {
+    goToStep(saved.currentStep);
+  }
+
+  calculateFinances();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  loadPkwuDraft();
+  calculateFinances();
+
+  // Attach autosave on inputs
+  const formEl = document.querySelector('.pkwu-container');
+  if (formEl) {
+    formEl.addEventListener('input', () => {
+      savePkwuDraft(false);
+    });
+    formEl.addEventListener('change', () => {
+      savePkwuDraft(false);
+    });
+  }
+
+  // Guarantee save before unload
+  window.addEventListener('beforeunload', () => {
+    savePkwuDraft(false);
+  });
+});
+</script>
+<script>
+  // Inject custom Masuk dropdown after app.js populates navbar-actions
+  (function injectAuthDropdown() {
+    function tryInject() {
+      const actionsEl = document.querySelector('.navbar-actions');
+      if (!actionsEl) return;
+      if (actionsEl.querySelector('.nav-auth-dropdown')) return;
+      if (actionsEl.querySelector('.nav-profile')) return;
+      const dropdown = document.createElement('div');
+      dropdown.className = 'nav-auth-dropdown';
+      dropdown.innerHTML = `
+        <button class="nav-auth-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          Masuk
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-auth-menu" role="menu">
+          <button type="button" onclick="openModal('loginModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Masuk Akun
+          </button>
+          <div class="auth-divider"></div>
+          <button type="button" onclick="openModal('registerModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            Daftar Akun
+          </button>
+        </div>`;
+      dropdown.querySelector('.nav-auth-btn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.toggle('open');
+        this.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', function() {
+        dropdown.classList.remove('open');
+      });
+      actionsEl.appendChild(dropdown);
+    }
+    tryInject();
+    let tries = 0;
+    const timer = setInterval(function() {
+      tryInject();
+      if (++tries > 20) clearInterval(timer);
+    }, 150);
+  })();
+</script>
+</body>
+</html>

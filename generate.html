@@ -4,14 +4,579 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buat Laporan PKL — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JokiLaporan">
   <meta name="description" content="Wizard pembuatan laporan PKL lengkap: pilih sekolah, jurusan, isi data, tambah kegiatan, upload foto, dan preview live.">
+  <meta property="og:site_name" content="JokiLaporan.id">
+  <meta property="og:title" content="Buat Laporan PKL Otomatis — JokiLaporan.id">
+  <meta property="og:description" content="Susun naskah laporan PKL SMK resmi secara rapi, terstruktur, dan cepat dengan panduan 9 langkah cerdas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jokilaporan-mobile.vercel.app/generate.html">
+  <meta property="og:image" content="https://jokilaporan-mobile.vercel.app/assets/LOGO-SMKN-1-PRACI-822x1024.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buat Laporan PKL Otomatis — JokiLaporan.id">
+  <meta name="twitter:description" content="Susun naskah laporan PKL SMK resmi secara rapi, terstruktur, dan cepat dengan panduan 9 langkah cerdas.">
+  <meta name="twitter:image" content="https://jokilaporan-mobile.vercel.app/assets/LOGO-SMKN-1-PRACI-822x1024.png">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="styles/main.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <script src="scripts/packages.js"></script>
   <style>
+    /* ====== LIGHT DASHBOARD SAAS THEME (MATCHING HOMEPAGE) ====== */
+    :root {
+      --primary: #2563eb;
+      --primary-light: #38bdf8;
+      --primary-dark: #1d4ed8;
+      --secondary: #0284c7;
+      --secondary-light: #7dd3fc;
+      --accent: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #0284c7;
+
+      /* Light Theme Surface Colors */
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-glass: #ffffff;
+      --bg-glass-hover: #f1f5f9;
+
+      /* Crisp Light Borders */
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-primary: #2563eb;
+
+      /* Clear Slate Typography */
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      /* Gradients */
+      --grad-primary: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      --grad-secondary: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --grad-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+      /* Soft Modern Shadows */
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.08);
+      --shadow-primary: 0 4px 14px rgba(37, 99, 235, 0.25);
+      --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.12);
+    }
+
+    body {
+      background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .page-header-title,
+    .card h2, .card h3, .card h4 {
+      color: #0f172a !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    /* Modern Light Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    }
+    .navbar-logo {
+      color: #0f172a !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-weight: 800 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.6rem !important;
+      font-size: 1.35rem !important;
+      text-decoration: none !important;
+    }
+    .navbar-logo .text-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 800 !important;
+      display: inline-block !important;
+    }
+    .navbar-logo span:last-child {
+      color: #0f172a !important;
+      font-weight: 800 !important;
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-radius: 10px !important;
+      width: 36px !important;
+      height: 36px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25) !important;
+      flex-shrink: 0 !important;
+    }
+    .navbar-links a {
+      color: #334155 !important;
+      font-weight: 500 !important;
+    }
+    .navbar-links a:hover {
+      color: #2563eb !important;
+    }
+    .nav-mobile-toggle {
+      display: none !important;
+    }
+
+    /* Hide injected Masuk/Daftar buttons — replaced by custom dropdown */
+    .navbar-actions .btn-ghost.btn-sm:not(.btn-pwa-nav):not([href]),
+    .navbar-actions .btn-primary.btn-sm:not([href]) {
+      display: none !important;
+    }
+
+    /* Custom Masuk dropdown */
+    .nav-auth-dropdown {
+      position: relative;
+      display: inline-flex;
+    }
+    .nav-auth-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 1rem;
+      background: #2563eb;
+      color: #fff !important;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .nav-auth-btn:hover { background: #1d4ed8; }
+    .nav-auth-btn svg { transition: transform 0.2s; }
+    .nav-auth-dropdown.open .nav-auth-btn svg { transform: rotate(180deg); }
+    .nav-auth-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 160px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      overflow: hidden;
+      z-index: 9999;
+    }
+    .nav-auth-dropdown.open .nav-auth-menu { display: block; }
+    .nav-auth-menu button {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.7rem 1.1rem;
+      background: none;
+      border: none;
+      font-size: 0.875rem;
+      color: #0f172a;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .nav-auth-menu button:hover { background: #f1f5f9; }
+    .nav-auth-menu .auth-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0;
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      padding: 6.5rem 0 2.5rem !important;
+    }
+    .page-header::before {
+      background-image: linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px) !important;
+      background-size: 32px 32px !important;
+    }
+    .page-header-title {
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+    }
+    .page-header-subtitle {
+      color: #64748b !important;
+      font-size: 1rem !important;
+    }
+    .badge-primary {
+      background: #eff6ff !important;
+      color: #2563eb !important;
+      border: 1px solid #bfdbfe !important;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+
+    /* Wizard Step Indicator */
+    .step-circle {
+      background: #ffffff !important;
+      border: 2px solid #cbd5e1 !important;
+      color: #64748b !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    }
+    .step-label {
+      color: #64748b !important;
+      font-weight: 600 !important;
+    }
+    .step-connector {
+      background: #e2e8f0 !important;
+    }
+    .step-connector.active {
+      background: #2563eb !important;
+    }
+    .step-item.active .step-circle {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+    }
+    .step-item.active .step-label {
+      color: #2563eb !important;
+      font-weight: 700 !important;
+    }
+    .step-item.completed .step-circle {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+    }
+    .step-item.completed .step-circle svg {
+      stroke: #ffffff !important;
+      color: #ffffff !important;
+    }
+    .step-item.completed .step-label {
+      color: #059669 !important;
+      font-weight: 700 !important;
+    }
+    .step-progress-bar {
+      background: #e2e8f0 !important;
+    }
+    .step-progress-fill {
+      background: linear-gradient(90deg, #2563eb, #38bdf8) !important;
+    }
+    .mobile-step-indicator {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    /* Autosave and action bar */
+    #autosave-status {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      color: #1e40af !important;
+    }
+    #autosave-icon {
+      color: #2563eb !important;
+    }
+    #btn-manual-save {
+      background: #ffffff !important;
+      border: 1.5px solid #bfdbfe !important;
+      color: #2563eb !important;
+    }
+    #btn-manual-save:hover {
+      background: #eff6ff !important;
+    }
+
+    /* Cards */
+    .card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+      color: #0f172a !important;
+    }
+
+    /* Form Fields */
+    .form-label {
+      color: #1e293b !important;
+      font-weight: 600 !important;
+    }
+    .form-input, .form-select, .form-textarea, #variantSelect {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      border-radius: 10px !important;
+      font-size: 0.92rem !important;
+    }
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: #94a3b8 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus, #variantSelect:focus {
+      background: #ffffff !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+    .form-select option {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+    .form-hint {
+      color: #64748b !important;
+    }
+
+    /* Template Cards (Step 1) */
+    .template-card {
+      background: #ffffff !important;
+      border: 1.5px solid #e2e8f0 !important;
+      border-radius: 14px !important;
+      color: #0f172a !important;
+      transition: all 0.2s ease !important;
+    }
+    .template-card:hover {
+      border-color: #93c5fd !important;
+      background: #f8fafc !important;
+      transform: translateY(-2px);
+    }
+    .template-card.selected {
+      border-color: #2563eb !important;
+      background: #eff6ff !important;
+      box-shadow: 0 0 0 2px #2563eb !important;
+    }
+    .template-card-title {
+      color: #0f172a !important;
+    }
+    .template-card-desc {
+      color: #64748b !important;
+    }
+
+    /* Activity & Upload Areas */
+    .activity-form-card {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 16px !important;
+    }
+    .photo-upload-area {
+      border: 2px dashed #cbd5e1 !important;
+      background: #f8fafc !important;
+      border-radius: 14px !important;
+    }
+    .photo-upload-area:hover, .photo-upload-area.drag-over {
+      border-color: #2563eb !important;
+      background: #eff6ff !important;
+    }
+    .photo-preview-item {
+      border: 1px solid #e2e8f0 !important;
+      background: #ffffff !important;
+      border-radius: 10px !important;
+    }
+    .photo-caption-input {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-top: 1px solid #e2e8f0 !important;
+    }
+    .bidang-chip {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    .bidang-chip:hover {
+      background: #eff6ff !important;
+      border-color: #2563eb !important;
+      color: #1d4ed8 !important;
+    }
+    .bidang-chip.active {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+    .ai-bidang-assistant-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%) !important;
+      border: 1px solid #bfdbfe !important;
+    }
+    .ai-result-box {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #334155 !important;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25) !important;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
+    }
+    .btn-outline {
+      background: #ffffff !important;
+      color: #2563eb !important;
+      border: 1.5px solid #2563eb !important;
+      font-weight: 600 !important;
+    }
+    .btn-outline:hover {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+    }
+    .btn-ghost {
+      background: transparent !important;
+      color: #475569 !important;
+    }
+    .btn-ghost:hover {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    .btn-secondary {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0 !important;
+    }
+
+    /* Live Cover Preview Sidebar */
+    .wizard-sidebar .card, .wizard-sidebar .cover-preview {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06) !important;
+    }
+    .validation-item {
+      color: #334155 !important;
+    }
+    .validation-item.ok .vicon {
+      background: #ecfdf5 !important;
+      color: #059669 !important;
+    }
+    .validation-item.err .vicon {
+      background: #fef2f2 !important;
+      color: #dc2626 !important;
+    }
+    .validation-item.warn .vicon {
+      background: #fffbeb !important;
+      color: #d97706 !important;
+    }
+
+    /* Plan Chips in Step 9 */
+    .plan-chip {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      border-radius: 14px !important;
+    }
+    .plan-chip:hover {
+      border-color: #93c5fd !important;
+      background: #f8fafc !important;
+    }
+    .plan-chip#chip-free {
+      border-color: #86efac !important;
+      background: #f0fdf4 !important;
+    }
+    .plan-chip#chip-free.selected {
+      border-color: #10b981 !important;
+      background: #ecfdf5 !important;
+      box-shadow: 0 0 0 2px #10b981 !important;
+    }
+    .plan-chip#chip-free .plan-chip-radio {
+      border-color: #10b981 !important;
+    }
+    .plan-chip#chip-free.selected .plan-chip-radio {
+      background: #10b981 !important;
+      border-color: #10b981 !important;
+    }
+    .plan-chip#chip-pro {
+      border-color: #bfdbfe !important;
+      background: #eff6ff !important;
+    }
+    .plan-chip#chip-pro.selected {
+      border-color: #2563eb !important;
+      background: #dbeafe !important;
+      box-shadow: 0 0 0 2px #2563eb !important;
+    }
+    .plan-chip#chip-pro .plan-chip-radio {
+      border-color: #2563eb !important;
+    }
+    .plan-chip#chip-pro.selected .plan-chip-radio {
+      background: #2563eb !important;
+      border-color: #2563eb !important;
+    }
+    .plan-chip#chip-premium {
+      border: 1.5px solid #fde68a !important;
+      background: #fffbeb !important;
+    }
+    .plan-chip#chip-premium.selected {
+      border-color: #d97706 !important;
+      background: #fef3c7 !important;
+      box-shadow: 0 0 0 2px #d97706 !important;
+    }
+    .plan-chip#chip-premium .plan-chip-radio {
+      border-color: #d97706 !important;
+    }
+    .plan-chip#chip-premium.selected .plan-chip-radio {
+      background: #d97706 !important;
+      border-color: #d97706 !important;
+    }
+
+    /* AI Loading Modal */
+    .ai-loading-overlay {
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+    .ai-loading-card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2) !important;
+    }
+    .ai-loading-title {
+      color: #0f172a !important;
+    }
+    .ai-loading-step {
+      color: #475569 !important;
+    }
+    .ai-progress-track {
+      background: #f1f5f9 !important;
+    }
+    .ai-loading-hint {
+      color: #64748b !important;
+    }
+
     /* ====== WIZARD LAYOUT ====== */
     .wizard-layout { display: grid; grid-template-columns: 1fr 360px; gap: 2rem; align-items: start; }
     .wizard-sidebar { position: sticky; top: 90px; }
-    @media (max-width: 960px) { .wizard-layout { grid-template-columns: 1fr; } .wizard-sidebar { display: none; } }
+    /* Prevent photo upload overflow from blowing out the wizard column */
+    .wizard-layout > div:first-child { min-width: 0; overflow: hidden; }
+    @media (max-width: 960px) {
+      .wizard-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .wizard-sidebar {
+        position: static;
+        margin-top: 1.5rem;
+      }
+      .wizard-sidebar .cover-preview {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
 
     /* ====== ACTIVITY FORM ====== */
     .activity-list { display: flex; flex-direction: column; gap: 1rem; }
@@ -35,22 +600,36 @@
     }
     .photo-upload-area:hover, .photo-upload-area.drag-over {
       border-color: var(--primary);
-      background: rgba(124,58,237,0.04);
+      background: rgba(37,99,235,0.06);
     }
+    @media (max-width: 768px) {
+      .photo-upload-area { padding: 1.25rem 0.75rem !important; }
+      .photo-preview-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)) !important; }
+    }
+
     .photo-preview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
       gap: 0.75rem;
       margin-top: 1rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      align-items: start;
     }
     .photo-preview-item {
       position: relative;
-      aspect-ratio: 1;
-      border-radius: var(--radius-md);
-      overflow: hidden;
+      border-radius: 8px;
+      overflow: visible;
       border: 1px solid var(--border);
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      height: auto;
     }
-    .photo-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-preview-item img { width: 100%; object-fit: cover; border-radius: 8px 8px 0 0; display: block; }
     .photo-remove-btn {
       position: absolute;
       top: 4px; right: 4px;
@@ -62,25 +641,72 @@
       font-size: 0.7rem;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
+      z-index: 2;
     }
     .photo-caption-input {
+      position: static;
       width: 100%;
       background: transparent;
       border: none;
       border-top: 1px solid var(--border);
-      padding: 4px 6px;
+      padding: 5px 6px;
       font-size: 0.72rem;
       color: var(--text-secondary);
       outline: none;
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(0,0,0,0.6);
+      box-sizing: border-box;
+      border-radius: 0 0 6px 6px;
+    }
+    .photo-caption-input:focus {
+      background: rgba(37,99,235,0.06);
+      color: var(--text-primary);
+    }
+
+    #photo-per-activity,
+    #photo-per-activity > .card,
+    #photo-grid-cover,
+    .photo-per-activity-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    #step-7 img {
+      max-width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .step-content .card {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+      }
+
+      #step-7 .card,
+      #step-7 .form-row,
+      #step-7 .photo-preview-item {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .photo-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem;
+      }
+
+      .photo-upload-area {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+      }
     }
 
     /* ====== PLAN CHIPS ====== */
     .plan-chip { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0.75rem 1rem; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 0.75rem; }
-    .plan-chip:hover { border-color: var(--primary-light); background: rgba(124,58,237,0.05); }
-    .plan-chip.selected { border-color: var(--primary); background: rgba(124,58,237,0.1); }
+    .plan-chip:hover { border-color: var(--primary-light); background: rgba(37,99,235,0.08); }
+    .plan-chip.selected { border-color: var(--primary); background: rgba(37,99,235,0.15); box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
     .plan-chip-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border-strong); flex-shrink: 0; transition: all var(--transition-fast); display: flex; align-items: center; justify-content: center; }
     .plan-chip.selected .plan-chip-radio { border-color: var(--primary); background: var(--primary); }
     .plan-chip.selected .plan-chip-radio::after { content:''; width:7px; height:7px; background:white; border-radius:50%; }
@@ -107,6 +733,155 @@
       border-radius: 2px;
       transition: width 0.5s ease;
     }
+
+    /* ====== AI GENERATION LOADING OVERLAY ====== */
+    .ai-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(10, 15, 29, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .ai-loading-card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-2xl);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(56, 189, 248, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-orb {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #6366f1, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 0 35px rgba(99, 102, 241, 0.5);
+      animation: aiPulse 2.2s infinite ease-in-out;
+    }
+    @keyframes aiPulse {
+      0% { transform: scale(0.96); box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(168, 85, 247, 0.6); }
+      100% { transform: scale(0.96); box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); }
+    }
+    .ai-loading-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+    .ai-loading-step {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      min-height: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .ai-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .ai-progress-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #38bdf8, #6366f1, #c084fc);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .ai-loading-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    /* Bidang Quick Pick Chips & AI Assistant */
+    .bidang-chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .bidang-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .bidang-chip:hover {
+      background: rgba(99, 102, 241, 0.12);
+      border-color: var(--primary);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+    .bidang-chip.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+      border-color: #818cf8;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+    }
+    .ai-bidang-assistant-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(49, 46, 129, 0.3));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-bidang-assistant-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ai-result-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
@@ -120,10 +895,16 @@
         <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
       </a>
       <ul class="navbar-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="contoh-laporan.html">Contoh Laporan</a></li>
         <li><a href="index.html#pricing">Harga</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
       </ul>
-      <div class="navbar-actions"></div>
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">
+          <i data-lucide="layout-dashboard"></i> Dashboard Saya
+        </a>
+      </div>
     </div>
   </div>
 </nav>
@@ -131,9 +912,20 @@
 <!-- PAGE HEADER -->
 <div class="page-header">
   <div class="container">
-    <span class="badge badge-primary" style="margin-bottom:1rem"><i data-lucide="pen-line"></i> Wizard Pembuatan Laporan</span>
     <h1 class="page-header-title">Buat <span class="text-gradient">Laporan PKL</span></h1>
     <p class="page-header-subtitle">Ikuti 9 langkah mudah untuk menghasilkan laporan PKL profesional yang siap dikumpulkan</p>
+
+    <!-- Switcher between PKL and PKWU -->
+    <div style="display:flex;justify-content:center;margin-top:1.5rem">
+      <div style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
+        <a href="generate.html" class="btn btn-sm btn-primary" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem">
+          <i data-lucide="file-text"></i> Laporan PKL (Individu)
+        </a>
+        <a href="generate-pkwu.html" class="btn btn-sm btn-ghost" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem;color:var(--text-secondary)">
+          <i data-lucide="shopping-bag" style="color:#fcd34d"></i> Laporan PKWU (Kelompok)
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -145,6 +937,30 @@
   </div>
   <div class="step-progress-bar">
     <div class="step-progress-fill" id="step-progress-fill" style="width:11%"></div>
+  </div>
+
+  <!-- MOBILE STEP BADGE (Shown on mobile screens) -->
+  <div class="mobile-step-indicator" id="mobile-step-indicator" style="display:none">
+    <span id="mobile-step-text">Langkah 1 dari 9</span>
+    <span id="mobile-step-name" style="color:var(--text-secondary);font-weight:500">Pilih Jenis Laporan</span>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin:1rem 0 1.5rem">
+    <a href="dashboard.html" class="btn btn-ghost btn-sm">
+      <i data-lucide="arrow-left"></i> Kembali ke Dashboard
+    </a>
+    <div style="display:inline-flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+      <div id="autosave-status" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);background:rgba(255,255,255,0.04);padding:0.35rem 0.75rem;border-radius:20px;border:1px solid var(--border-primary)">
+        <i data-lucide="cloud" id="autosave-icon" style="width:14px;height:14px;color:#38bdf8"></i>
+        <span id="autosave-text">Tersimpan otomatis</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-manual-save" onclick="manualSaveDraft()" style="padding:0.35rem 0.85rem;font-size:0.8rem;background:#2563eb;border-color:#2563eb;color:#fff">
+        <i data-lucide="save" style="width:13px;height:13px"></i> Simpan Draft
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="clearWizardDraft()" style="padding:0.35rem 0.65rem;font-size:0.8rem;color:var(--text-muted)" title="Mulai ulang dari awal">
+        <i data-lucide="rotate-ccw" style="width:13px;height:13px"></i> Reset
+      </button>
+    </div>
   </div>
 
   <div class="wizard-layout">
@@ -180,10 +996,63 @@
               <div class="tpl-desc">Magang industri, format fleksibel</div>
             </div>
           </div>
+
+          <!-- SIMPLIFIKASI AWAL: Data Minimal + Cerita Bebas AI -->
+          <div style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+              <div>
+                <h3 style="margin:0;font-size:1.1rem;display:flex;align-items:center;gap:0.5rem">
+                  ⚡ Mulai Cepat (Data Minimal)
+                </h3>
+                <p style="margin:0.25rem 0 0;color:var(--text-secondary);font-size:0.85rem">
+                  Cukup isi 3 data dasar di bawah. Data lain (NIS, alamat, pembimbing, tanggal) bisa dilengkapi nanti secara bertahap.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.9rem;margin-bottom:1.1rem">
+              <div class="form-group" style="margin:0">
+                <label class="form-label" for="quickNama">Nama Lengkap Kamu *</label>
+                <input type="text" id="quickNama" class="form-input" placeholder="Contoh: Bagas Aji Pangestu"
+                  oninput="syncQuickField('namaSiswa', this.value)">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="form-label" for="quickJurusan">Jurusan / Program Keahlian *</label>
+                <input type="text" id="quickJurusan" class="form-input" placeholder="Contoh: Teknik Komputer dan Jaringan"
+                  oninput="syncQuickField('jurusan', this.value)">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="form-label" for="quickPerusahaan">Tempat PKL / Instansi *</label>
+                <input type="text" id="quickPerusahaan" class="form-input" placeholder="Contoh: PT. Telkom Indonesia"
+                  oninput="syncQuickField('namaPerusahaan', this.value)">
+              </div>
+            </div>
+
+            <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.22);border-radius:12px;padding:1rem">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem">
+                <label class="form-label" for="quick-story-input" style="margin:0;font-weight:700;color:#c7d2fe">
+                  ✨ Ceritakan Pengalaman PKL Kamu (Opsional — AI Auto-Fill)
+                </label>
+                <span style="font-size:0.75rem;color:var(--text-muted)">Bahasa sehari-hari, AI akan merapikan otomatis</span>
+              </div>
+              <textarea id="quick-story-input" class="form-textarea" rows="3"
+                placeholder="Contoh: Saya PKL di PT Telkom Solo bagian jaringan, kegiatannya pasang kabel fiber optic, crimping kabel LAN, sama setting router MikroTik. Pembimbing saya Pak Joko."></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.75rem">
+                <button type="button" id="btn-extract-story-ai" class="btn btn-outline" onclick="extractStoryWithAI()"
+                  style="border-color:rgba(99,102,241,0.45);color:#a5b4fc;font-size:0.85rem">
+                  <i data-lucide="sparkles"></i> Isi Otomatis dari Cerita (AI)
+                </button>
+                <span id="quick-story-status" style="font-size:0.8rem;color:var(--text-secondary)"></span>
+              </div>
+              <div id="quick-story-result" style="display:none;margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);font-size:0.83rem"></div>
+            </div>
+          </div>
         </div>
-        <div class="step-nav-btns">
-          <div></div>
-          <button class="btn btn-primary btn-lg" onclick="goStep(2)">Lanjut: Pilih Sekolah <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions" style="flex-wrap:wrap;gap:0.75rem">
+          <button type="button" class="btn btn-outline btn-lg" onclick="goStep(2)">Isi Bertahap (Detail Lengkap) <i data-lucide="arrow-right"></i></button>
+          <button type="button" class="btn btn-primary btn-lg btn-flow-next" onclick="startQuickPreview()">
+            <i data-lucide="zap"></i> Langsung Buat &amp; Lihat Preview
+          </button>
         </div>
       </div>
 
@@ -226,9 +1095,9 @@
             </div>
           </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(1)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(3)" id="btn-s2-next">Lanjut: Identitas <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(1)"><i data-lucide="arrow-left"></i> Kembali ke Jenis Laporan</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(3)" id="btn-s2-next">Lanjut ke Data Diri <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -272,9 +1141,9 @@
             </div>
           </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(2)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(4)">Lanjut: Data PKL <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(2)"><i data-lucide="arrow-left"></i> Kembali ke Sekolah</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(4)">Lanjut ke Data Tempat PKL <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -294,15 +1163,66 @@
             <input type="text" id="alamatPerusahaan" class="form-input" placeholder="Jl. Nama Jalan No. 123, Kota">
             <div class="form-error">Alamat wajib diisi</div>
           </div>
+          <!-- Sektor & Bidang PKL dengan Pilihan Cepat & AI Generator -->
+          <div style="margin-bottom:1.25rem">
+            <label class="form-label" style="display:flex;align-items:center;justify-content:space-between">
+              <span><i data-lucide="compass"></i> Pilihan Cepat Sektor / Lingkungan Tempat PKL:</span>
+              <span style="font-size:0.75rem;color:var(--text-muted)">Bebas dipilih untuk semua jurusan</span>
+            </label>
+            <div class="bidang-chips-container" id="quickBidangChips">
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Hotel & Resort (Tata Graha / Front Office / Kitchen)')">🏨 Hotel & Resort</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Restoran & Kuliner / Cafe')">🍽️ Restoran & Cafe</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Sistem Keamanan & CCTV')">📹 Keamanan & CCTV</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Jaringan Komputer & WiFi / ISP')">🌐 Jaringan & WiFi</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Servis Laptop & Komputer PC')">💻 Servis Komputer & Laptop</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Toko / Minimarket / Ritel Komersial')">🏪 Toko / Ritel / Kasir</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Perusahaan / Administrasi Kantor')">🏢 Kantor & Administrasi</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Koperasi & Lembaga Keuangan / Bank')">💰 Bank & Koperasi</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Desain Grafis, Percetakan & Sablon')">🎨 Desain & Percetakan</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Rumah Sakit / Klinik / Faskes')">🏥 RS & Layanan Medis</button>
+              <button type="button" class="bidang-chip" onclick="selectQuickBidang('Bengkel Kendaraan / Otomotif')">⚙️ Bengkel Otomotif</button>
+            </div>
+          </div>
+
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Bidang Usaha *</label>
-              <input type="text" id="bidangUsaha" class="form-input" placeholder="Contoh: Teknologi Informasi & Software">
+              <label class="form-label"><i data-lucide="briefcase"></i> Kategori / Bidang Pekerjaan PKL *</label>
+              <select id="workCategorySelect" class="form-select" onchange="onWorkCategorySelectChange()">
+                <option value="">-- Pilih Kategori Bidang PKL --</option>
+              </select>
+              <input type="text" id="bidangUsaha" class="form-input" placeholder="Atau tulis spesifik: Contoh: Jaringan Komputer Hotel, CCTV Gedung, Pastry Resto" style="margin-top:0.5rem">
               <div class="form-error">Bidang usaha wajib diisi</div>
             </div>
             <div class="form-group">
               <label class="form-label">Jabatan Pembimbing DU/DI</label>
-              <input type="text" id="jabatanPembimbing" class="form-input" placeholder="Contoh: IT Manager">
+              <input type="text" id="jabatanPembimbing" class="form-input" placeholder="Contoh: IT Manager, Chef de Partie, Kepala Gudang, Koordinator Lapangan">
+            </div>
+          </div>
+
+          <!-- AI Bidang & Narrative Assistant Card -->
+          <div class="ai-bidang-assistant-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+              <div style="flex:1;min-width:260px">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg, #f59e0b, #ec4899);color:#fff">
+                    <i data-lucide="sparkles" style="width:14px;height:14px"></i>
+                  </span>
+                  <strong style="color:var(--text-primary);font-size:0.95rem">AI Generator: Kembangkan Narasi & Profil Bidang</strong>
+                  <span class="badge badge-primary" style="font-size:0.68rem;padding:0.15rem 0.5rem">Smart Cross-Match</span>
+                </div>
+                <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);line-height:1.4">
+                  Pilih bidang di atas, lalu klik tombol ini! AI akan mengembangkan ruang lingkup teknis (Bab I), profil & sejarah DU/DI (Bab II), serta 3 rekomendasi kegiatan PKL nyata (Bab III) yang dapat langsung diterapkan ke form.
+                </p>
+              </div>
+              <div>
+                <button type="button" class="btn btn-warning" id="btn-ai-kembangkan" onclick="kembangkanBidangDenganAI()" style="font-weight:600;box-shadow:0 0 15px rgba(245, 158, 11, 0.3);white-space:nowrap">
+                  <i data-lucide="sparkles"></i> Kembangkan Teks dengan AI
+                </button>
+              </div>
+            </div>
+
+            <!-- AI Output Area -->
+            <div id="ai-bidang-result" style="display:none;margin-top:1rem;padding-top:1rem;border-top:1px dashed rgba(255, 255, 255, 0.15)">
             </div>
           </div>
           <div class="form-row">
@@ -326,9 +1246,9 @@
             </div>
           </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(3)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(5)">Lanjut: Profil Perusahaan <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(3)"><i data-lucide="arrow-left"></i> Kembali ke Data Diri</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(5)">Lanjut ke Profil Perusahaan <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -352,23 +1272,47 @@
             <textarea id="misiPerusahaan" class="form-textarea" rows="3" placeholder="Tuliskan misi perusahaan (pisahkan dengan enter untuk setiap poin)..."></textarea>
           </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(4)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(6)">Lanjut: Kegiatan PKL <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(4)"><i data-lucide="arrow-left"></i> Kembali ke Data Tempat PKL</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(6)">Lanjut ke Kegiatan PKL <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
       <!-- ======== STEP 6: Kegiatan PKL ======== -->
       <div class="step-content" id="step-6">
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:1rem">
             <div>
-              <h2 style="margin-bottom:0.25rem;font-size:1.4rem"><i data-lucide="calendar"></i> Kegiatan PKL</h2>
-              <p style="color:var(--text-secondary);font-size:0.85rem">Tambahkan setiap kegiatan yang kamu lakukan. Semakin detail = laporan makin bagus!</p>
+              <h2 style="margin-bottom:0.25rem;font-size:1.4rem"><i data-lucide="calendar"></i> Kegiatan PKL (Cukup per Topik, Tidak Harus Per Hari)</h2>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin:0">Tidak perlu mengisi absen satu per satu setiap hari. Tulis ringkasan kegiatan sekaligus agar AI menyusunnya, atau klik cepat template di bawah.</p>
             </div>
             <button class="btn btn-primary" onclick="openActivityModal()">
-              <i data-lucide="plus"></i> Tambah Kegiatan
+              <i data-lucide="plus"></i> Tambah Manual (Cepat)
             </button>
+          </div>
+
+          <!-- INPUT SEKALIGUS (BULK AI) -->
+          <div style="background:linear-gradient(135deg,rgba(79,70,229,0.08),rgba(14,165,233,0.06));border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:1rem;margin-bottom:1.15rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem">
+              <strong style="font-size:0.92rem;color:#1e293b">✨ Cara Tercepat: Tulis Semua Kegiatan Sekaligus</strong>
+              <span style="font-size:0.75rem;color:#4f46e5;font-weight:600">AI otomatis pecah jadi beberapa topik BAB III</span>
+            </div>
+            <textarea id="bulk-activity-story" class="form-textarea" rows="3" placeholder="Contoh: Selama PKL 3 bulan di PT Maju Jaya, saya membantu instalasi jaringan WiFi kantor, crimping kabel LAN, troubleshooting komputer karyawan, dan mendata inventaris perangkat IT."></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-top:0.65rem;flex-wrap:wrap">
+              <span style="font-size:0.76rem;color:#64748b">Bisa ditulis santai. AI tidak mengarang kegiatan di luar ceritamu.</span>
+              <button type="button" id="btn-bulk-act-ai" class="btn btn-primary btn-sm" onclick="generateBulkActivitiesWithAI()">
+                <i data-lucide="sparkles" style="width:14px;height:14px"></i> Susun Jadi Daftar Kegiatan
+              </button>
+            </div>
+          </div>
+
+          <!-- TAMBAH CEPAT TEMPLATE JURUSAN -->
+          <div style="margin-bottom:1.15rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;flex-wrap:wrap;gap:0.5rem">
+              <span style="font-size:0.82rem;font-weight:700;color:#334155">⚡ Tambah Cepat 1-Klik (Sesuai Jurusan):</span>
+              <span style="font-size:0.74rem;color:#64748b">Klik untuk langsung menambahkan ke daftar</span>
+            </div>
+            <div id="quick-jurusan-act-chips" class="bidang-chips-container"></div>
           </div>
 
           <!-- Usage info -->
@@ -387,9 +1331,9 @@
           </div>
         </div>
 
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(5)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(7)">Lanjut: Dokumentasi <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(5)"><i data-lucide="arrow-left"></i> Kembali ke Profil Perusahaan</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(7)">Lanjut ke Dokumentasi Foto <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -399,17 +1343,19 @@
           <h2 style="margin-bottom:0.5rem;font-size:1.4rem"><i data-lucide="images"></i> Upload Foto Dokumentasi</h2>
           <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem">Foto kegiatan akan otomatis dimasukkan ke laporan sesuai posisinya</p>
           
-          <div style="background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.2); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
-            <div style="font-weight:600; margin-bottom:0.5rem; color:var(--primary); display:flex; align-items:center; gap:0.4rem;">
-              <i data-lucide="info" style="width:16px;height:16px"></i> Informasi Tata Letak Foto
+          <div style="background: rgba(37,99,235,0.1); border: 1px solid rgba(56,189,248,0.3); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
+            <div style="font-weight:600; margin-bottom:0.5rem; color:var(--primary-light); display:flex; align-items:center; gap:0.4rem;">
+              <i data-lucide="info" style="width:16px;height:16px"></i> Petunjuk Unggah Foto Dokumentasi
             </div>
-            <ul style="margin:0; padding-left:1.25rem; font-size:0.85rem; color:var(--text-secondary); line-height:1.6">
-              <li><strong>Foto Cover:</strong> Gunakan tombol pertama di bawah untuk logo sekolah/instansi (Kosongi jika ingin pakai logo baku).</li>
-              <li><strong>Foto Lampiran (Kegiatan):</strong> Foto diunggah sendiri-sendiri per lampiran kegiatan. Otomatis masuk ke BAB III dan halaman Lampiran.</li>
+            <ul style="margin:0; padding-left:1.25rem; font-size:0.85rem; color:var(--text-secondary); line-height:1.9">
+              <li><strong>Foto Cover:</strong> Logo sekolah/instansi untuk halaman sampul. Kosongi jika ingin menggunakan logo baku SMKN 1 Pracimantoro.</li>
+              <li><strong>Foto Kegiatan per Lampiran:</strong> Upload foto <em>sesuai kegiatannya masing-masing</em>. Foto secara otomatis akan muncul di <strong>BAB III</strong> (pada pembahasan kegiatan) dan di <strong>halaman Lampiran B</strong> (tata letak urut sesuai kegiatan).</li>
+              <li><strong>Keterangan Foto (Caption):</strong> Wajib isi kolom keterangan di bawah setiap foto agar judul foto di laporan sesuai. Contoh: <em>"Proses Splicing Core Fiber Optic"</em></li>
+              <li><strong>Format yang Diterima:</strong> JPG, PNG, WEBP • Maks. 5MB per foto. Foto dikompres otomatis sebelum disimpan.</li>
             </ul>
           </div>
           
-          <div class="card" style="margin-bottom:1.5rem; border:2px dashed var(--primary); background:rgba(124,58,237,0.02)">
+          <div class="card" style="margin-bottom:1.5rem; border:2px dashed var(--primary); background:rgba(37,99,235,0.04)">
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
               <div class="activity-number" style="background:var(--primary);color:white"><i data-lucide="layout-template" style="width:14px;height:14px"></i></div>
               <div>
@@ -433,9 +1379,9 @@
             <!-- Rendered by JS -->
           </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(6)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(8)">Lanjut: Pertanyaan <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(6)"><i data-lucide="arrow-left"></i> Kembali ke Kegiatan PKL</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(8)">Lanjut ke Pertanyaan Tambahan <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -447,10 +1393,52 @@
           <div id="dynamic-questions">
             <div style="text-align:center;padding:2rem;color:var(--text-muted)">Pilih jurusan di Step 2 terlebih dahulu untuk melihat pertanyaan</div>
           </div>
+
+          <!-- Pilihan Gaya Bahasa & Variasi Teks (Anti-Plagiasi) -->
+          <div class="card" style="margin-top:1.5rem;background:rgba(30,58,138,0.12);border:1px solid rgba(56,189,248,0.3)">
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(56,189,248,0.2);color:#38bdf8;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i data-lucide="shuffle" style="width:20px;height:20px"></i>
+              </div>
+              <div>
+                <h3 style="margin:0;font-size:1.1rem;color:#f8fafc">Pilihan Gaya Bahasa &amp; Variasi Teks (Anti-Plagiasi)</h3>
+                <p style="margin:0.2rem 0 0;font-size:0.83rem;color:#94a3b8">Setiap variasi memiliki susunan kalimat dan kosakata berbeda agar naskah laporanmu unik dan bebas dari kesamaan dengan teman sekelas.</p>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label" style="font-weight:600">Variasi Narasi Laporan</label>
+              <select id="variantSelect" class="form-select" style="background:#0f172a;border-color:rgba(56,189,248,0.4);color:#f1f5f9;font-size:0.9rem">
+                <option value="auto">🎲 [Otomatis Unik] Disesuaikan dari NIS &amp; Nama Siswa (Rekomendasi Bebas Plagiasi)</option>
+                <option value="0">📖 Variasi 1 — Formal &amp; Akademis (Syukur Klasik, Tujuan Standar Kejuruan)</option>
+                <option value="1">💼 Variasi 2 — Praktisi Industri (Etos Kerja, DU/DI, Keterampilan Lapangan)</option>
+                <option value="2">🚀 Variasi 3 — Dinamis &amp; Inovatif (Jembatan Teori-Praktik, Kematangan Vokasi)</option>
+                <option value="3">⚙️ Variasi 4 — Prosedural &amp; Mutu (SOP, K3LH, Presisi, Standar Industri)</option>
+                <option value="4">🌟 Variasi 5 — Misi SMK (Karakter, Kedisiplinan, Multi-dimensi PKL)</option>
+                <option value="5">🏆 Variasi 6 — SDM Unggul (Kualitas Bangsa, Kesiapan Kerja Global)</option>
+                <option value="6">🔧 Variasi 7 — Adaptif &amp; Inovatif (Lab Nyata, Integrasi Kompetensi Industri)</option>
+                <option value="7">🎓 Variasi 8 — Transformasi Vokasi (Budaya Kerja Profesional, Standar Modern)</option>
+                <option value="8">⚡ Variasi 9 — Revolusi Industri (Mandiri, Proaktif, Melampaui Kelas)</option>
+                <option value="9">🔗 Variasi 10 — Link &amp; Match (Jantung Industri, Mentalitas Profesional Sejati)</option>
+                <option value="10">🌱 Variasi 11 — Amanah SMK (Autentik, Terstruktur, Percaya Diri Menatap Depan)</option>
+                <option value="11">📚 Variasi 12 — Kurikuler Wajib (Jembatan Jurang Teori-Industri, Kolaborasi)</option>
+                <option value="12">🏛️ Variasi 13 — Kebijakan Kemendikbud (Aktif, Berkesan, Paling Mendidik)</option>
+                <option value="13">🤝 Variasi 14 — Cita-cita DU/DI (Jaringan Profesional, Pelajaran Berharga)</option>
+                <option value="14">🔄 Variasi 15 — Transformasi Vokasi (Kritis, Inovatif, Jalur Karir Jelas)</option>
+                <option value="15">🎯 Variasi 16 — Siap Kerja Global (Standar Industri, Etika Profesi, Wawasan Luas)</option>
+                <option value="16">💡 Variasi 17 — Era Digital (Relevan, Fleksibel, Kontekstual, Industri 4.0)</option>
+                <option value="17">📜 Variasi 18 — UU Sisdiknas (Landasan Legal, Implementasi PKL, Bangga Berkarya)</option>
+                <option value="18">🌐 Variasi 19 — Sinergi Teknologi (Mengalami, Mengamati, Menganalisis Kerja)</option>
+                <option value="19">🏅 Variasi 20 — Indikator Keberhasilan (Magang Terstruktur, Tim Nyata, Matang)</option>
+              </select>
+              <div class="form-hint" style="margin-top:0.5rem;color:#cbd5e1;font-size:0.8rem">
+                💡 <em>Catatan:</em> Kamu juga dapat mengganti variasi teks ini kapan saja dengan tombol <strong>"Ganti Variasi Teks"</strong> di halaman pratinjau.
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(7)"><i data-lucide="arrow-left"></i> Kembali</button>
-          <button class="btn btn-primary btn-lg" onclick="goStep(9)">Review & Preview <i data-lucide="arrow-right"></i></button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(7)"><i data-lucide="arrow-left"></i> Kembali ke Dokumentasi</button>
+          <button class="btn btn-primary btn-lg btn-flow-next" onclick="goStep(9)">Lanjut ke Review Data <i data-lucide="arrow-right"></i></button>
         </div>
       </div>
 
@@ -469,40 +1457,61 @@
           </div>
 
           <!-- Plan selection -->
-          <h3 style="margin-bottom:1rem"><i data-lucide="credit-card"></i> Pilih Paket</h3>
-          <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <h3 style="margin-bottom:0.75rem"><i data-lucide="credit-card"></i> Pilih Paket Layanan</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1.25rem">Asistensi AI otomatis merapikan kalimat Bab I, IV, & V pada paket Premium berdasarkan data kegiatanmu.</p>
+          
+          <div style="display:flex;flex-direction:column;gap:0.85rem">
+            <!-- Basic / Free -->
             <div class="plan-chip" id="chip-free" onclick="selectPlan('free',this)">
               <div class="plan-chip-radio"></div>
               <div style="font-size:1.3rem"><i data-lucide="file"></i></div>
               <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:0.5rem"><strong>Gratis</strong><span class="badge badge-neutral">Via Reward</span></div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">1 Laporan, PDF + Watermark, Reward 30 dtk</div>
+                <div style="display:flex;align-items:center;gap:0.5rem"><strong>Basic</strong><span class="badge badge-neutral">Sponsor Reward</span></div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">1 Laporan, Download PDF (Watermark), Template Standar Nasional</div>
               </div>
             </div>
+
+            <!-- Pro -->
             <div class="plan-chip selected" id="chip-pro" onclick="selectPlan('pro',this)">
               <div class="plan-chip-radio"></div>
               <div style="font-size:1.3rem"><i data-lucide="star"></i></div>
               <div style="flex:1">
                 <div style="display:flex;align-items:center;gap:0.5rem"><strong>Pro</strong><span class="badge badge-primary">Rp 30.000</span><span class="badge badge-success">Terpopuler</span></div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">1 Laporan, PDF + DOCX, Tanpa Watermark, 5x Revisi</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">1 Laporan, PDF + DOCX (Word bisa diedit), Tanpa Watermark, 5x Revisi</div>
               </div>
             </div>
-            <div class="plan-chip" id="chip-premium" onclick="selectPlan('premium',this)">
+
+            <!-- Premium (AI-Assisted) -->
+            <div class="plan-chip" id="chip-premium" onclick="selectPlan('premium',this)" style="border:1.5px solid rgba(56,189,248,0.45);background:linear-gradient(135deg, rgba(37,99,235,0.12), rgba(2,132,199,0.06))">
               <div class="plan-chip-radio"></div>
-              <div style="font-size:1.3rem"><i data-lucide="crown"></i></div>
+              <div style="font-size:1.4rem;color:#f59e0b"><i data-lucide="crown"></i></div>
               <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:0.5rem"><strong>Premium</strong><span class="badge badge-warning">Rp 50.000</span></div>
-                <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px">3 Laporan, PDF + DOCX, Tanpa Watermark, 10x Revisi</div>
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+                  <strong style="font-size:1rem">Premium (AI-Assisted)</strong>
+                  <span class="badge badge-warning">Rp 50.000</span>
+                  <span class="badge badge-success" style="font-size:0.68rem">✨ Asistensi AI</span>
+                </div>
+                <div style="font-size:0.82rem;color:#38bdf8;margin-top:4px;font-weight:600">
+                  ✨ Naskah Bab I, IV, & V dirangkai terstruktur oleh AI dari catatan kegiatanmu
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">
+                  Termasuk hingga 3x Laporan, DOCX + PDF Tanpa Watermark, 10x Revisi. Siap kamu review!
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- Active Mode Notice -->
+          <div id="ai-status-indicator" style="margin-top:1.25rem">
+            <!-- Rendered by JS -->
+          </div>
         </div>
 
-        <div class="step-nav-btns">
-          <button class="btn btn-outline btn-lg" onclick="goStep(8)"><i data-lucide="arrow-left"></i> Kembali</button>
+        <div class="step-nav-btns flow-actions">
+          <button class="btn btn-outline btn-lg btn-flow-back" onclick="goStep(8)"><i data-lucide="arrow-left"></i> Kembali ke Pertanyaan</button>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-            <button class="btn btn-outline btn-lg" onclick="openPreview()"><i data-lucide="eye"></i> Preview Live</button>
-            <button class="btn btn-primary btn-lg" onclick="proceedToPayment()" id="btn-proceed"><i data-lucide="credit-card"></i> Lanjut ke Pembayaran</button>
+            <button class="btn btn-outline btn-lg" onclick="openPreview()"><i data-lucide="eye"></i> Cek Preview Dulu</button>
+            <button class="btn btn-primary btn-lg btn-flow-next" onclick="proceedToPayment()" id="btn-proceed"><i data-lucide="credit-card"></i> Pilih Paket & Lanjut Bayar</button>
           </div>
         </div>
       </div>
@@ -518,27 +1527,44 @@
           <span class="badge badge-success" style="font-size:0.7rem">Live</span>
         </div>
         <div class="cover-preview" id="live-cover-preview">
-          <div class="cp-logo"><i data-lucide="school"></i></div>
-          <div class="cp-sekolah cp-placeholder" id="cp-sekolah">Nama Sekolah</div>
-          <div class="cp-divider"></div>
-          <div class="cp-title" id="cp-title">LAPORAN PRAKTIK KERJA LAPANGAN</div>
-          <div class="cp-divider-thin"></div>
-          <div class="cp-sub">Dilaksanakan di</div>
-          <div class="cp-at cp-placeholder" id="cp-perusahaan">Nama Perusahaan / Instansi</div>
-          <div class="cp-sub cp-placeholder" id="cp-alamat">Alamat Perusahaan</div>
-          <br>
-          <div class="cp-sub">Disusun Oleh :</div>
-          <div class="cp-identity">
-            <table>
-              <tr><td id="cp-lbl-nis">NIS</td><td>: <span id="cp-nama" class="cp-placeholder">Nama Lengkap</span></td></tr>
-              <tr><td>NIS</td><td>: <span id="cp-nis" class="cp-placeholder">—</span></td></tr>
-              <tr><td>Kelas</td><td>: <span id="cp-kelas" class="cp-placeholder">—</span></td></tr>
-              <tr><td>Jurusan</td><td>: <span id="cp-jurusan" class="cp-placeholder">—</span></td></tr>
+          <!-- Top Title Block -->
+          <div class="cp-title-wrap">
+            <div class="cp-main-title">LAPORAN</div>
+            <div class="cp-main-subtitle">PELAKSANAAN PRAKTIK KERJA LAPANGAN</div>
+            <div class="cp-company cp-placeholder" id="cp-perusahaan">.........(NAMA INDUSTRI PKL)</div>
+          </div>
+
+          <!-- School Logo -->
+          <div class="cp-logo-wrap">
+            <img src="assets/LOGO-SMKN-1-PRACI-822x1024.png" alt="Logo SMK Negeri 1 Pracimantoro" id="cp-logo-img" style="max-height:60px; max-width:65px; object-fit:contain; display:block; margin:0 auto;" onerror="this.onerror=null; this.src='assets/logo-smkn1pracimantoro.png';">
+          </div>
+
+          <!-- Disusun Oleh -->
+          <div class="cp-identity-wrap">
+            <div class="cp-disusun">Disusun oleh :</div>
+            <table class="cp-table">
+              <tr>
+                <td class="cp-lbl">NAMA</td>
+                <td class="cp-sep">:</td>
+                <td class="cp-val" id="cp-nama">.................................</td>
+              </tr>
+              <tr>
+                <td class="cp-lbl">KELAS</td>
+                <td class="cp-sep">:</td>
+                <td class="cp-val" id="cp-kelas">.................................</td>
+              </tr>
             </table>
           </div>
-          <div class="cp-year" id="cp-year"></div>
+
+          <!-- Bottom Block -->
+          <div class="cp-bottom-wrap">
+            <div class="cp-dept" id="cp-jurusan">(KONSENTRASI KEAHLIAN MASING-MASING JURUSAN)</div>
+            <div class="cp-school" id="cp-sekolah">SMK NEGERI 1 PRACIMANTORO</div>
+            <div class="cp-city" id="cp-kota">WONOGIRI</div>
+            <div class="cp-year" id="cp-year">2026</div>
+          </div>
         </div>
-        <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:0.5rem">Diperbarui otomatis saat kamu mengetik</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:0.5rem">Diperbarui otomatis sesuai format template</div>
       </div>
 
       <!-- Progress Card -->
@@ -550,7 +1576,7 @@
       </div>
 
       <!-- Tips -->
-      <div class="card" style="padding:1rem;background:rgba(124,58,237,0.05);border-color:rgba(124,58,237,0.2)">
+      <div class="card" style="padding:1rem;background:rgba(37,99,235,0.08);border-color:rgba(56,189,248,0.3)">
         <h4 style="font-size:0.85rem;margin-bottom:0.75rem;color:var(--primary-light)"><i data-lucide="lightbulb"></i> Tips</h4>
         <p id="sidebar-tip" style="font-size:0.8rem;color:var(--text-secondary);line-height:1.6">Data kamu tersimpan otomatis. Kamu bisa menutup halaman dan melanjutkan nanti.</p>
       </div>
@@ -568,65 +1594,87 @@
     <div style="max-height:70vh;overflow-y:auto;padding-right:0.5rem">
       <input type="hidden" id="activity-editing-id">
 
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Tanggal Kegiatan *</label>
-          <input type="date" id="act-tanggal" class="form-input">
-        </div>
-        <div class="form-group">
-          <label class="form-label" id="lbl-act-jenis">Jenis Kegiatan *</label>
-          <div id="act-jenis-container">
-            <input type="text" id="act-jenis" class="form-input" placeholder="Contoh: Instalasi Windows">
+      <div class="form-group">
+        <label class="form-label">Nama / Topik Kegiatan *</label>
+        <input type="text" id="act-name" class="form-input" placeholder="Contoh: Instalasi &amp; Troubleshooting Jaringan Kantor">
+      </div>
+
+      <div class="form-group" style="margin-top:0.75rem">
+        <label class="form-label">Penjelasan Singkat Kegiatan (Opsional)</label>
+        <textarea id="act-description" class="form-textarea" rows="3" placeholder="Ceritakan singkat apa yang dikerjakan. Boleh dikosongkan dan klik 'Susun Narasi dengan AI' di bawah."></textarea>
+      </div>
+
+      <div class="form-group" style="margin-top:0.75rem">
+        <label class="form-label">Tanggal / Periode (Opsional — tidak harus per hari)</label>
+        <input type="date" id="act-tanggal" class="form-input">
+        <div class="form-hint">Kosongkan saja jika kegiatan ini dilakukan rutin selama masa PKL.</div>
+      </div>
+
+      <details id="act-advanced-details" style="margin-top:0.9rem;border:1px solid #e2e8f0;border-radius:10px;padding:0.75rem 0.9rem;background:#f8fafc">
+        <summary style="cursor:pointer;font-size:0.84rem;font-weight:700;color:#334155">
+          + Detail Tambahan (Opsional: Alat, Langkah Kerja, Hasil, Kendala &amp; Solusi)
+        </summary>
+        <div style="margin-top:0.85rem">
+          <div class="form-group">
+            <label class="form-label" id="lbl-act-jenis">Kategori / Jenis Kegiatan</label>
+            <div id="act-jenis-container">
+              <input type="text" id="act-jenis" class="form-input" placeholder="Contoh: Instalasi Jaringan">
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top:0.75rem">
+            <div class="form-group">
+              <label class="form-label" id="lbl-act-alat">Alat / Perangkat yang Digunakan</label>
+              <input type="text" id="act-alat" class="form-input" placeholder="Contoh: Flashdisk, Laptop">
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lbl-act-software">Bahan / Software / Dokumen</label>
+              <input type="text" id="act-software" class="form-input" placeholder="Contoh: ISO Windows, Rufus">
+            </div>
+          </div>
+
+          <!-- DYNAMIC ACTIVITY-SPECIFIC QUESTIONS CONTAINER -->
+          <div id="act-specific-questions-box" style="margin-top:1rem;padding:1rem;background:rgba(37,99,235,0.06);border:1px solid rgba(56,189,248,0.3);border-radius:var(--radius-md);display:none">
+            <div style="font-weight:600;font-size:0.88rem;color:var(--primary-light);margin-bottom:0.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+              <span><i data-lucide="sparkles"></i> Parameter Teknis: <strong id="act-specific-type-label"></strong></span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="autoDraftActivityWithAi()" style="font-size:0.75rem;padding:2px 8px;border:1px solid rgba(56,189,248,0.4);color:var(--primary-light)">
+                ✨ Rangkai Teks dengan AI
+              </button>
+            </div>
+            <div id="act-specific-fields-container" style="display:flex;flex-direction:column;gap:0.75rem"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:0.75rem">
+            <label class="form-label">Langkah-Langkah Kerja</label>
+            <textarea id="act-steps" class="form-textarea" rows="3" placeholder="1. Siapkan perangkat&#10;2. ..."></textarea>
+          </div>
+
+          <div class="form-group" style="margin-top:0.75rem">
+            <label class="form-label">Hasil Kegiatan</label>
+            <textarea id="act-result" class="form-textarea" rows="2" placeholder="Contoh: Perangkat berfungsi normal"></textarea>
+          </div>
+
+          <div class="form-row" style="margin-top:0.75rem">
+            <div class="form-group">
+              <label class="form-label">Kendala (jika ada)</label>
+              <textarea id="act-kendala" class="form-textarea" rows="2" placeholder="Kendala yang dihadapi..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Solusi</label>
+              <textarea id="act-solusi" class="form-textarea" rows="2" placeholder="Solusi yang dilakukan..."></textarea>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="form-group" style="margin-top:0.75rem">
-        <label class="form-label">Nama / Judul Kegiatan *</label>
-        <input type="text" id="act-name" class="form-input" placeholder="Contoh: Instalasi Windows 10 di Lab Komputer">
-      </div>
-
-      <div class="form-group" style="margin-top:0.75rem">
-        <label class="form-label">Deskripsi Kegiatan</label>
-        <textarea id="act-description" class="form-textarea" rows="3" placeholder="Deskripsikan kegiatan secara singkat..."></textarea>
-      </div>
-
-      <div class="form-row" style="margin-top:0.75rem">
-        <div class="form-group">
-          <label class="form-label">Alat yang Digunakan</label>
-          <input type="text" id="act-alat" class="form-input" placeholder="Contoh: Flashdisk, Laptop">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Bahan / Software</label>
-          <input type="text" id="act-software" class="form-input" placeholder="Contoh: ISO Windows, Rufus">
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-top:0.75rem">
-        <label class="form-label">Langkah-Langkah Kerja</label>
-        <textarea id="act-steps" class="form-textarea" rows="4" placeholder="1. Siapkan flashdisk bootable&#10;2. Atur boot priority di BIOS&#10;3. Mulai proses instalasi&#10;4. ..."></textarea>
-        <div class="form-hint">Pisahkan setiap langkah dengan Enter untuk pemformatan otomatis</div>
-      </div>
-
-      <div class="form-group" style="margin-top:0.75rem">
-        <label class="form-label">Hasil Kegiatan</label>
-        <textarea id="act-result" class="form-textarea" rows="2" placeholder="Contoh: Windows berhasil diinstal dan berjalan dengan baik"></textarea>
-      </div>
-
-      <div class="form-row" style="margin-top:0.75rem">
-        <div class="form-group">
-          <label class="form-label">Kendala (jika ada)</label>
-          <textarea id="act-kendala" class="form-textarea" rows="2" placeholder="Kendala yang dihadapi..."></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Solusi</label>
-          <textarea id="act-solusi" class="form-textarea" rows="2" placeholder="Solusi yang dilakukan..."></textarea>
-        </div>
-      </div>
+      </details>
     </div>
-    <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.5rem">
-      <button class="btn btn-outline" onclick="closeModal('activityModal')">Batal</button>
-      <button class="btn btn-primary" onclick="saveActivity()"><i data-lucide="save"></i> Simpan Kegiatan</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="autoDraftActivityWithAi()" style="color:var(--primary-light)">
+        <i data-lucide="sparkles"></i> Susun Narasi dengan AI
+      </button>
+      <div style="display:flex;gap:0.75rem">
+        <button class="btn btn-outline" onclick="closeModal('activityModal')">Batal</button>
+        <button class="btn btn-primary" onclick="saveActivity()"><i data-lucide="save"></i> Simpan Kegiatan</button>
+      </div>
     </div>
   </div>
 </div>
@@ -652,6 +1700,26 @@
     <p style="text-align:center;margin-top:1rem;color:var(--text-secondary);font-size:0.9rem">
       Belum punya akun? <button onclick="closeModal('loginModal');openModal('registerModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Daftar sekarang</button>
     </p>
+    <p style="text-align:center;margin-top:0.75rem;color:var(--text-secondary);font-size:0.85rem">
+      <button onclick="closeModal('loginModal');openModal('forgotPasswordModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Lupa password?</button>
+    </p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="forgotPasswordModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="mail"></i> Reset Password</h3>
+      <button class="modal-close" onclick="closeModal('forgotPasswordModal')">×</button>
+    </div>
+    <p class="auth-help-text">Masukkan email akunmu untuk menerima tautan reset password.</p>
+    <form onsubmit="handleForgotPassword(event)">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="forgot-email" class="form-input" placeholder="email@contoh.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Kirim Tautan Reset</button>
+    </form>
   </div>
 </div>
 
@@ -695,14 +1763,20 @@
   }
 </style>
 
+<script src="scripts/packages.js"></script>
 <script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
 <script src="scripts/db.js"></script>
+<script src="scripts/ai.js"></script>
+<script src="scripts/jurusan-templates.js"></script>
+<script src="scripts/foto-analyzer.js"></script>
 <script>
 // ==================== STATE ====================
 let currentStep = 1;
 const TOTAL_STEPS = 9;
 let selectedPlan = 'pro';
 let selectedTemplate = 'smk-pkl';
+let selectedAiMode = 'ai';
 let selectedSchoolId = '';
 let selectedDeptId = '';
 let activities = [];
@@ -710,6 +1784,17 @@ let dynamicAnswers = {};
 let photoLimit = 20;
 let actLimit = 10;
 let editingActivityIdx = null;
+let coverPhotoData = null;
+
+function getActivePlanConfig() {
+  if (typeof APP !== 'undefined' && APP.isAdmin && APP.isAdmin()) {
+    return APP.getPlan();
+  }
+  const pId = selectedPlan || 'pro';
+  if (typeof PACKAGES !== 'undefined' && PACKAGES[pId]) return PACKAGES[pId];
+  if (typeof APP !== 'undefined' && APP.PLANS && APP.PLANS[pId]) return APP.PLANS[pId];
+  return { name: 'Pro', maxActivities: 50, maxPhotos: 100 };
+}
 
 const TEMPLATE_META = {
   'smk-pkl':      { title: 'LAPORAN PRAKTIK KERJA LAPANGAN', nisLabel: 'NIS', step3Label: 'Data Diri Siswa' },
@@ -733,47 +1818,192 @@ const STEP_TIPS = [
 
 // ==================== AUTOSAVE ====================
 const AUTOSAVE_KEY = 'joki_wizard_autosave';
+let autosaveTimer = null;
 
-function saveWizardData() {
+const debouncedSaveWizardData = (typeof APP !== 'undefined' && APP.debounce)
+  ? APP.debounce(() => { saveWizardData(false); }, 350)
+  : (() => {
+      let t;
+      return () => { clearTimeout(t); t = setTimeout(() => saveWizardData(false), 350); };
+    })();
+
+function saveWizardData(isManual = false) {
+  const textEl = document.getElementById('autosave-text');
+  const iconEl = document.getElementById('autosave-icon');
+  if (textEl) {
+    textEl.textContent = isManual ? 'Menyimpan draft...' : 'Menyimpan...';
+    if (iconEl) iconEl.style.color = '#fbbf24';
+  }
+
   const data = collectAllData();
-  APP.storage.set(AUTOSAVE_KEY, { ...data, activities, dynamicAnswers, selectedTemplate, selectedSchoolId, selectedDeptId, currentStep, savedAt: new Date().toISOString() });
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const payload = {
+    ...data,
+    workCategorySelect: document.getElementById('workCategorySelect')?.value || '',
+    variantSelect: document.getElementById('variantSelect')?.value || 'auto',
+    activities,
+    dynamicAnswers,
+    selectedTemplate,
+    selectedSchoolId: selectedSchoolId || data.schoolId || '',
+    selectedDeptId: selectedDeptId || data.deptId || '',
+    currentStep,
+    savedAt: now.toISOString()
+  };
+
+  let success = APP.storage.set(AUTOSAVE_KEY, payload);
+  if (!success) {
+    // If quota exceeded due to large photo data URLs, strip them so text inputs are always saved!
+    try {
+      const lightweightPayload = {
+        ...payload,
+        coverPhoto: null,
+        activities: activities.map(a => ({
+          ...a,
+          photos: (a.photos || []).map(p => ({ caption: p.caption, name: p.name }))
+        }))
+      };
+      APP.storage.set(AUTOSAVE_KEY, lightweightPayload);
+    } catch (e) {
+      console.warn('Fallback autosave failed:', e);
+    }
+  }
+
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => {
+    if (textEl) {
+      textEl.textContent = `Tersimpan (${timeStr})`;
+      if (iconEl) iconEl.style.color = '#38bdf8';
+    }
+  }, 300);
+
+  if (isManual && typeof APP !== 'undefined' && APP.showToast) {
+    APP.showToast('Draft laporan berhasil disimpan!', 'success');
+  }
+}
+
+function manualSaveDraft() {
+  saveWizardData(true);
+}
+
+function clearWizardDraft() {
+  const doClear = () => {
+    APP.storage.remove(AUTOSAVE_KEY);
+    window.location.reload();
+  };
+  if (typeof APP !== 'undefined' && APP.confirm) {
+    APP.confirm('Hapus draft dan mulai dari awal? Semua data yang sudah kamu isi akan dibersihkan.', doClear);
+  } else if (confirm('Hapus draft dan mulai dari awal? Semua data yang sudah kamu isi akan dibersihkan.')) {
+    doClear();
+  }
 }
 
 function loadWizardData() {
   const saved = APP.storage.get(AUTOSAVE_KEY);
   if (!saved) return;
 
-  // Restore activities and answers
-  if (saved.activities) activities = saved.activities;
-  if (saved.coverPhoto) {
-    coverPhotoData = saved.coverPhoto;
-    // UI restoration logic could be added here if needed
+  if (saved.savedAt) {
+    const d = new Date(saved.savedAt);
+    const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const textEl = document.getElementById('autosave-text');
+    if (textEl) textEl.textContent = `Draft dipulihkan (${timeStr})`;
   }
-  if (saved.dynamicAnswers) dynamicAnswers = saved.dynamicAnswers;
-  if (saved.selectedTemplate) { selectedTemplate = saved.selectedTemplate; selectTemplate(selectedTemplate, document.querySelector(`[data-tpl="${selectedTemplate}"]`), false); }
-  if (saved.selectedSchoolId) selectedSchoolId = saved.selectedSchoolId;
-  if (saved.selectedDeptId) selectedDeptId = saved.selectedDeptId;
 
-  // Restore form fields
-  const fields = ['namaSiswa','nis','kelas','guruPembimbing','kepalaSekolah','kotaSekolah','namaPerusahaan','alamatPerusahaan','bidangUsaha','namaPembimbing','jabatanPembimbing','tanggalMulai','tanggalSelesai','sejarahPerusahaan','visiPerusahaan','misiPerusahaan','sekolah','kota','jurusan'];
+  // 1. Restore template selection
+  if (saved.selectedTemplate) {
+    selectedTemplate = saved.selectedTemplate;
+    const tplCard = document.querySelector(`[data-tpl="${selectedTemplate}"]`);
+    selectTemplate(selectedTemplate, tplCard, false);
+  }
+
+  // 2. Restore school & department
+  const schoolId = saved.selectedSchoolId || saved.schoolId;
+  const deptId = saved.selectedDeptId || saved.deptId;
+  if (schoolId) {
+    selectedSchoolId = schoolId;
+    const schoolSel = document.getElementById('schoolSelect');
+    if (schoolSel) {
+      schoolSel.value = schoolId;
+      onSchoolChange(false);
+      if (deptId) {
+        selectedDeptId = deptId;
+        const deptSel = document.getElementById('deptSelect');
+        if (deptSel) {
+          deptSel.value = deptId;
+          onDeptChange();
+        }
+      }
+    }
+  }
+
+  // 3. Restore form fields
+  const fields = [
+    'namaSiswa','nis','kelas','guruPembimbing','kepalaSekolah','kotaSekolah',
+    'namaPerusahaan','alamatPerusahaan','bidangUsaha','namaPembimbing','jabatanPembimbing',
+    'tanggalMulai','tanggalSelesai','sejarahPerusahaan','visiPerusahaan','misiPerusahaan',
+    'sekolah','kota','jurusan','variantSelect','workCategorySelect'
+  ];
   fields.forEach(id => {
     const el = document.getElementById(id);
-    if (el && saved[id]) el.value = saved[id];
+    if (el && saved[id] !== undefined && saved[id] !== null && saved[id] !== '') {
+      el.value = saved[id];
+    }
   });
 
-  // Restore school/dept select
-  setTimeout(() => {
-    const schoolSel = document.getElementById('schoolSelect');
-    if (schoolSel && saved.selectedSchoolId) {
-      schoolSel.value = saved.selectedSchoolId;
-      onSchoolChange(false);
-      setTimeout(() => {
-        const deptSel = document.getElementById('deptSelect');
-        if (deptSel && saved.selectedDeptId) deptSel.value = saved.selectedDeptId;
-        if (saved.selectedDeptId) onDeptChange();
-      }, 100);
+  if (saved.bidangUsaha) {
+    document.querySelectorAll('.bidang-chip').forEach(btn => {
+      const cleanBtn = btn.textContent.replace(/^[^\w\s]+/, '').trim().toLowerCase();
+      const cleanTarget = saved.bidangUsaha.toLowerCase();
+      if (cleanTarget.includes(cleanBtn) || cleanBtn.includes(cleanTarget.split(' ')[0])) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  // 4. Restore activities and render list
+  if (Array.isArray(saved.activities) && saved.activities.length > 0) {
+    activities = saved.activities;
+    renderActivityList();
+    updateActivityCount();
+  }
+
+  // 5. Restore cover photo and preview
+  if (saved.coverPhoto) {
+    coverPhotoData = saved.coverPhoto;
+    const coverStatus = document.getElementById('cover-photo-status');
+    const photoGrid = document.getElementById('photo-grid-cover');
+    if (coverStatus) coverStatus.textContent = '1 foto sampul siap (terkompresi)';
+    if (photoGrid) {
+      photoGrid.innerHTML = `
+        <div class="photo-thumb" style="width:120px;height:120px;margin:0 auto">
+          <img src="${coverPhotoData}" alt="cover">
+          <div class="photo-thumb-remove" onclick="removeCoverPhoto(event)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </div>
+        </div>
+      `;
     }
-  }, 100);
+  }
+
+  // 6. Restore dynamic answers
+  if (saved.dynamicAnswers || saved.answers) {
+    dynamicAnswers = saved.dynamicAnswers || saved.answers || {};
+  }
+
+  // 7. Restore exact wizard step position
+  if (saved.currentStep && saved.currentStep > 1 && saved.currentStep <= TOTAL_STEPS) {
+    document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+    currentStep = saved.currentStep;
+    const targetEl = document.getElementById(`step-${currentStep}`);
+    if (targetEl) targetEl.classList.add('active');
+    renderStepsNav();
+    if (currentStep === 7) renderPhotoSection();
+    if (currentStep === 8) renderDynamicQuestions();
+    if (currentStep === 9) renderReviewStep();
+  }
+
+  updateLivePreview();
+  updateSidebarProgress();
 }
 
 // ==================== STEP NAVIGATION ====================
@@ -793,6 +2023,20 @@ function renderStepsNav() {
     }
   }
   container.innerHTML = html;
+
+  // Mobile badge update
+  const mobText = document.getElementById('mobile-step-text');
+  const mobName = document.getElementById('mobile-step-name');
+  if (mobText) mobText.textContent = `Langkah ${currentStep} dari ${TOTAL_STEPS}`;
+  if (mobName) mobName.textContent = STEP_LABELS[currentStep - 1] || '';
+
+  // Auto-scroll active step indicator into view on mobile/small screens
+  setTimeout(() => {
+    const activeEl = document.getElementById(`step-${currentStep}-indicator`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, 40);
 
   // Progress fill
   const pct = ((currentStep - 1) / (TOTAL_STEPS - 1)) * 100;
@@ -827,37 +2071,80 @@ function goStep(target) {
   if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-// ==================== VALIDATION ====================
+// ==================== VALIDATION (PROGRESSIVE / NON-BLOCKING) ====================
 function validateStep(step) {
-  const required = {
-    3: ['namaSiswa', 'nis', 'kelas'],
-    4: ['namaPerusahaan', 'alamatPerusahaan', 'bidangUsaha', 'namaPembimbing', 'tanggalMulai', 'tanggalSelesai']
-  };
+  if (step === 2) {
+    const schoolSel = document.getElementById('schoolSelect');
+    const jurVal = (document.getElementById('jurusan')?.value || document.getElementById('quickJurusan')?.value || '').trim();
+    const deptSel = document.getElementById('deptSelect');
 
-  const fields = required[step] || [];
-  let valid = true;
-  fields.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const group = el.closest('.form-group');
-    if (!el.value.trim()) {
-      group?.classList.add('has-error');
-      valid = false;
-    } else {
-      group?.classList.remove('has-error');
+    // Jika user sudah mengisi jurusan dari Quick Start, jangan blokir meskipun schoolSelect belum dipilih
+    if ((!schoolSel || !schoolSel.value) && !jurVal) {
+      APP.notify('Pilih sekolah & jurusan, atau isi jurusan pada form Mulai Cepat.', 'warning');
+      schoolSel?.closest('.form-group')?.classList.add('has-error');
+      return false;
     }
-  });
+    schoolSel?.closest('.form-group')?.classList.remove('has-error');
 
-  if (!valid) { APP.notify('Mohon lengkapi field yang wajib diisi (*)!', 'error'); }
-
-  // Date validation
-  if (step === 4 && valid) {
-    const start = new Date(document.getElementById('tanggalMulai')?.value);
-    const end = new Date(document.getElementById('tanggalSelesai')?.value);
-    if (start >= end) { APP.notify('Tanggal selesai harus setelah tanggal mulai!', 'error'); return false; }
+    if (schoolSel && schoolSel.value === 'sch_custom') {
+      const jur = (document.getElementById('jurusan')?.value || '').trim();
+      if (!jur) {
+        document.getElementById('jurusan')?.closest('.form-group')?.classList.add('has-error');
+        APP.notify('Mohon isi jurusan / program keahlian!', 'error');
+        return false;
+      }
+      document.getElementById('jurusan')?.closest('.form-group')?.classList.remove('has-error');
+    } else if (schoolSel && schoolSel.value && (!deptSel || !deptSel.value) && !jurVal) {
+      APP.notify('Silakan pilih jurusan terlebih dahulu!', 'error');
+      deptSel?.closest('.form-group')?.classList.add('has-error');
+      return false;
+    }
+    deptSel?.closest('.form-group')?.classList.remove('has-error');
+    return true;
   }
 
-  return valid;
+  // Step 3: hanya Nama Siswa yang wajib; NIS & Kelas bisa dilengkapi nanti
+  if (step === 3) {
+    const namaEl = document.getElementById('namaSiswa');
+    if (namaEl && !namaEl.value.trim()) {
+      namaEl.closest('.form-group')?.classList.add('has-error');
+      APP.notify('Nama siswa wajib diisi untuk memulai laporan.', 'error');
+      return false;
+    }
+    namaEl?.closest('.form-group')?.classList.remove('has-error');
+    return true;
+  }
+
+  // Step 4: hanya Nama Perusahaan yang wajib; alamat, pembimbing, tanggal bisa dilengkapi nanti
+  if (step === 4) {
+    const compEl = document.getElementById('namaPerusahaan');
+    if (compEl && !compEl.value.trim()) {
+      compEl.closest('.form-group')?.classList.add('has-error');
+      APP.notify('Nama tempat PKL / perusahaan wajib diisi.', 'error');
+      return false;
+    }
+    compEl?.closest('.form-group')?.classList.remove('has-error');
+
+    const startVal = document.getElementById('tanggalMulai')?.value;
+    const endVal = document.getElementById('tanggalSelesai')?.value;
+    if (startVal && endVal) {
+      if (new Date(startVal) >= new Date(endVal)) {
+        APP.notify('Tanggal selesai harus setelah tanggal mulai!', 'error');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // Step 6: tidak memblokir jika user ingin lanjut dulu dan melengkapi kegiatan nanti
+  if (step === 6) {
+    if (activities.length === 0) {
+      APP.notify('Info: Belum ada kegiatan ditambahkan — kamu bisa melengkapinya nanti di BAB III atau Live Preview.', 'info');
+    }
+    return true;
+  }
+
+  return true;
 }
 
 // ==================== TEMPLATE SELECTION ====================
@@ -888,6 +2175,7 @@ function populateSchools() {
   schools.forEach(s => {
     sel.innerHTML += `<option value="${s.id}">${s.name}</option>`;
   });
+  sel.innerHTML += '<option value="sch_custom">🏫 Sekolah Lainnya (Tulis Manual)</option>';
 }
 
 function onSchoolChange(doUpdate = true) {
@@ -941,10 +2229,430 @@ function onDeptChange() {
     if (dept) {
       const jurusanEl = document.getElementById('jurusan');
       if (jurusanEl) jurusanEl.value = dept.name;
+      populateWorkCategories(dept.shortName);
     }
+  } else {
+    populateWorkCategories('UMUM');
   }
   updateLivePreview();
   saveWizardData();
+}
+
+// ==================== WORK CATEGORY & AI BIDANG ASSISTANCE ====================
+let lastAiBidangData = null;
+
+function populateWorkCategories(deptType = 'UMUM') {
+  const select = document.getElementById('workCategorySelect');
+  if (!select) return;
+
+  const currentValue = select.value;
+  select.innerHTML = '<option value="">-- Pilih Kategori Bidang PKL --</option>';
+
+  // 1. Rekomendasi Sesuai Jurusan Siswa
+  const ownCategories = DB.workCategories.getByDepartmentType(deptType);
+  if (ownCategories && ownCategories.length > 0) {
+    const ownGroup = document.createElement('optgroup');
+    ownGroup.label = `⭐ Rekomendasi Sesuai Jurusan (${deptType})`;
+    ownCategories.forEach(category => {
+      const option = document.createElement('option');
+      option.value = category.id;
+      option.textContent = category.name;
+      ownGroup.appendChild(option);
+    });
+    select.appendChild(ownGroup);
+  }
+
+  // 2. Kategori Lintas Bidang (Semua Industri Terbuka Untuk Semua Jurusan)
+  const allCategories = DB.workCategories.getAll();
+  const industryGroups = [
+    { label: '🏨 Perhotelan, Pariwisata & Restoran', depts: ['HTL', 'KLR'] },
+    { label: '💻 IT, Jaringan Komputer, CCTV & Software', depts: ['TKJ', 'RPL'] },
+    { label: '📊 Akuntansi, Keuangan, Koperasi & Ritel', depts: ['AKL'] },
+    { label: '🎨 Desain Grafis, Percetakan & Multimedia', depts: ['DKV', 'MM'] },
+    { label: '🏢 Administrasi Perkantoran & Layanan Bisnis', depts: ['MPLB', 'UMUM'] }
+  ];
+
+  industryGroups.forEach(grp => {
+    const items = allCategories.filter(c => grp.depts.includes(c.departmentType));
+    if (items.length > 0) {
+      const optGroup = document.createElement('optgroup');
+      optGroup.label = grp.label;
+      items.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.id;
+        option.textContent = category.name;
+        optGroup.appendChild(option);
+      });
+      select.appendChild(optGroup);
+    }
+  });
+
+  select.insertAdjacentHTML('beforeend', '<option value="_custom">✏️ Lainnya (Tulis Manual / Spesifik)...</option>');
+
+  if (currentValue) {
+    select.value = currentValue;
+  }
+}
+
+function selectQuickBidang(bidangName) {
+  const input = document.getElementById('bidangUsaha');
+  const select = document.getElementById('workCategorySelect');
+  if (input) input.value = bidangName;
+
+  // Highlight chip
+  document.querySelectorAll('.bidang-chip').forEach(btn => {
+    const cleanBtn = btn.textContent.replace(/^[^\w\s]+/, '').trim().toLowerCase();
+    const cleanTarget = bidangName.toLowerCase();
+    if (cleanTarget.includes(cleanBtn) || cleanBtn.includes(cleanTarget.split(' ')[0])) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+
+  // Sinkronisasi opsi dropdown
+  if (select) {
+    let matched = false;
+    for (let i = 0; i < select.options.length; i++) {
+      const optText = select.options[i].text.toLowerCase();
+      const bLower = bidangName.toLowerCase();
+      if (optText.includes(bLower.split(' ')[0]) && optText.length > 5) {
+        select.selectedIndex = i;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      select.value = '_custom';
+    }
+  }
+
+  updateLivePreview();
+  saveWizardData();
+  updateSidebarProgress();
+}
+
+function onWorkCategorySelectChange() {
+  const select = document.getElementById('workCategorySelect');
+  const input = document.getElementById('bidangUsaha');
+  if (!select || !input) return;
+
+  if (select.value === '_custom') {
+    input.value = '';
+    input.focus();
+    return;
+  }
+
+  const category = select.value ? DB.workCategories.getById(select.value) : null;
+  if (category) {
+    input.value = category.name;
+    document.querySelectorAll('.bidang-chip').forEach(btn => {
+      const cleanBtn = btn.textContent.replace(/^[^\w\s]+/, '').trim().toLowerCase();
+      if (category.name.toLowerCase().includes(cleanBtn) || cleanBtn.includes(category.name.toLowerCase().split(' ')[0])) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+  updateLivePreview();
+  saveWizardData();
+  updateSidebarProgress();
+}
+
+async function kembangkanBidangDenganAI() {
+  const bidangUsaha = (document.getElementById('bidangUsaha')?.value || '').trim();
+  const namaPerusahaan = (document.getElementById('namaPerusahaan')?.value || '').trim();
+  const alamatPerusahaan = (document.getElementById('alamatPerusahaan')?.value || '').trim();
+  const jurusan = (document.getElementById('jurusan')?.value || '').trim();
+  const namaSiswa = (document.getElementById('namaSiswa')?.value || '').trim();
+  const kota = (document.getElementById('kotaSekolah')?.value || document.getElementById('kota')?.value || '').trim();
+
+  if (!bidangUsaha && !namaPerusahaan) {
+    APP.notify('Silakan pilih sektor/bidang pekerjaan dan isi nama tempat PKL terlebih dahulu!', 'warning');
+    document.getElementById('bidangUsaha')?.focus();
+    return;
+  }
+
+  const btn = document.getElementById('btn-ai-kembangkan');
+  const resultDiv = document.getElementById('ai-bidang-result');
+  const originalBtnHtml = btn ? btn.innerHTML : '';
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm" style="display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 0.75s linear infinite"></span> AI Menyusun Teks...';
+  }
+  if (resultDiv) {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <div style="text-align:center;padding:1.5rem;background:rgba(15, 23, 42, 0.5);border-radius:var(--radius-sm)">
+        <div style="display:inline-block;width:28px;height:28px;border:3px solid var(--primary);border-right-color:transparent;border-radius:50%;animation:spin 0.75s linear infinite;margin-bottom:0.75rem"></div>
+        <p style="font-size:0.9rem;color:var(--text-primary);font-weight:600;margin-bottom:0.25rem">
+          Sedang Mengembangkan Narasi Bidang & Rekomendasi Kegiatan...
+        </p>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin:0">
+          Mengintegrasikan kompetensi <strong>${APP.escapeHtml(jurusan || 'Siswa SMK')}</strong> dengan lingkungan kerja <strong>${APP.escapeHtml(bidangUsaha || namaPerusahaan)}</strong>...
+        </p>
+      </div>
+    `;
+  }
+
+  try {
+    const studentData = {
+      jurusan: jurusan || 'Teknik Komputer dan Jaringan',
+      namaPerusahaan: namaPerusahaan || 'Instansi DU/DI Mitra',
+      bidangUsaha: bidangUsaha || 'Layanan Industri',
+      alamatPerusahaan: alamatPerusahaan || '',
+      namaSiswa: namaSiswa || 'Siswa Praktikan',
+      kota: kota || 'Indonesia'
+    };
+
+    let aiRes = null;
+    if (typeof AI_ENGINE !== 'undefined' && AI_ENGINE.generateBidangAssistance) {
+      aiRes = await AI_ENGINE.generateBidangAssistance(studentData);
+    } else if (typeof AI_ENGINE !== 'undefined' && AI_ENGINE.generateLocalBidangAssistance) {
+      aiRes = AI_ENGINE.generateLocalBidangAssistance(studentData);
+    }
+
+    if (!aiRes) {
+      throw new Error('Gagal memproses narasi AI');
+    }
+
+    lastAiBidangData = aiRes;
+    renderAiBidangResult(aiRes, studentData);
+    APP.notify('Berhasil mengembangkan teks narasi bidang dengan AI!', 'success');
+  } catch (err) {
+    console.error('kembangkanBidangDenganAI error:', err);
+    APP.notify('Gagal menyusun narasi: ' + err.message, 'error');
+    if (resultDiv) {
+      resultDiv.innerHTML = `
+        <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);padding:1rem;border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.85rem">
+          Terjadi kendala saat menyusun narasi AI. Silakan coba kembali atau ketik deskripsi secara manual.
+        </div>
+      `;
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalBtnHtml || '<i data-lucide="sparkles"></i> Kembangkan Teks dengan AI';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+  }
+}
+
+function renderAiBidangResult(data, studentData) {
+  const resultDiv = document.getElementById('ai-bidang-result');
+  if (!resultDiv) return;
+
+  const esc = (txt) => APP.escapeHtml(txt || '');
+  const deskripsi = data.bidangDeskripsi || '';
+  const sejarah = data.sejarahPerusahaan || '';
+  const visi = data.visiPerusahaan || '';
+  const misi = data.misiPerusahaan || '';
+  const kegiatan = data.rekomendasiKegiatan || [];
+
+  let html = `
+    <div style="background:rgba(99, 102, 241, 0.08);border:1px solid rgba(99, 102, 241, 0.3);border-radius:var(--radius-md);padding:1.1rem;margin-top:0.75rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem">
+        <span class="badge badge-success" style="font-size:0.78rem;padding:0.35rem 0.75rem">
+          <i data-lucide="check-circle" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"></i> AI Siap: Sinergi Jurusan ${esc(studentData.jurusan)} di Sektor ${esc(studentData.bidangUsaha)}
+        </span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="kembangkanBidangDenganAI()" style="font-size:0.75rem;padding:0.25rem 0.6rem">
+          <i data-lucide="refresh-cw" style="width:12px;height:12px"></i> Buat Variasi Baru
+        </button>
+      </div>
+
+      <!-- 1. RUANG LINGKUP BAB I -->
+      <div style="margin-bottom:1rem">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--text-primary);margin-bottom:0.35rem;display:flex;align-items:center;gap:0.4rem">
+          <i data-lucide="book-open" style="width:15px;height:15px;color:var(--primary-light)"></i> Narasi Ruang Lingkup Bidang Kerja (Otomatis masuk BAB I)
+        </div>
+        <div class="ai-result-box" style="margin-top:0.25rem">
+          ${esc(deskripsi)}
+        </div>
+      </div>
+
+      <!-- 2. PROFIL PERUSAHAAN BAB II -->
+      <div style="margin-bottom:1rem;background:rgba(15, 23, 42, 0.45);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.9rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem">
+          <div style="font-weight:600;font-size:0.85rem;color:var(--text-primary);display:flex;align-items:center;gap:0.4rem">
+            <i data-lucide="building-2" style="width:15px;height:15px;color:#38bdf8"></i> Profil Tempat PKL (Untuk BAB II)
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="terapkanProfilPerusahaanAI()" style="font-size:0.78rem;padding:0.3rem 0.75rem;background:linear-gradient(135deg, #0284c7, #2563eb)">
+            <i data-lucide="download" style="width:13px;height:13px"></i> Terapkan ke Profil Perusahaan (Step 5)
+          </button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.4rem">
+          <div><strong style="color:var(--text-primary)">Sejarah:</strong> ${esc(sejarah.substring(0, 160))}...</div>
+          <div><strong style="color:var(--text-primary)">Visi:</strong> ${esc(visi)}</div>
+          <div><strong style="color:var(--text-primary)">Misi:</strong> ${esc(misi.replace(/\n/g, ' '))}</div>
+        </div>
+      </div>
+
+      <!-- 3. REKOMENDASI 3 KEGIATAN TEKNIS BAB III -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem">
+          <div style="font-weight:600;font-size:0.85rem;color:var(--text-primary);display:flex;align-items:center;gap:0.4rem">
+            <i data-lucide="wrench" style="width:15px;height:15px;color:#f59e0b"></i> Rekomendasi 3 Kegiatan Teknis Nyata (Untuk BAB III)
+          </div>
+          <button type="button" class="btn btn-warning btn-sm" onclick="terapkanSemuaKegiatanAI()" style="font-size:0.78rem;padding:0.3rem 0.75rem;font-weight:600">
+            <i data-lucide="plus-circle" style="width:13px;height:13px"></i> Terapkan 3 Kegiatan ke Step 6
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:0.6rem;margin-top:0.4rem">
+  `;
+
+  kegiatan.forEach((act, idx) => {
+    html += `
+      <div style="background:rgba(30, 41, 59, 0.75);border:1px solid rgba(255, 255, 255, 0.08);border-radius:var(--radius-sm);padding:0.75rem;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div style="font-weight:600;font-size:0.82rem;color:#f8fafc;margin-bottom:0.25rem">
+            ${idx + 1}. ${esc(act.name)}
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem">
+            <span class="badge" style="background:rgba(99, 102, 241, 0.2);color:#a5b4fc;padding:0.15rem 0.4rem;font-size:0.7rem">
+              ${esc(act.jenis || studentData.bidangUsaha)}
+            </span>
+          </div>
+          <div style="font-size:0.76rem;color:var(--text-secondary);line-height:1.4">
+            <strong>Alat:</strong> ${esc(act.alat)}<br>
+            <strong>Langkah:</strong> ${esc(act.steps ? act.steps.split('\n')[0] : '-')}<br>
+            <strong>Hasil:</strong> ${esc(act.result)}
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="terapkanSatuKegiatanAI(${idx})" style="font-size:0.72rem;padding:0.25rem 0.5rem;margin-top:0.5rem;align-self:flex-start">
+          <i data-lucide="plus" style="width:12px;height:12px"></i> Tambahkan Ini
+        </button>
+      </div>
+    `;
+  });
+
+  html += `
+        </div>
+      </div>
+    </div>
+  `;
+
+  resultDiv.innerHTML = html;
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function terapkanProfilPerusahaanAI() {
+  if (!lastAiBidangData) {
+    APP.notify('Belum ada data AI yang dihasilkan!', 'warning');
+    return;
+  }
+  const sejarahEl = document.getElementById('sejarahPerusahaan');
+  const visiEl = document.getElementById('visiPerusahaan');
+  const misiEl = document.getElementById('misiPerusahaan');
+
+  if (sejarahEl && lastAiBidangData.sejarahPerusahaan) sejarahEl.value = lastAiBidangData.sejarahPerusahaan;
+  if (visiEl && lastAiBidangData.visiPerusahaan) visiEl.value = lastAiBidangData.visiPerusahaan;
+  if (misiEl && lastAiBidangData.misiPerusahaan) misiEl.value = lastAiBidangData.misiPerusahaan;
+
+  updateLivePreview();
+  saveWizardData();
+  updateSidebarProgress();
+  APP.notify('Profil Perusahaan (Sejarah, Visi, Misi) berhasil diterapkan ke Step 5!', 'success');
+}
+
+function terapkanSemuaKegiatanAI() {
+  if (!lastAiBidangData || !Array.isArray(lastAiBidangData.rekomendasiKegiatan)) {
+    APP.notify('Belum ada rekomendasi kegiatan dari AI!', 'warning');
+    return;
+  }
+
+  const plan = APP.getPlan();
+  const maxAllowed = plan.maxActivities === -1 ? 9999 : plan.maxActivities;
+  let addedCount = 0;
+
+  lastAiBidangData.rekomendasiKegiatan.forEach((item, i) => {
+    if (activities.length >= maxAllowed) return;
+
+    const tglMulai = document.getElementById('tanggalMulai')?.value;
+    const tglSelesai = document.getElementById('tanggalSelesai')?.value;
+    let actDate = tglMulai || '';
+    if (tglMulai && tglSelesai) {
+      try {
+        const d1 = new Date(tglMulai).getTime();
+        const d2 = new Date(tglSelesai).getTime();
+        const stepTime = (d2 - d1) / (lastAiBidangData.rekomendasiKegiatan.length + 1);
+        const targetD = new Date(d1 + stepTime * (i + 1));
+        actDate = targetD.toISOString().split('T')[0];
+      } catch (e) {}
+    }
+
+    const newAct = {
+      id: APP.generateId('act'),
+      tanggal: actDate,
+      activityTypeId: null,
+      jenis: item.jenis || item.name,
+      name: item.name,
+      description: item.name + ' sesuai standar operasional industri tempat PKL.',
+      alat: item.alat || '',
+      software: '',
+      steps: item.steps || '',
+      result: item.result || '',
+      kendala: item.kendala || '',
+      solusi: item.solusi || '',
+      technicalAnswers: {},
+      photos: []
+    };
+    activities.push(newAct);
+    addedCount++;
+  });
+
+  renderActivityList();
+  updateActivityCount();
+  updateSidebarProgress();
+  saveWizardData();
+
+  if (addedCount > 0) {
+    APP.notify(`${addedCount} Kegiatan teknis AI berhasil ditambahkan ke Step 6!`, 'success');
+  } else {
+    APP.notify('Batas maksimal kegiatan telah tercapai untuk paket kamu!', 'warning');
+  }
+}
+
+function terapkanSatuKegiatanAI(idx) {
+  if (!lastAiBidangData || !lastAiBidangData.rekomendasiKegiatan || !lastAiBidangData.rekomendasiKegiatan[idx]) {
+    APP.notify('Data kegiatan tidak ditemukan!', 'warning');
+    return;
+  }
+
+  const plan = APP.getPlan();
+  const maxAllowed = plan.maxActivities === -1 ? 9999 : plan.maxActivities;
+  if (activities.length >= maxAllowed) {
+    APP.notify(`Batas maksimal ${plan.maxActivities} kegiatan untuk paket ${plan.name}!`, 'warning');
+    return;
+  }
+
+  const item = lastAiBidangData.rekomendasiKegiatan[idx];
+  const tglMulai = document.getElementById('tanggalMulai')?.value || '';
+
+  const newAct = {
+    id: APP.generateId('act'),
+    tanggal: tglMulai,
+    activityTypeId: null,
+    jenis: item.jenis || item.name,
+    name: item.name,
+    description: item.name + ' sesuai standar operasional industri tempat PKL.',
+    alat: item.alat || '',
+    software: '',
+    steps: item.steps || '',
+    result: item.result || '',
+    kendala: item.kendala || '',
+    solusi: item.solusi || '',
+    technicalAnswers: {},
+    photos: []
+  };
+
+  activities.push(newAct);
+  renderActivityList();
+  updateActivityCount();
+  updateSidebarProgress();
+  saveWizardData();
+  APP.notify(`"${item.name}" berhasil ditambahkan ke kegiatan!`, 'success');
 }
 
 // ==================== LIVE PREVIEW ====================
@@ -952,45 +2660,72 @@ const debouncedPreview = APP.debounce(updateLivePreview, 300);
 
 function updateLivePreview() {
   const get = id => (document.getElementById(id)?.value || '').trim();
-  const tplMeta = TEMPLATE_META[selectedTemplate] || TEMPLATE_META['smk-pkl'];
 
-  const setEl = (id, val, placeholder) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = val || placeholder;
-    el.classList.toggle('cp-placeholder', !val);
-  };
+  // Company line
+  const co = get('namaPerusahaan');
+  const coEl = document.getElementById('cp-perusahaan');
+  if (coEl) {
+    if (co) {
+      const coUpper = co.toUpperCase();
+      coEl.textContent = coUpper.startsWith('DI ') || coUpper.startsWith('PADA ') ? coUpper : `DI ${coUpper}`;
+      coEl.classList.remove('cp-placeholder');
+    } else {
+      coEl.textContent = '.........(NAMA INDUSTRI PKL)';
+      coEl.classList.add('cp-placeholder');
+    }
+  }
 
-  document.getElementById('cp-title').textContent = tplMeta.title;
-  document.getElementById('cp-lbl-nis').textContent = tplMeta.nisLabel;
+  // Cover photo / Logo
+  const logoEl = document.getElementById('cp-logo-img');
+  if (logoEl) {
+    logoEl.src = coverPhotoData || 'assets/LOGO-SMKN-1-PRACI-822x1024.png';
+  }
 
-  // Get school name
-  const schoolSel = document.getElementById('schoolSelect');
-  const schoolId = schoolSel?.value;
-  const school = schoolId && schoolId !== 'sch_custom' ? DB.schools.getById(schoolId) : null;
-  const schoolName = school?.name || get('sekolah');
+  // Student info
+  const nama = get('namaSiswa');
+  const namaEl = document.getElementById('cp-nama');
+  if (namaEl) {
+    namaEl.textContent = nama ? nama.toUpperCase() : '.................................';
+    namaEl.classList.toggle('cp-placeholder', !nama);
+  }
 
-  setEl('cp-sekolah', schoolName, 'Nama Sekolah');
-  setEl('cp-perusahaan', get('namaPerusahaan'), 'Nama Perusahaan / Instansi');
-  setEl('cp-alamat', get('alamatPerusahaan'), 'Alamat Perusahaan');
-  setEl('cp-nama', get('namaSiswa'), 'Nama Lengkap');
-  setEl('cp-nis', get('nis'), '—');
-  setEl('cp-kelas', get('kelas'), '—');
+  const kelas = get('kelas');
+  const kelasEl = document.getElementById('cp-kelas');
+  if (kelasEl) {
+    kelasEl.textContent = kelas ? kelas.toUpperCase() : '.................................';
+    kelasEl.classList.toggle('cp-placeholder', !kelas);
+  }
 
   // Dept/jurusan
   const deptSel = document.getElementById('deptSelect');
   const deptId = deptSel?.value;
   const dept = deptId ? DB.departments.getById(deptId) : null;
-  const jurusanVal = dept?.name || get('jurusan');
-  setEl('cp-jurusan', jurusanVal, '—');
+  const jurusanVal = (dept?.name || get('jurusan') || '').toUpperCase();
+  const deptEl = document.getElementById('cp-jurusan');
+  if (deptEl) {
+    deptEl.textContent = jurusanVal
+      ? `(KONSENTRASI KEAHLIAN ${jurusanVal})`
+      : '(KONSENTRASI KEAHLIAN MASING-MASING JURUSAN)';
+  }
 
+  // School name & city
+  const schoolSel = document.getElementById('schoolSelect');
+  const schoolId = schoolSel?.value;
+  const school = schoolId && schoolId !== 'sch_custom' ? DB.schools.getById(schoolId) : null;
+  const schoolName = (school?.name || get('sekolah') || 'SMK NEGERI 1 PRACIMANTORO').toUpperCase();
+  const schoolEl = document.getElementById('cp-sekolah');
+  if (schoolEl) schoolEl.textContent = schoolName;
+
+  const city = (school?.city || get('kotaSekolah') || 'WONOGIRI').toUpperCase();
+  const cityEl = document.getElementById('cp-kota');
+  if (cityEl) cityEl.textContent = city;
+
+  // Year
   const yearEl = document.getElementById('cp-year');
   if (yearEl) {
-    const nm = get('tanggalMulai');
-    if (nm) {
-      const y = new Date(nm).getFullYear();
-      yearEl.textContent = `Tahun Pelajaran ${y}/${y+1}`;
-    } else { yearEl.textContent = ''; }
+    const dStr = get('tanggalSelesai') || get('tanggalMulai');
+    const y = dStr ? new Date(dStr).getFullYear() : 2026;
+    yearEl.textContent = isNaN(y) ? '2026' : `${y}`;
   }
 }
 
@@ -1047,6 +2782,11 @@ function openActivityModal(idx = null) {
     if (el) el.value = '';
   });
 
+  const specificBox = document.getElementById('act-specific-questions-box');
+  if (specificBox) specificBox.style.display = 'none';
+  const specificContainer = document.getElementById('act-specific-fields-container');
+  if (specificContainer) specificContainer.innerHTML = '';
+
   // Render dynamic jenis select based on dept
   renderActivityJenisField();
 
@@ -1062,9 +2802,16 @@ function openActivityModal(idx = null) {
     document.getElementById('act-result').value = act.result || '';
     document.getElementById('act-kendala').value = act.kendala || '';
     document.getElementById('act-solusi').value = act.solusi || '';
-    // Jenis
-    const jenisEl = document.getElementById('act-jenis');
-    if (jenisEl) jenisEl.value = act.jenis || act.name || '';
+
+    // Set jenis & trigger specific questions
+    const jenisSel = document.getElementById('act-jenis-select');
+    if (jenisSel && act.activityTypeId) {
+      jenisSel.value = act.activityTypeId;
+      onActivityTypeChange(act.activityTypeId, act.technicalAnswers || {});
+    } else {
+      const jenisEl = document.getElementById('act-jenis');
+      if (jenisEl) jenisEl.value = act.jenis || act.name || '';
+    }
   } else {
     titleEl.textContent = 'Tambah Kegiatan';
   }
@@ -1079,42 +2826,160 @@ function renderActivityJenisField() {
 
   const deptId = selectedDeptId;
   const dept = deptId ? DB.departments.getById(deptId) : null;
-  const templateId = dept?.templateId;
+  const deptType = dept?.shortName || 'UMUM';
 
-  if (templateId) {
-    const jenisQuestion = DB.questions.getByTemplateAndSection(templateId, 'activities').find(q => q.type === 'select');
-    if (jenisQuestion) {
-      const opts = DB.questionOptions.getByQuestion(jenisQuestion.id);
-      if (opts.length > 0) {
-        container.innerHTML = `<select id="act-jenis" class="form-select">
-          <option value="">-- Pilih Jenis Kegiatan --</option>
-          ${opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('')}
-          <option value="_lainnya">Lainnya (Tulis Manual)</option>
-        </select>
-        <input type="text" id="act-jenis-other" class="form-input" placeholder="Tuliskan jenis kegiatan..." style="display:none;margin-top:0.5rem">`;
-
-        document.getElementById('act-jenis')?.addEventListener('change', function() {
-          const other = document.getElementById('act-jenis-other');
-          if (other) other.style.display = this.value === '_lainnya' ? 'block' : 'none';
-        });
-        return;
-      }
-    }
+  const types = DB.activityTypes.getByDepartmentType(deptType);
+  if (types && types.length > 0) {
+    container.innerHTML = `<select id="act-jenis-select" class="form-select" onchange="onActivityTypeChange(this.value)">
+      <option value="">-- Pilih Jenis Kegiatan PKL --</option>
+      ${types.map(t => `<option value="${t.id}">${t.name}</option>`).join('')}
+      <option value="_custom">Lainnya (Tulis Manual)</option>
+    </select>
+    <input type="text" id="act-jenis" class="form-input" placeholder="Tuliskan jenis kegiatan..." style="display:none;margin-top:0.5rem">`;
+    return;
   }
 
-  container.innerHTML = `<input type="text" id="act-jenis" class="form-input" placeholder="Contoh: Instalasi Software, Troubleshooting">`;
+  container.innerHTML = `<input type="text" id="act-jenis" class="form-input" placeholder="Contoh: Instalasi CCTV, Setting WiFi, Servis Laptop">`;
+}
+
+function onActivityTypeChange(typeId, savedAnswers = {}) {
+  const customInput = document.getElementById('act-jenis');
+  const nameInput = document.getElementById('act-name');
+  const box = document.getElementById('act-specific-questions-box');
+  const labelEl = document.getElementById('act-specific-type-label');
+  const container = document.getElementById('act-specific-fields-container');
+
+  if (typeId === '_custom' || !typeId) {
+    if (customInput) customInput.style.display = typeId === '_custom' ? 'block' : 'none';
+    if (box) box.style.display = 'none';
+    if (container) container.innerHTML = '';
+    return;
+  }
+
+  if (customInput) customInput.style.display = 'none';
+  const actType = DB.activityTypes.getById(typeId);
+  if (!actType) return;
+
+  if (nameInput && !nameInput.value.trim()) {
+    nameInput.value = actType.name;
+  }
+
+  const questions = DB.activityQuestions.getByActivityType(typeId);
+  if (!questions || questions.length === 0) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  if (labelEl) labelEl.textContent = actType.name;
+  if (box) box.style.display = 'block';
+
+  let html = '';
+  questions.forEach(q => {
+    const val = savedAnswers[q.key] || '';
+    if (q.type === 'select') {
+      html += `<div class="form-group" style="margin-bottom:0.5rem">
+        <label class="form-label" style="font-size:0.8rem">${q.label} ${q.required ? '*' : ''}</label>
+        <select class="form-select act-spec-field" data-key="${q.key}" style="font-size:0.85rem">
+          <option value="">-- Pilih ${q.label} --</option>
+          ${(q.options || []).map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+        </select>
+      </div>`;
+    } else if (q.type === 'textarea') {
+      html += `<div class="form-group" style="margin-bottom:0.5rem">
+        <label class="form-label" style="font-size:0.8rem">${q.label} ${q.required ? '*' : ''}</label>
+        <textarea class="form-textarea act-spec-field" data-key="${q.key}" rows="2" placeholder="${q.placeholder || ''}" style="font-size:0.85rem">${APP.escapeHtml(val)}</textarea>
+      </div>`;
+    } else {
+      html += `<div class="form-group" style="margin-bottom:0.5rem">
+        <label class="form-label" style="font-size:0.8rem">${q.label} ${q.required ? '*' : ''}</label>
+        <input type="text" class="form-input act-spec-field" data-key="${q.key}" placeholder="${q.placeholder || ''}" value="${APP.escapeHtml(val)}" style="font-size:0.85rem">
+      </div>`;
+    }
+  });
+
+  if (container) container.innerHTML = html;
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+async function autoDraftActivityWithAi() {
+  const name = document.getElementById('act-name')?.value?.trim();
+  const jenisSel = document.getElementById('act-jenis-select');
+  const typeId = jenisSel?.value;
+  const actType = typeId && typeId !== '_custom' ? DB.activityTypes.getById(typeId) : null;
+  const jenisName = actType ? actType.name : (document.getElementById('act-jenis')?.value?.trim() || name || 'Pekerjaan Teknis PKL');
+
+  if (!name && !actType) {
+    APP.notify('Pilih jenis kegiatan atau isi nama kegiatan terlebih dahulu!', 'warning');
+    return;
+  }
+
+  // Collect current technical answers
+  const technicalAnswers = {};
+  document.querySelectorAll('.act-spec-field').forEach(f => {
+    const k = f.getAttribute('data-key');
+    const v = f.value?.trim();
+    if (k && v) technicalAnswers[k] = v;
+  });
+
+  const actObj = {
+    name: name || jenisName,
+    jenis: jenisName,
+    alat: document.getElementById('act-alat')?.value?.trim() || '',
+    software: document.getElementById('act-software')?.value?.trim() || '',
+    steps: document.getElementById('act-steps')?.value?.trim() || '',
+    result: document.getElementById('act-result')?.value?.trim() || '',
+    kendala: document.getElementById('act-kendala')?.value?.trim() || '',
+    solusi: document.getElementById('act-solusi')?.value?.trim() || '',
+    technicalAnswers
+  };
+
+  APP.notify('✨ Menyusun narasi kegiatan dengan AI...', 'info');
+  try {
+    const studentData = collectAllData();
+    const drafted = await AI_ENGINE.generateActivityDescription(actObj, studentData);
+    if (drafted) {
+      document.getElementById('act-description').value = drafted;
+      if (!document.getElementById('act-steps').value.trim() && Object.keys(technicalAnswers).length > 0) {
+        document.getElementById('act-steps').value = Object.entries(technicalAnswers)
+          .map(([k, v], idx) => `${idx + 1}. Menyiapkan dan melakukan ${k}: ${v}`)
+          .join('\n');
+      }
+      APP.notify('✨ Deskripsi kegiatan berhasil dirangkai!', 'success');
+    }
+  } catch (err) {
+    console.warn('AI activity drafting error:', err);
+    APP.notify('Gagal menghubungi AI, silakan isi manual.', 'error');
+  }
 }
 
 function saveActivity() {
   const name = document.getElementById('act-name')?.value?.trim();
   if (!name) { APP.notify('Nama kegiatan wajib diisi!', 'error'); return; }
 
-  let jenis = document.getElementById('act-jenis')?.value?.trim();
-  if (jenis === '_lainnya') jenis = document.getElementById('act-jenis-other')?.value?.trim() || '';
+  const activePlan = getActivePlanConfig();
+  if (editingActivityIdx === null && activePlan.maxActivities !== -1 && activities.length >= activePlan.maxActivities) {
+    APP.notify(`Batas kegiatan untuk Paket ${activePlan.name} adalah ${activePlan.maxActivities} kegiatan. Silakan upgrade paket untuk menambah kegiatan lagi.`, 'warning');
+    return;
+  }
+
+  const jenisSel = document.getElementById('act-jenis-select');
+  const typeId = jenisSel?.value;
+  const actType = (typeId && typeId !== '_custom') ? DB.activityTypes.getById(typeId) : null;
+
+  let jenis = actType ? actType.name : (document.getElementById('act-jenis')?.value?.trim() || name);
+
+  // Collect specific answers
+  const technicalAnswers = {};
+  document.querySelectorAll('.act-spec-field').forEach(f => {
+    const k = f.getAttribute('data-key');
+    const v = f.value?.trim();
+    if (k && v) technicalAnswers[k] = v;
+  });
 
   const act = {
     id: editingActivityIdx !== null ? (activities[editingActivityIdx]?.id || APP.generateId('act')) : APP.generateId('act'),
     tanggal: document.getElementById('act-tanggal')?.value || '',
+    activityTypeId: typeId || null,
     jenis: jenis || name,
     name,
     description: document.getElementById('act-description')?.value?.trim() || '',
@@ -1124,6 +2989,7 @@ function saveActivity() {
     result: document.getElementById('act-result')?.value?.trim() || '',
     kendala: document.getElementById('act-kendala')?.value?.trim() || '',
     solusi: document.getElementById('act-solusi')?.value?.trim() || '',
+    technicalAnswers,
     photos: editingActivityIdx !== null ? (activities[editingActivityIdx]?.photos || []) : []
   };
 
@@ -1141,7 +3007,6 @@ function saveActivity() {
   updateSidebarProgress();
   saveWizardData();
 }
-
 function deleteActivity(idx) {
   APP.confirm('Hapus kegiatan ini?', () => {
     activities.splice(idx, 1);
@@ -1152,7 +3017,179 @@ function deleteActivity(idx) {
   });
 }
 
+function renderQuickJurusanActivityChips() {
+  const box = document.getElementById('quick-jurusan-act-chips');
+  if (!box) return;
+  const deptSel = document.getElementById('deptSelect');
+  const dept = deptSel?.value ? DB.departments.getById(deptSel.value) : null;
+  const jurusan = (dept?.name || document.getElementById('jurusan')?.value || document.getElementById('quickJurusan')?.value || '').trim();
+
+  let list = [];
+  if (typeof JURUSAN_TEMPLATES !== 'undefined' && jurusan) {
+    list = JURUSAN_TEMPLATES.getKegiatanContoh(jurusan);
+  }
+  if (!list || list.length === 0) {
+    list = [
+      'Membantu pekerjaan teknis harian sesuai arahan pembimbing',
+      'Melakukan pengecekan dan pemeliharaan peralatan kerja',
+      'Membantu administrasi dan pengarsipan dokumen',
+      'Melayani kebutuhan pelanggan / tim operasional',
+      'Mendokumentasikan hasil pekerjaan selama PKL'
+    ];
+  }
+
+  box.innerHTML = list.slice(0, 6).map(item => {
+    const label = item.charAt(0).toUpperCase() + item.slice(1);
+    const safe = label.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    return `<button type="button" class="bidang-chip" onclick="quickAddJurusanActivity('${safe}')">+ ${label}</button>`;
+  }).join('');
+}
+
+function quickAddJurusanActivity(label) {
+  const activePlan = getActivePlanConfig();
+  if (activePlan.maxActivities !== -1 && activities.length >= activePlan.maxActivities) {
+    APP.notify(`Batas kegiatan untuk Paket ${activePlan.name} adalah ${activePlan.maxActivities} kegiatan.`, 'warning');
+    return;
+  }
+  const clean = String(label || '').trim();
+  if (!clean) return;
+  if (activities.some(a => String(a.name || '').toLowerCase() === clean.toLowerCase())) {
+    APP.notify('Kegiatan ini sudah ada di daftar.', 'info');
+    return;
+  }
+  activities.push({
+    id: APP.generateId('act'),
+    tanggal: '',
+    activityTypeId: null,
+    jenis: clean,
+    name: clean,
+    description: `Melaksanakan kegiatan ${clean.toLowerCase()} sesuai prosedur kerja di tempat PKL.`,
+    alat: '',
+    software: '',
+    steps: '',
+    result: 'Kegiatan terlaksana dengan baik sesuai arahan pembimbing.',
+    kendala: '',
+    solusi: '',
+    technicalAnswers: {},
+    photos: []
+  });
+  renderActivityList();
+  updateActivityCount();
+  updateSidebarProgress();
+  saveWizardData();
+  APP.notify(`✅ "${clean}" ditambahkan!`, 'success');
+}
+
+async function generateBulkActivitiesWithAI() {
+  const story = (document.getElementById('bulk-activity-story')?.value || '').trim();
+  if (story.length < 10) {
+    APP.notify('Tulis cerita kegiatan minimal 10 karakter terlebih dahulu.', 'warning');
+    return;
+  }
+
+  const activePlan = getActivePlanConfig();
+  const remainingSlots = activePlan.maxActivities === -1 ? 8 : Math.max(0, activePlan.maxActivities - activities.length);
+  if (remainingSlots <= 0) {
+    APP.notify(`Batas kegiatan untuk Paket ${activePlan.name} (${activePlan.maxActivities}) sudah tercapai.`, 'warning');
+    return;
+  }
+
+  const btn = document.getElementById('btn-bulk-act-ai');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Menyusun daftar kegiatan...';
+  }
+
+  const deptSel = document.getElementById('deptSelect');
+  const dept = deptSel?.value ? DB.departments.getById(deptSel.value) : null;
+  const jurusan = (dept?.name || document.getElementById('jurusan')?.value || document.getElementById('quickJurusan')?.value || '').trim();
+  const perusahaan = (document.getElementById('namaPerusahaan')?.value || document.getElementById('quickPerusahaan')?.value || '').trim();
+
+  let parsedActs = null;
+  try {
+    const prompt = `Pecah cerita kegiatan PKL siswa berikut menjadi maksimal ${Math.min(6, remainingSlots)} topik kegiatan utama untuk BAB III laporan PKL (TIDAK perlu per tanggal/hari, cukup per topik pekerjaan).
+Jangan mengarang kegiatan yang tidak disebutkan siswa.
+Jurusan: ${jurusan || '-'}
+Tempat PKL: ${perusahaan || '-'}
+Cerita siswa: """${story}"""
+
+Balas HANYA JSON array valid:
+[{"name":"Judul Topik Kegiatan","description":"Penjelasan singkat 1-2 kalimat","alat":"Alat/bahan jika disebut (kosongkan jika tidak disebut)","result":"Hasil singkat"}]`;
+
+    let rawText = '';
+    if (typeof AI_ENGINE !== 'undefined' && AI_ENGINE.callServerOrDirect) {
+      rawText = await AI_ENGINE.callServerOrDirect(prompt, { jsonMode: true });
+    } else {
+      const r = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, jsonMode: true })
+      });
+      const d = await r.json();
+      if (r.ok && d.success) rawText = d.text || '';
+    }
+    const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
+    const arr = JSON.parse(cleaned);
+    if (Array.isArray(arr) && arr.length > 0) parsedActs = arr;
+  } catch (_) {}
+
+  // Fallback lokal jika AI offline/limit: pecah per koma / kalimat / "dan"
+  if (!parsedActs) {
+    const parts = story
+      .split(/[,;\n]|\bdan\b|\bserta\b/i)
+      .map(s => s.replace(/^(selama pkl.*?saya|saya|aku|melakukan|membantu)\s+/i, '').trim())
+      .filter(s => s.length >= 4)
+      .slice(0, Math.min(6, remainingSlots));
+    parsedActs = parts.map(p => {
+      const title = p.charAt(0).toUpperCase() + p.slice(1);
+      return {
+        name: title.slice(0, 80),
+        description: `Melaksanakan kegiatan ${p.toLowerCase()} selama pelaksanaan PKL.`,
+        alat: '',
+        result: 'Kegiatan berjalan lancar sesuai arahan pembimbing.'
+      };
+    });
+  }
+
+  let added = 0;
+  for (const item of parsedActs) {
+    if (activePlan.maxActivities !== -1 && activities.length >= activePlan.maxActivities) break;
+    const name = String(item?.name || '').trim();
+    if (!name) continue;
+    activities.push({
+      id: APP.generateId('act'),
+      tanggal: '',
+      activityTypeId: null,
+      jenis: name,
+      name,
+      description: String(item?.description || '').trim(),
+      alat: String(item?.alat || '').trim(),
+      software: '',
+      steps: '',
+      result: String(item?.result || '').trim(),
+      kendala: '',
+      solusi: '',
+      technicalAnswers: {},
+      photos: []
+    });
+    added++;
+  }
+
+  renderActivityList();
+  updateActivityCount();
+  updateSidebarProgress();
+  saveWizardData();
+
+  if (btn) {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="sparkles" style="width:14px;height:14px"></i> Susun Jadi Daftar Kegiatan';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+  APP.notify(`✅ ${added} topik kegiatan berhasil disusun otomatis!`, 'success');
+}
+
 function renderActivityList() {
+  renderQuickJurusanActivityChips();
   const container = document.getElementById('activity-list');
   const emptyEl = document.getElementById('activity-empty');
   if (!container) return;
@@ -1196,7 +3233,7 @@ function renderActivityList() {
 }
 
 function updateActivityCount() {
-  const plan = APP.getPlan();
+  const plan = getActivePlanConfig();
   const limit = plan.maxActivities === -1 ? '∞' : plan.maxActivities;
   const countEl = document.getElementById('act-count');
   const limitEl = document.getElementById('act-limit');
@@ -1220,11 +3257,11 @@ function renderPhotoSection() {
   }
 
   container.innerHTML = activities.map((act, idx) => `
-    <div class="card" style="margin-bottom:1rem">
-      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem">
-        <div class="activity-number">${idx + 1}</div>
-        <div>
-          <div style="font-weight:600">Lampiran ${idx + 1}: ${APP.escapeHtml(act.name)}</div>
+    <div class="card" style="margin-bottom:1rem;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:1rem">
+        <div class="activity-number" style="flex-shrink:0">${idx + 1}</div>
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:600;word-break:break-word;overflow-wrap:anywhere">Lampiran ${idx + 1}: ${APP.escapeHtml(act.name)}</div>
           <div style="font-size:0.8rem;color:var(--text-muted)">${(act.photos || []).length} foto ditambahkan</div>
         </div>
       </div>
@@ -1241,7 +3278,7 @@ function renderPhotoSection() {
       <input type="file" id="file-input-${idx}" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(${idx}, this)">
 
       <!-- Photo preview grid -->
-      <div class="photo-preview-grid" id="photo-grid-${idx}">
+      <div class="photo-preview-grid" id="photo-grid-${idx}" style="max-width:100%;overflow:hidden">
         ${(act.photos || []).map((p, pi) => photoThumbHtml(idx, pi, p)).join('')}
       </div>
     </div>
@@ -1263,18 +3300,32 @@ function renderPhotoSection() {
   if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-function handleCoverUpload(input) {
+async function handleCoverUpload(input) {
   if (!input.files || input.files.length === 0) return;
   const file = input.files[0];
-  if (file.size > 5 * 1024 * 1024) {
-    APP.notify('Ukuran foto maksimal 5MB', 'error');
+  if (!file.type.startsWith('image/')) {
+    APP.notify('File harus berupa gambar (JPG, PNG, WEBP)', 'error');
     return;
   }
   
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    coverPhotoData = e.target.result;
-    document.getElementById('cover-photo-status').textContent = '1 foto ditambahkan';
+  APP.notify('Mengompres dan memproses foto sampul...', 'info');
+  try {
+    let dataUrl = null;
+    if (typeof APP.compressImage === 'function') {
+      const compressed = await APP.compressImage(file, 800, 0.85);
+      dataUrl = compressed ? compressed.dataUrl : null;
+    }
+    if (!dataUrl) {
+      dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    coverPhotoData = dataUrl;
+    document.getElementById('cover-photo-status').textContent = '1 foto sampul siap (terkompresi)';
     document.getElementById('photo-grid-cover').innerHTML = `
       <div class="photo-thumb" style="width:120px;height:120px;margin:0 auto">
         <img src="${coverPhotoData}" alt="cover">
@@ -1283,10 +3334,13 @@ function handleCoverUpload(input) {
         </div>
       </div>
     `;
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
     saveWizardData();
-  };
-  reader.readAsDataURL(file);
+    APP.notify('Foto sampul berhasil diunggah & dioptimalkan!', 'success');
+  } catch (err) {
+    console.error('Cover upload error:', err);
+    APP.notify('Gagal memproses foto sampul: ' + err.message, 'error');
+  }
 }
 
 function removeCoverPhoto(e) {
@@ -1298,11 +3352,27 @@ function removeCoverPhoto(e) {
 }
 
 function photoThumbHtml(actIdx, photoIdx, photo) {
-  return `<div class="photo-preview-item" id="photo-item-${actIdx}-${photoIdx}">
-    <img src="${photo.data}" alt="foto">
-    <button class="photo-remove-btn" onclick="removePhoto(${actIdx}, ${photoIdx})">×</button>
-    <input class="photo-caption-input" type="text" placeholder="Caption..." value="${APP.escapeHtml(photo.caption || '')}"
-      onchange="activities[${actIdx}].photos[${photoIdx}].caption = this.value; saveWizardData()">
+  const captionVal = APP.escapeHtml(photo.caption || '');
+  const photoNum = photoIdx + 1;
+  return `<div class="photo-preview-item" id="photo-item-${actIdx}-${photoIdx}" style="position:relative;display:flex;flex-direction:column;aspect-ratio:unset;height:auto;padding-bottom:0;overflow:visible;border-radius:8px;border:1px solid var(--border);background:var(--bg-card)">
+    <div style="position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:8px 8px 0 0">
+      <img src="${photo.data}" alt="foto ${photoNum}" style="width:100%;height:100%;object-fit:cover;display:block">
+      <button class="photo-remove-btn" onclick="removePhoto(${actIdx}, ${photoIdx})" title="Hapus foto ini" style="position:absolute;top:4px;right:4px">×</button>
+      <div style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,0.55);color:white;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:10px;pointer-events:none">Foto ${photoNum}</div>
+    </div>
+    <div style="padding:6px 6px 5px;background:var(--bg-card)">
+      <input class="photo-caption-input" type="text"
+        placeholder="Tulis keterangan foto ${photoNum}..."
+        value="${captionVal}"
+        title="Keterangan ini akan menjadi caption di laporan"
+        style="position:static;width:100%;box-sizing:border-box;background:transparent;border:none;border-top:1px solid var(--border);padding:4px 2px;font-size:0.72rem;color:var(--text-secondary);outline:none"
+        onchange="activities[${actIdx}].photos[${photoIdx}].caption = this.value; saveWizardData()">
+      <button onclick="analyzePhotoWithAI(${actIdx}, ${photoIdx})" title="Analisis foto ini dengan AI untuk mendapatkan caption & narasi otomatis"
+        style="display:flex;align-items:center;gap:4px;width:100%;justify-content:center;margin-top:5px;padding:4px 6px;border-radius:5px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.1);color:#a5b4fc;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.15s"
+        onmouseover="this.style.background='rgba(99,102,241,0.2)'" onmouseout="this.style.background='rgba(99,102,241,0.1)'">
+        🤖 Analisis AI
+      </button>
+    </div>
   </div>`;
 }
 
@@ -1311,33 +3381,49 @@ async function handlePhotoUpload(actIdx, input) {
   input.value = '';
 }
 
-function handlePhotoFiles(actIdx, files) {
-  const plan = APP.getPlan();
+async function handlePhotoFiles(actIdx, files) {
+  const plan = getActivePlanConfig();
   const totalPhotos = activities.reduce((s, a) => s + (a.photos || []).length, 0);
   const maxPhotos = plan.maxPhotos === -1 ? 9999 : plan.maxPhotos;
 
   const remaining = maxPhotos - totalPhotos;
   if (remaining <= 0) {
-    APP.notify(`Batas foto (${maxPhotos}) sudah tercapai. Upgrade paket untuk lebih banyak foto!`, 'warning');
+    APP.notify(`Batas foto untuk Paket ${plan.name} (${plan.maxPhotos === -1 ? 'Tak Terbatas' : plan.maxPhotos} foto) sudah tercapai. Upgrade paket untuk menambah lebih banyak foto!`, 'warning');
     return;
   }
 
   const toProcess = files.filter(f => f.type.startsWith('image/')).slice(0, remaining);
+  APP.notify(`Mengompres dan memproses ${toProcess.length} foto...`, 'info');
 
-  toProcess.forEach(file => {
-    if (file.size > 5 * 1024 * 1024) { APP.notify(`File ${file.name} terlalu besar (maks. 5MB)`, 'warning'); return; }
-    const reader = new FileReader();
-    reader.onload = e => {
-      if (!activities[actIdx].photos) activities[actIdx].photos = [];
-      activities[actIdx].photos.push({ data: e.target.result, caption: '', fileName: file.name });
-      rerenderPhotoGrid(actIdx);
-      updateSidebarProgress();
-      saveWizardData();
-    };
-    reader.readAsDataURL(file);
-  });
+  for (const file of toProcess) {
+    try {
+      // Auto compress using canvas compressor in APP
+      const compressed = await APP.compressImage(file, 1200, 0.8);
+      const photoId = APP.generateId('pic');
+      const dataUrl = compressed ? compressed.dataUrl : null;
+
+      if (dataUrl) {
+        // Store binary into IndexedDB to prevent localStorage quota crash!
+        await APP.photoStorage.setPhoto(photoId, dataUrl);
+
+        if (!activities[actIdx].photos) activities[actIdx].photos = [];
+        activities[actIdx].photos.push({
+          id: photoId,
+          data: dataUrl,
+          caption: '',
+          fileName: file.name
+        });
+      }
+    } catch (e) {
+      console.warn('Compress failed, fallback to raw read:', e);
+    }
+  }
+
+  rerenderPhotoGrid(actIdx);
+  updateSidebarProgress();
+  saveWizardData();
+  APP.notify('Foto berhasil diunggah & dioptimalkan!', 'success');
 }
-
 function removePhoto(actIdx, photoIdx) {
   activities[actIdx].photos.splice(photoIdx, 1);
   rerenderPhotoGrid(actIdx);
@@ -1355,6 +3441,64 @@ function rerenderPhotoGrid(actIdx) {
     const countEl = card.querySelector('.activity-number + div > div:last-child');
     if (countEl) countEl.textContent = `${(act.photos || []).length} foto ditambahkan`;
   }
+}
+
+async function analyzePhotoWithAI(actIdx, photoIdx) {
+  const act = activities[actIdx];
+  const photo = act?.photos?.[photoIdx];
+  if (!photo || !photo.data) {
+    APP.notify('Data foto tidak ditemukan.', 'error');
+    return;
+  }
+  if (typeof FOTO_ANALYZER === 'undefined') {
+    APP.notify('Modul AI Analisis Foto belum termuat.', 'error');
+    return;
+  }
+
+  // Hitung nomor urut gambar di seluruh kegiatan hingga foto ini
+  let nomorGambar = 1;
+  for (let i = 0; i < actIdx; i++) {
+    nomorGambar += (activities[i]?.photos || []).length;
+  }
+  nomorGambar += photoIdx;
+
+  const dept = (typeof selectedDeptId !== 'undefined' && selectedDeptId && typeof DB !== 'undefined')
+    ? DB.departments.getById(selectedDeptId)
+    : null;
+
+  const context = {
+    jurusan: dept?.name || document.getElementById('jurusan')?.value || '',
+    namaPerusahaan: document.getElementById('namaPerusahaan')?.value?.trim() || '',
+    bidangUsaha: document.getElementById('bidangUsaha')?.value?.trim() || '',
+    activityName: act.name || '',
+    activityDesc: act.description || ''
+  };
+
+  FOTO_ANALYZER.openWithDataUrl(photo.data, {
+    fileName: photo.fileName || `foto-kegiatan-${actIdx + 1}-${photoIdx + 1}.jpg`,
+    bab: 'bab3',
+    nomorGambar,
+    context,
+    onInsert: (html, label, detail) => {
+      if (!activities[actIdx] || !activities[actIdx].photos?.[photoIdx]) return;
+      if (detail?.type === 'caption' || detail?.type === 'all') {
+        activities[actIdx].photos[photoIdx].caption = detail.caption || '';
+      }
+      if (detail?.type === 'narasi' || detail?.type === 'all') {
+        const existing = (activities[actIdx].description || '').trim();
+        const narasiText = (detail.narasi || '').trim();
+        if (narasiText) {
+          activities[actIdx].description = existing ? `${existing}\n\n${narasiText}` : narasiText;
+        }
+      }
+      rerenderPhotoGrid(actIdx);
+      if (typeof renderActivitiesList === 'function') {
+        try { renderActivitiesList(); } catch (_) {}
+      }
+      saveWizardData();
+      APP.notify(`✅ ${label} berhasil diterapkan ke kegiatan "${act.name || 'PKL'}"!`, 'success');
+    }
+  });
 }
 
 // ==================== DYNAMIC QUESTIONS (STEP 8) ====================
@@ -1384,8 +3528,8 @@ function renderDynamicQuestions() {
     html += `<div class="form-group" style="margin-bottom:1.25rem">
       <label class="form-label">${q.label}${q.required ? ' *' : ''}</label>
       ${q.type === 'textarea'
-        ? `<textarea id="dq-${q.id}" class="form-textarea" rows="4" placeholder="${q.placeholder || ''}" onchange="saveDynamicAnswer('${q.id}', this.value)">${APP.escapeHtml(saved)}</textarea>`
-        : `<input type="text" id="dq-${q.id}" class="form-input" placeholder="${q.placeholder || ''}" value="${APP.escapeHtml(saved)}" onchange="saveDynamicAnswer('${q.id}', this.value)">`
+        ? `<textarea id="dq-${q.id}" class="form-textarea" rows="4" placeholder="${q.placeholder || ''}" onchange="saveDynamicAnswer('${q.id}', this.value)" oninput="saveDynamicAnswer('${q.id}', this.value)">${APP.escapeHtml(saved)}</textarea>`
+        : `<input type="text" id="dq-${q.id}" class="form-input" placeholder="${q.placeholder || ''}" value="${APP.escapeHtml(saved)}" onchange="saveDynamicAnswer('${q.id}', this.value)" oninput="saveDynamicAnswer('${q.id}', this.value)">`
       }
     </div>`;
   });
@@ -1402,13 +3546,43 @@ function saveDynamicAnswer(qId, value) {
 function renderReviewStep() {
   const data = collectAllData();
 
-  // Validation
+  // Basic check items
   const checks = [
-    { label: 'Identitas siswa', ok: !!(data.namaSiswa && data.nis && data.kelas), type: data.namaSiswa ? 'ok' : 'err' },
-    { label: 'Data PKL (perusahaan, periode)', ok: !!(data.namaPerusahaan && data.tanggalMulai && data.tanggalSelesai), type: data.namaPerusahaan ? 'ok' : 'err' },
-    { label: 'Kegiatan PKL', ok: activities.length > 0, type: activities.length > 0 ? 'ok' : 'warn' },
+    { label: 'Identitas siswa lengkap', ok: !!(data.namaSiswa && data.nis && data.kelas), type: data.namaSiswa ? 'ok' : 'err' },
+    { label: 'Data PKL (perusahaan & periode)', ok: !!(data.namaPerusahaan && data.tanggalMulai && data.tanggalSelesai), type: data.namaPerusahaan ? 'ok' : 'err' },
+    { label: 'Kegiatan PKL (minimal 1)', ok: activities.length > 0, type: activities.length > 0 ? 'ok' : 'err' },
     { label: 'Foto dokumentasi', ok: activities.some(a => a.photos?.length > 0), type: activities.some(a => a.photos?.length > 0) ? 'ok' : 'warn' },
   ];
+
+  // STRICT PLACEHOLDER DETECTION
+  const placeholderRules = [
+    { regex: /\[NAMA\]/i, label: 'Nama siswa bertuliskan "[NAMA]"' },
+    { regex: /\[NAMA SISWA\]/i, label: 'Nama siswa bertuliskan "[NAMA SISWA]"' },
+    { regex: /\[ISI DI SINI\]/i, label: 'Terdapat teks default "[ISI DI SINI]"' },
+    { regex: /\{\{[a-zA-Z0-9_]+\}\}/, label: 'Terdapat kode placeholder {{...}}' },
+    { regex: /\.{5,}/, label: 'Terdapat titik-titik kosong (.....) yang belum diisi' },
+    { regex: /\(NAMA INDUSTRI PKL\)/i, label: 'Nama perusahaan masih "(NAMA INDUSTRI PKL)"' }
+  ];
+
+  const textsToCheck = [
+    { field: 'Nama Siswa', val: data.namaSiswa },
+    { field: 'Nama Perusahaan', val: data.namaPerusahaan },
+    { field: 'Alamat Perusahaan', val: data.alamatPerusahaan },
+    { field: 'Bidang Usaha', val: data.bidangUsaha },
+    { field: 'Nama Pembimbing DU/DI', val: data.namaPembimbing },
+    { field: 'NIS / NIM', val: data.nis },
+    { field: 'Kelas', val: data.kelas }
+  ];
+
+  const detectedPlaceholders = [];
+  textsToCheck.forEach(t => {
+    if (!t.val) return;
+    placeholderRules.forEach(r => {
+      if (r.regex.test(t.val)) {
+        detectedPlaceholders.push(`${t.field}: ${r.label}`);
+      }
+    });
+  });
 
   const icons = {
     ok: '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -1418,8 +3592,22 @@ function renderReviewStep() {
 
   const validEl = document.getElementById('validation-result');
   if (validEl) {
+    let warningHtml = '';
+    if (detectedPlaceholders.length > 0) {
+      warningHtml = `
+        <div style="background:rgba(239,68,68,0.12);border:1px solid #ef4444;border-radius:var(--radius-md);padding:0.9rem 1.25rem;margin-bottom:1rem">
+          <div style="font-weight:700;color:#fca5a5;font-size:0.9rem;margin-bottom:0.4rem">⚠️ Peringatan: Terdapat Placeholder Belum Diisi</div>
+          <ul style="margin:0;padding-left:1.25rem;font-size:0.8rem;color:#fca5a5;line-height:1.5">
+            ${detectedPlaceholders.map(dp => `<li>${dp}</li>`).join('')}
+          </ul>
+          <div style="font-size:0.75rem;color:#f87171;margin-top:0.4rem">Mohon lengkapi field di atas agar dokumen laporan Anda benar-benar rapi dan valid sebelum diekspor!</div>
+        </div>
+      `;
+    }
+
     validEl.innerHTML = `
-      <h4 style="margin-bottom:0.75rem;font-size:0.95rem">Cek Kelengkapan Data</h4>
+      ${warningHtml}
+      <h4 style="margin-bottom:0.75rem;font-size:0.95rem">Cek Kelengkapan Data Dokumen</h4>
       <ul class="validation-list">
         ${checks.map(c => `
           <li class="validation-item ${c.type}">
@@ -1438,10 +3626,11 @@ function renderReviewStep() {
       <strong>Jurusan:</strong> ${data.jurusan || '-'}<br>
       <strong>Sekolah:</strong> ${data.sekolah || '-'}<br><br>
       <strong>Perusahaan:</strong> ${data.namaPerusahaan || '-'}<br>
+      <strong>Bidang Usaha:</strong> ${data.bidangUsaha || '-'}<br>
       <strong>Pembimbing:</strong> ${data.namaPembimbing || '-'}<br>
       <strong>Periode:</strong> ${data.tanggalMulai ? APP.formatDate(data.tanggalMulai) : '-'} s.d. ${data.tanggalSelesai ? APP.formatDate(data.tanggalSelesai) : '-'}<br><br>
-      <strong>Kegiatan:</strong> ${activities.length} kegiatan<br>
-      <strong>Foto:</strong> ${activities.reduce((s,a) => s + (a.photos || []).length, 0)} foto
+      <strong>Kegiatan:</strong> ${activities.length} kegiatan (dilengkapi data teknis)<br>
+      <strong>Foto:</strong> ${activities.reduce((s,a) => s + (a.photos || []).length, 0)} foto dokumentasi
     `;
   }
 
@@ -1450,16 +3639,15 @@ function renderReviewStep() {
   const activeChip = document.getElementById(`chip-${selectedPlan}`);
   if (activeChip) activeChip.classList.add('selected');
 }
-
-// ==================== DATA COLLECTION ====================
 function collectAllData() {
   const get = id => (document.getElementById(id)?.value || '').trim();
 
   // Get school/dept info
   const schoolId = document.getElementById('schoolSelect')?.value;
   const deptId = document.getElementById('deptSelect')?.value;
-  const school = schoolId && schoolId !== 'sch_custom' ? DB.schools.getById(schoolId) : null;
-  const dept = deptId ? DB.departments.getById(deptId) : null;
+  const isCustomSchool = schoolId === 'sch_custom';
+  const school = (schoolId && !isCustomSchool) ? DB.schools.getById(schoolId) : null;
+  const dept = (deptId && !isCustomSchool) ? DB.departments.getById(deptId) : null;
 
   return {
     // Template
@@ -1469,19 +3657,20 @@ function collectAllData() {
     // School/Dept
     schoolId,
     deptId,
-    sekolah: school?.name || get('sekolah'),
-    kota: school?.city || get('kotaSekolah'),
-    jurusan: dept?.name || get('jurusan'),
+    sekolah: school ? school.name : (get('sekolah') || 'SMK / Instansi Pendidikan'),
+    kota: school ? school.city : (get('kota') || get('kotaSekolah')),
+    jurusan: dept ? dept.name : (get('jurusan') || get('quickJurusan')),
 
     // Student
-    namaSiswa: get('namaSiswa'),
+    namaSiswa: get('namaSiswa') || get('quickNama'),
     nis: get('nis'),
     kelas: get('kelas'),
     guruPembimbing: get('guruPembimbing'),
     kepalaSekolah: get('kepalaSekolah'),
+    kotaSekolah: get('kotaSekolah'),
 
     // Company
-    namaPerusahaan: get('namaPerusahaan'),
+    namaPerusahaan: get('namaPerusahaan') || get('quickPerusahaan'),
     alamatPerusahaan: get('alamatPerusahaan'),
     bidangUsaha: get('bidangUsaha'),
     namaPembimbing: get('namaPembimbing'),
@@ -1496,31 +3685,413 @@ function collectAllData() {
 
     // Activities & photos
     activities,
+    coverPhoto: coverPhotoData || null,
 
     // Dynamic answers
     answers: dynamicAnswers,
+
+    // Cerita bebas & metadata kelengkapan
+    freeStory: get('quick-story-input'),
+
+    // Anti-plagiarism variant
+    variantIndex: (get('variantSelect') !== 'auto' && get('variantSelect') !== '') ? parseInt(get('variantSelect'), 10) : undefined,
 
     // Meta
     createdAt: new Date().toISOString()
   };
 }
 
+function getIncompleteDataList(data) {
+  const missing = [];
+  if (!data.nis) missing.push('NIS / NIM');
+  if (!data.kelas) missing.push('Kelas');
+  if (!data.alamatPerusahaan) missing.push('Alamat Perusahaan');
+  if (!data.bidangUsaha) missing.push('Bidang Pekerjaan');
+  if (!data.namaPembimbing) missing.push('Nama Pembimbing DU/DI');
+  if (!data.tanggalMulai || !data.tanggalSelesai) missing.push('Periode PKL (Tanggal Mulai & Selesai)');
+  if (!data.activities || data.activities.length === 0) missing.push('Daftar Kegiatan PKL');
+  return missing;
+}
+
+function validateAllDataForGeneration() {
+  const data = collectAllData();
+  const missingMinimal = [];
+
+  if (!data.namaSiswa) missingMinimal.push({ field: 'Nama Lengkap', step: 1 });
+  if (!data.jurusan) missingMinimal.push({ field: 'Jurusan / Program Keahlian', step: 1 });
+  if (!data.namaPerusahaan) missingMinimal.push({ field: 'Tempat PKL / Instansi', step: 1 });
+
+  if (missingMinimal.length > 0) {
+    const first = missingMinimal[0];
+    APP.notify(`Data minimal "${first.field}" wajib diisi untuk memulai laporan.`, 'error');
+    goStep(first.step);
+    return false;
+  }
+
+  // Validasi tanggal hanya jika keduanya diisi
+  if (data.tanggalMulai && data.tanggalSelesai) {
+    const start = new Date(data.tanggalMulai);
+    const end = new Date(data.tanggalSelesai);
+    if (start >= end) {
+      APP.notify('Tanggal selesai PKL harus setelah tanggal mulai!', 'error');
+      goStep(4);
+      return false;
+    }
+  }
+
+  const optionalMissing = getIncompleteDataList(data);
+  if (optionalMissing.length > 0) {
+    APP.notify(`Preview dibuka! ${optionalMissing.length} data tambahan bisa dilengkapi kapan saja di Live Preview.`, 'info');
+  }
+
+  return true;
+}
+
+// ==================== SIMPLIFIKASI & AI CERITA BEBAS ====================
+function syncQuickField(targetId, val) {
+  const el = document.getElementById(targetId);
+  if (el && el.value !== val) {
+    el.value = val;
+  }
+  if (targetId === 'jurusan') {
+    const qJur = document.getElementById('quickJurusan');
+    if (qJur && qJur.value !== val) qJur.value = val;
+  }
+  if (typeof saveWizardData === 'function') saveWizardData();
+}
+
+async function extractStoryWithAI() {
+  const story = (document.getElementById('quick-story-input')?.value || '').trim();
+  const statusEl = document.getElementById('quick-story-status');
+  const resultEl = document.getElementById('quick-story-result');
+  const btn = document.getElementById('btn-extract-story-ai');
+
+  if (story.length < 15) {
+    APP.notify('Ceritakan pengalaman PKL minimal 1-2 kalimat agar AI dapat mengekstrak data.', 'warning');
+    document.getElementById('quick-story-input')?.focus();
+    return;
+  }
+
+  const existingCtx = {
+    namaSiswa: document.getElementById('quickNama')?.value?.trim() || document.getElementById('namaSiswa')?.value?.trim() || '',
+    jurusan: document.getElementById('quickJurusan')?.value?.trim() || document.getElementById('jurusan')?.value?.trim() || '',
+    namaPerusahaan: document.getElementById('quickPerusahaan')?.value?.trim() || document.getElementById('namaPerusahaan')?.value?.trim() || ''
+  };
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Menganalisis cerita...';
+  }
+  if (statusEl) statusEl.textContent = 'AI sedang mengelompokkan informasi...';
+
+  const prompt = `Kamu adalah asisten penyusun laporan PKL/magang di Indonesia.
+Tugasmu mengekstrak fakta dari cerita bebas siswa TANPA mengarang informasi apa pun yang tidak disebut.
+
+Data yang sudah ada:
+- Nama: ${existingCtx.namaSiswa || '(belum diisi)'}
+- Jurusan: ${existingCtx.jurusan || '(belum diisi)'}
+- Tempat PKL: ${existingCtx.namaPerusahaan || '(belum diisi)'}
+
+Cerita siswa:
+"""${story}"""
+
+Instruksi ketat:
+1. Isi field hanya jika JELAS disebut dalam cerita atau data yang sudah ada. Jika tidak disebut, kembalikan string kosong "".
+2. JANGAN mengarang nama sekolah, NIS, tanggal, alamat, atau nama pembimbing jika tidak ada di cerita.
+3. Pecah aktivitas yang disebut siswa menjadi array "activities" dengan deskripsi bahasa Indonesia formal (2-3 kalimat per aktivitas) berdasarkan fakta dari cerita.
+4. Cantumkan daftar field penting yang belum tersedia di "dataBelumTersedia".
+
+Balas HANYA dengan JSON valid:
+{
+  "namaSiswa": "",
+  "jurusan": "",
+  "sekolah": "",
+  "kelas": "",
+  "namaPerusahaan": "",
+  "bidangUsaha": "",
+  "alamatPerusahaan": "",
+  "namaPembimbing": "",
+  "activities": [
+    {
+      "name": "Nama singkat kegiatan",
+      "description": "Narasi formal kegiatan berdasarkan cerita siswa",
+      "alat": "Alat/perangkat yang disebut (atau kosong)",
+      "software": "Software yang disebut (atau kosong)",
+      "result": "Hasil yang disebut (atau kosong)"
+    }
+  ],
+  "dataBelumTersedia": ["NIS", "Tanggal PKL", ...]
+}`;
+
+  try {
+    let rawText = '';
+    if (typeof AI_ENGINE !== 'undefined' && typeof AI_ENGINE.callServerOrDirect === 'function') {
+      rawText = await AI_ENGINE.callServerOrDirect(prompt, { jsonMode: true });
+    } else {
+      const res = await fetch('/api/ai/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, jsonMode: true })
+      });
+      const resData = await res.json();
+      if (!res.ok || !resData.success) throw new Error(resData.error || 'Gagal menghubungi AI');
+      rawText = resData.text;
+    }
+
+    const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
+    const parsed = JSON.parse(cleaned);
+
+    // Auto-fill field yang dikenali (tanpa menimpa yang sudah diisi user jika hasil AI kosong)
+    const fillMap = [
+      ['namaSiswa', 'quickNama', parsed.namaSiswa],
+      ['jurusan', 'quickJurusan', parsed.jurusan],
+      ['namaPerusahaan', 'quickPerusahaan', parsed.namaPerusahaan],
+      ['sekolah', null, parsed.sekolah],
+      ['kelas', null, parsed.kelas],
+      ['bidangUsaha', null, parsed.bidangUsaha],
+      ['alamatPerusahaan', null, parsed.alamatPerusahaan],
+      ['namaPembimbing', null, parsed.namaPembimbing]
+    ];
+
+    const filledLabels = [];
+    fillMap.forEach(([mainId, quickId, val]) => {
+      const cleanVal = (val || '').trim();
+      if (!cleanVal) return;
+      const mainEl = document.getElementById(mainId);
+      const quickEl = quickId ? document.getElementById(quickId) : null;
+      if (mainEl && !mainEl.value.trim()) {
+        mainEl.value = cleanVal;
+        filledLabels.push(mainId);
+      }
+      if (quickEl && !quickEl.value.trim()) {
+        quickEl.value = cleanVal;
+      }
+    });
+
+    if (Array.isArray(parsed.activities) && parsed.activities.length > 0) {
+      parsed.activities.forEach(a => {
+        if (!a || !a.name) return;
+        const alreadyExists = activities.some(ex => (ex.name || '').toLowerCase() === a.name.toLowerCase());
+        if (!alreadyExists) {
+          activities.push({
+            id: APP.generateId('act'),
+            tanggal: '',
+            jenis: a.name,
+            name: a.name,
+            description: a.description || '',
+            alat: a.alat || '',
+            software: a.software || '',
+            steps: '',
+            result: a.result || '',
+            kendala: '',
+            solusi: '',
+            photos: []
+          });
+        }
+      });
+      if (typeof renderActivitiesList === 'function') {
+        try { renderActivitiesList(); } catch (_) {}
+      }
+    }
+
+    saveWizardData();
+    updateSidebarProgress();
+
+    const actCount = Array.isArray(parsed.activities) ? parsed.activities.length : 0;
+    const missingList = Array.isArray(parsed.dataBelumTersedia) ? parsed.dataBelumTersedia : [];
+    if (statusEl) statusEl.textContent = `✅ ${actCount} kegiatan & ${filledLabels.length} data berhasil dikenali.`;
+    if (resultEl) {
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `
+        <div style="color:#34d399;font-weight:600;margin-bottom:4px">
+          ✓ AI mengenali ${actCount} kegiatan dari ceritamu dan langsung memasukkannya ke laporan.
+        </div>
+        ${missingList.length ? `<div style="color:#fbbf24;font-size:0.8rem">
+          ○ Data yang belum ada (bisa dilengkapi nanti): ${APP.escapeHtml(missingList.join(', '))}
+        </div>` : ''}
+      `;
+    }
+    APP.notify('✨ Cerita berhasil dirangkum dan diisikan otomatis ke laporan!', 'success');
+  } catch (err) {
+    console.error('[extractStoryWithAI]', err);
+    if (statusEl) statusEl.textContent = '⚠ Gagal memproses AI: ' + err.message;
+    APP.notify('Gagal mengekstrak cerita dengan AI: ' + err.message, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="sparkles"></i> Isi Otomatis dari Cerita (AI)';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+  }
+}
+
+async function startQuickPreview() {
+  // Pastikan field cepat tersinkron ke field utama
+  syncQuickField('namaSiswa', document.getElementById('quickNama')?.value?.trim() || document.getElementById('namaSiswa')?.value?.trim() || '');
+  syncQuickField('jurusan', document.getElementById('quickJurusan')?.value?.trim() || document.getElementById('jurusan')?.value?.trim() || '');
+  syncQuickField('namaPerusahaan', document.getElementById('quickPerusahaan')?.value?.trim() || document.getElementById('namaPerusahaan')?.value?.trim() || '');
+
+  if (!validateAllDataForGeneration()) return;
+  await openPreview();
+}
+
 // ==================== PLAN SELECTION ====================
 function selectPlan(id, el) {
   selectedPlan = id;
   document.querySelectorAll('.plan-chip').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
+  if (el) {
+    el.classList.add('selected');
+  } else {
+    document.getElementById(`chip-${id}`)?.classList.add('selected');
+  }
+
+  // Automatic AI linking based on package:
+  selectedAiMode = (id === 'premium') ? 'ai' : 'local';
+  updateAiIndicator();
+  updateActivityCount();
+
+  const activePlan = getActivePlanConfig();
+  if (activePlan.maxActivities !== -1 && activities.length > activePlan.maxActivities) {
+    APP.notify(`Perhatian: Jumlah kegiatan (${activities.length}) melebihi batas Paket ${activePlan.name} (maks. ${activePlan.maxActivities}).`, 'warning');
+  }
+}
+
+function updateAiIndicator() {
+  const el = document.getElementById('ai-status-indicator');
+  if (!el) return;
+  if (selectedPlan === 'premium') {
+    el.innerHTML = `
+      <div style="background:linear-gradient(135deg, rgba(16,185,129,0.15), rgba(37,99,235,0.14));border:1px solid rgba(16,185,129,0.4);border-radius:var(--radius-md);padding:0.9rem 1.25rem;display:flex;align-items:center;gap:0.75rem">
+        <span style="font-size:1.4rem">✨</span>
+        <div style="font-size:0.82rem;line-height:1.6">
+          <strong style="color:#34d399;font-size:0.9rem">Asistensi AI Otomatis Aktif</strong><br>
+          <span style="color:var(--text-secondary)">Naskah Bab I, IV, dan V akan dirangkai secara terstruktur oleh AI Gemini berdasarkan data kegiatan yang telah Anda masukkan.</span>
+        </div>
+      </div>
+    `;
+  } else {
+    el.innerHTML = `
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md);padding:0.75rem 1.25rem;display:flex;align-items:center;gap:0.75rem">
+        <span style="font-size:1.3rem">⚡</span>
+        <div style="font-size:0.82rem;line-height:1.5">
+          <strong style="color:var(--text-primary)">Mode Naskah: Variasi Template Dinamis</strong><br>
+          <span style="color:var(--text-secondary)">Kalimat disusun sistematis mengikuti panduan baku SMK. Ingin narasi kalimat dirangkai lebih kontekstual oleh AI? Pilih <strong>Paket Premium (AI-Assisted)</strong> di atas.</span>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// ==================== AI LOADING STATE CONTROLLER ====================
+let aiLoadingInterval = null;
+
+function startAiLoading(mode = 'preview') {
+  const overlay = document.getElementById('ai-loading-overlay');
+  const titleEl = document.getElementById('ai-loading-title');
+  const stepEl = document.getElementById('ai-loading-step');
+  const barEl = document.getElementById('ai-progress-bar');
+  if (!overlay) return;
+
+  overlay.style.display = 'flex';
+  if (titleEl) {
+    titleEl.textContent = mode === 'preview' 
+      ? 'Merangkai Pratinjau Naskah...' 
+      : (selectedPlan === 'premium' ? 'AI Sedang Merangkai Laporan PKL...' : 'Menyusun Laporan PKL Lengkap...');
+  }
+
+  const steps = [
+    { pct: 20, text: 'Menganalisis identitas sekolah, jurusan, & data DU/DI...' },
+    { pct: 45, text: selectedPlan === 'premium' ? '✨ AI menyusun narasi kontekstual Bab I (Pendahuluan)...' : 'Mengompilasi struktur baku laporan SMK...' },
+    { pct: 72, text: selectedPlan === 'premium' ? '✨ AI merangkai Bab IV (Pembahasan) dari jurnal kegiatan...' : 'Menyelaraskan jurnal kegiatan & deskripsi pekerjaan...' },
+    { pct: 90, text: selectedPlan === 'premium' ? '✨ AI merumuskan Bab V (Kesimpulan & Saran) serta lampiran...' : 'Menyusun Bab V serta penomoran halaman dokumen...' },
+  ];
+
+  let currentStepIdx = 0;
+  if (stepEl) stepEl.textContent = steps[0].text;
+  if (barEl) barEl.style.width = steps[0].pct + '%';
+
+  clearInterval(aiLoadingInterval);
+  aiLoadingInterval = setInterval(() => {
+    currentStepIdx++;
+    if (currentStepIdx < steps.length) {
+      if (stepEl) stepEl.textContent = steps[currentStepIdx].text;
+      if (barEl) barEl.style.width = steps[currentStepIdx].pct + '%';
+    }
+  }, 1100);
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function finishAiLoading() {
+  const stepEl = document.getElementById('ai-loading-step');
+  const barEl = document.getElementById('ai-progress-bar');
+  clearInterval(aiLoadingInterval);
+  if (barEl) barEl.style.width = '100%';
+  if (stepEl) stepEl.textContent = '✅ Laporan selesai dirangkai! Membuka dokumen...';
+}
+
+function stopAiLoading() {
+  clearInterval(aiLoadingInterval);
+  const overlay = document.getElementById('ai-loading-overlay');
+  if (overlay) overlay.style.display = 'none';
 }
 
 // ==================== PROCEED ====================
-function openPreview() {
+async function openPreview() {
+  if (!validateAllDataForGeneration()) return;
+
   const data = collectAllData();
-  APP.setFormData(data);
-  APP.storage.set('joki_preview_data', data);
-  window.open('preview.html', '_blank');
+  data.selectedPlan = selectedPlan;
+  data.isPaid = false; // Mode pratinjau belum lunas
+
+  const btn = document.querySelector('button[onclick="openPreview()"]');
+  const oldText = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.innerHTML = '<i data-lucide="loader" class="spin"></i> Merangkai Pratinjau...';
+    btn.disabled = true;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  startAiLoading('preview');
+
+  try {
+    const startTime = Date.now();
+    if (selectedPlan === 'premium') {
+      data.aiNarratives = await AI_ENGINE.generateNarratives(data, true);
+    } else {
+      data.aiNarratives = typeof AI_ENGINE !== 'undefined' ? AI_ENGINE.generateLocalVariations(data) : null;
+    }
+
+    // Minimum display time for polished UX
+    const elapsed = Date.now() - startTime;
+    if (elapsed < 1400) {
+      await new Promise(r => setTimeout(r, 1400 - elapsed));
+    }
+
+    finishAiLoading();
+    await new Promise(r => setTimeout(r, 450));
+
+    APP.setFormData(data);
+    APP.storage.set('joki_preview_data', data);
+
+    const win = window.open('preview.html', '_blank');
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      window.location.href = 'preview.html';
+    }
+  } catch (err) {
+    console.error('Error generating preview:', err);
+    APP.notify('Terjadi kendala saat merangkai pratinjau. Silakan coba lagi.', 'error');
+  } finally {
+    stopAiLoading();
+    if (btn) {
+      btn.innerHTML = oldText;
+      btn.disabled = false;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+  }
 }
 
-function proceedToPayment() {
+async function proceedToPayment() {
   const user = APP.getUser();
   if (!user) {
     APP.notify('Silakan login atau daftar terlebih dahulu!', 'error');
@@ -1528,25 +4099,72 @@ function proceedToPayment() {
     return;
   }
 
-  // Validate key fields
-  const data = collectAllData();
-  if (!data.namaSiswa) { APP.notify('Nama siswa belum diisi!', 'error'); goStep(3); return; }
-  if (!data.namaPerusahaan) { APP.notify('Nama perusahaan belum diisi!', 'error'); goStep(4); return; }
+  if (!validateAllDataForGeneration()) return;
 
-  APP.setFormData(data);
-  APP.setPlan({ id: selectedPlan });
-  window.location.href = 'payment.html';
+  const data = collectAllData();
+  const btn = document.getElementById('btn-proceed');
+  const oldText = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.innerHTML = '<i data-lucide="loader" class="spin"></i> Memproses Naskah AI...';
+    btn.disabled = true;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  startAiLoading('payment');
+
+  try {
+    const startTime = Date.now();
+    if (selectedPlan === 'premium') {
+      data.aiNarratives = await AI_ENGINE.generateNarratives(data, true);
+    } else {
+      data.aiNarratives = typeof AI_ENGINE !== 'undefined' ? AI_ENGINE.generateLocalVariations(data) : null;
+    }
+
+    const elapsed = Date.now() - startTime;
+    if (elapsed < 1600) {
+      await new Promise(r => setTimeout(r, 1600 - elapsed));
+    }
+
+    finishAiLoading();
+    await new Promise(r => setTimeout(r, 450));
+
+    data.selectedPlan = selectedPlan;
+    if (APP.isAdmin && APP.isAdmin()) {
+      data.isPaid = true;
+      APP.storage.set('joki_preview_data', data);
+      window.location.href = 'preview.html';
+      return;
+    }
+    APP.setFormData(data);
+    APP.setPlan({ id: selectedPlan });
+    window.location.href = 'payment.html';
+  } catch (e) {
+    console.warn('AI generation failed:', e);
+    APP.notify('Gagal menyusun naskah. Silakan coba lagi.', 'error');
+  } finally {
+    stopAiLoading();
+    if (btn) {
+      btn.innerHTML = oldText;
+      btn.disabled = false;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+  }
 }
 
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', () => {
   APP.setupNavbar();
+  if (APP.isAdmin && APP.isAdmin()) {
+    selectedPlan = 'premium';
+  }
   populateSchools();
+  populateWorkCategories();
   renderStepsNav();
   loadWizardData();
   updateLivePreview();
   updateActivityCount();
   updateSidebarProgress();
+  updateAiIndicator();
 
   // URL plan pre-selection
   const urlPlan = new URLSearchParams(window.location.search).get('plan');
@@ -1554,22 +4172,101 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedPlan = urlPlan;
   }
 
-  // Hook live preview to all inputs
-  const liveIds = ['namaSiswa','nis','kelas','namaPerusahaan','alamatPerusahaan','tanggalMulai','tanggalSelesai','sekolah','kotaSekolah','jurusan'];
-  liveIds.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', () => { debouncedPreview(); saveWizardData(); updateSidebarProgress(); });
-      el.addEventListener('change', () => { debouncedPreview(); saveWizardData(); });
+  // Universal listeners for all wizard inputs, textareas, and dropdowns
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.matches('input, textarea, select')) {
+      debouncedPreview();
+      debouncedSaveWizardData();
+      updateSidebarProgress();
     }
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.matches('input, textarea, select')) {
+      debouncedPreview();
+      saveWizardData(false);
+      updateSidebarProgress();
+    }
+  });
+
+  // Guarantee save immediately before unload or refresh
+  window.addEventListener('beforeunload', () => {
+    saveWizardData(false);
   });
 
   if (typeof lucide !== 'undefined') lucide.createIcons();
 });
 </script>
 
+<!-- ====== AI GENERATION LOADING MODAL OVERLAY ====== -->
+<div id="ai-loading-overlay" class="ai-loading-overlay" style="display:none">
+  <div class="ai-loading-card">
+    <div class="ai-orb">
+      <i data-lucide="sparkles"></i>
+    </div>
+    <h3 id="ai-loading-title" class="ai-loading-title">Merangkai Laporan PKL Kamu...</h3>
+    <div id="ai-loading-step" class="ai-loading-step">Menganalisis identitas sekolah, jurusan, & data DU/DI...</div>
+    
+    <div class="ai-progress-track">
+      <div id="ai-progress-bar" class="ai-progress-fill" style="width: 20%"></div>
+    </div>
+    
+    <div class="ai-loading-hint">
+      <i data-lucide="shield-check" style="width:14px;height:14px;color:#86efac"></i>
+      <span>Struktur baku SMK • Estimasi proses ~5–12 detik</span>
+    </div>
+  </div>
+</div>
+
 <script>
   if (typeof lucide !== 'undefined') lucide.createIcons();
 </script>
+<script>
+  // Inject custom Masuk dropdown after app.js populates navbar-actions
+  (function injectAuthDropdown() {
+    function tryInject() {
+      const actionsEl = document.querySelector('.navbar-actions');
+      if (!actionsEl) return;
+      if (actionsEl.querySelector('.nav-auth-dropdown')) return; // already injected
+      // Only inject when not logged in (no nav-profile present)
+      if (actionsEl.querySelector('.nav-profile')) return;
+      const dropdown = document.createElement('div');
+      dropdown.className = 'nav-auth-dropdown';
+      dropdown.innerHTML = `
+        <button class="nav-auth-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          Masuk
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-auth-menu" role="menu">
+          <button type="button" onclick="openModal('loginModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Masuk Akun
+          </button>
+          <div class="auth-divider"></div>
+          <button type="button" onclick="openModal('registerModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            Daftar Akun
+          </button>
+        </div>`;
+      dropdown.querySelector('.nav-auth-btn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = dropdown.classList.toggle('open');
+        this.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', function() {
+        dropdown.classList.remove('open');
+      });
+      actionsEl.appendChild(dropdown);
+    }
+    // Try immediately, then poll until injected (app.js runs async)
+    tryInject();
+    let tries = 0;
+    const timer = setInterval(function() {
+      tryInject();
+      if (++tries > 20) clearInterval(timer);
+    }, 150);
+  })();
+</script>
 </body>
 </html>
+

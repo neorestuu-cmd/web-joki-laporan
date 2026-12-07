@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JokiLaporan.id — Platform Penyusunan Laporan PKL & PKWU SMK Berbasis AI | Karya Neo Restu Yuano</title>
+  
+  <!-- SEO Primary Meta Tags -->
+  <meta name="title" content="JokiLaporan.id — Platform Penyusunan Laporan PKL & PKWU SMK Berbasis AI | Karya Neo Restu Yuano">
+  <meta name="description" content="JokiLaporan.id karya Neo Restu Yuano — Platform AI No. 1 di Indonesia untuk penyusunan laporan PKL & PKWU SMK otomatis. Masukkan data & kegiatan, AI menyusun naskah rapi sesuai standar resmi, siap review dan download Word (DOCX).">
+  <meta name="keywords" content="Neo Restu Yuano, JokiLaporan, JokiLaporan.id, laporan PKL SMK, generator laporan PKL otomatis, buat laporan PKL AI, contoh laporan PKL, template laporan PKL docx, laporan PKL RPL, laporan PKL TKJ, laporan PKL DKV, laporan PKL Akuntansi, laporan PKWU SMK, cara membuat laporan pkl, unduh laporan pkl word">
+  <meta name="author" content="Neo Restu Yuano">
+  <meta name="creator" content="Neo Restu Yuano">
+  <meta name="publisher" content="Neo Restu Yuano">
+  <meta name="copyright" content="Neo Restu Yuano & JokiLaporan.id">
+  <meta name="application-name" content="JokiLaporan.id karya Neo Restu Yuano">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="geo.region" content="ID">
+  <meta name="geo.placename" content="Indonesia">
+  <meta name="language" content="Indonesian">
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="CQxF04JPL_3-QyrZY0VmPURGrjKMkZEsd6xXVT0f4p0">
+  <link rel="canonical" href="https://web-joki-laporan.vercel.app/">
+
+  <!-- Preconnect untuk DNS lookup lebih cepat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com">
+
+  <!-- Google Fonts via <link> (lebih cepat daripada @import di CSS) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:site_name" content="JokiLaporan.id — Karya Neo Restu Yuano">
+  <meta property="og:title" content="JokiLaporan.id — Generator Laporan PKL & PKWU SMK Berbasis AI | Karya Neo Restu Yuano">
+  <meta property="og:description" content="Platform AI karya Neo Restu Yuano untuk membantu siswa SMK menyusun laporan PKL & PKWU otomatis, cepat, rapi, dan terstruktur sesuai standar pendidikan vokasi nasional. Siap download Word (DOCX).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://web-joki-laporan.vercel.app/">
+  <meta property="og:image" content="https://web-joki-laporan.vercel.app/assets/icon-512.png">
+  <meta property="og:image:alt" content="JokiLaporan.id karya Neo Restu Yuano">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JokiLaporan.id — Generator Laporan PKL SMK AI | Karya Neo Restu Yuano">
+  <meta name="twitter:description" content="Platform AI karya Neo Restu Yuano untuk membantu siswa SMK menyusun laporan PKL & PKWU otomatis dan siap cetak DOCX.">
+  <meta name="twitter:image" content="https://web-joki-laporan.vercel.app/assets/icon-512.png">
+  <meta name="twitter:creator" content="@neorestuy">
+
+  <!-- Schema.org Structured Data (JSON-LD) for Instant Google Indexing & Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://web-joki-laporan.vercel.app/#website",
+        "url": "https://web-joki-laporan.vercel.app/",
+        "name": "JokiLaporan.id",
+        "description": "Platform Penyusunan Laporan PKL & PKWU SMK Berbantuan AI di Indonesia",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@id": "https://web-joki-laporan.vercel.app/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://web-joki-laporan.vercel.app/#author",
+        "name": "Neo Restu Yuano",
+        "jobTitle": "Lead Developer & Creator",
+        "description": "Pengembang dan inisiator platform JokiLaporan.id, solusi cerdas berbasis AI untuk siswa SMK di Indonesia.",
+        "url": "https://web-joki-laporan.vercel.app/"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://web-joki-laporan.vercel.app/#webapp",
+        "name": "JokiLaporan.id - Generator Laporan PKL SMK",
+        "url": "https://web-joki-laporan.vercel.app/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All (Web, Android, iOS, Windows, macOS)",
+        "author": {
+          "@id": "https://web-joki-laporan.vercel.app/#author"
+        },
+        "creator": {
+          "@id": "https://web-joki-laporan.vercel.app/#author"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "IDR",
+          "lowPrice": "0",
+          "highPrice": "50000"
+        },
+        "description": "Aplikasi web cerdas karya Neo Restu Yuano yang membantu siswa SMK menyusun laporan PKL & PKWU otomatis menjadi file DOCX siap cetak."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://web-joki-laporan.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apa itu JokiLaporan.id dan siapa pembuatnya?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JokiLaporan.id adalah platform berbasis AI karya Neo Restu Yuano yang dirancang khusus untuk mempermudah siswa SMK seluruh Indonesia dalam menyusun laporan Praktik Kerja Lapangan (PKL) dan PKWU secara rapi, cepat, dan terstruktur sesuai panduan kurikulum vokasi nasional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara membuat laporan PKL otomatis dengan AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cukup pilih nama sekolah dan jurusan Anda, masukkan ringkasan kegiatan PKL, lalu AI JokiLaporan.id akan merangkai naskah Bab I hingga Bab V secara profesional dan sistematis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah dokumen laporan bisa diunduh dalam format Microsoft Word (.DOCX)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya, naskah laporan yang dihasilkan dapat langsung diunduh dalam format Microsoft Word (.docx) lengkap dengan format A4, margin standar, dan daftar bab rapi tanpa watermark."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JokiLaporan">
+
+  <!-- Preload CSS utama -->
+  <link rel="preload" href="styles/main.css" as="style">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- Lucide Icons (versi tetap, bukan @latest) + defer agar tidak blokir render -->
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Single Source of Truth for Packages -->
+  <script src="scripts/packages.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><i data-lucide="file-text"></i></div>
+        <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
+      </a>
+
+      <button class="nav-mobile-toggle" aria-label="Buka Menu" onclick="APP.toggleMobileNav()">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="generate.html">Laporan PKL</a></li>
+        <li><a href="generate-pkwu.html" style="color:#fcd34d;font-weight:600;display:flex;align-items:center;gap:4px;"><i data-lucide="shopping-bag" style="width:14px;height:14px"></i> PKWU Wirausaha</a></li>
+        <li><a href="#how">Cara Kerja</a></li>
+        <li><a href="#pricing">Harga</a></li>
+        <li><a href="track.html" style="color:#a5b4fc;font-weight:600;display:flex;align-items:center;gap:4px"><i data-lucide="package-search" style="width:14px;height:14px"></i> Cek Pesanan</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <button type="button" class="btn btn-outline btn-sm btn-pwa-nav" id="btn-pwa-install-nav" onclick="window.PWA && window.PWA.showInstallModal()" style="display:inline-flex;align-items:center;gap:0.35rem;border-color:rgba(99,102,241,0.45);color:#818cf8" title="Download &amp; Pasang Aplikasi PWA / APK">
+          <i data-lucide="download" style="width:13px;height:13px"></i> Pasang App
+        </button>
+        <a href="generate-pkwu.html" class="btn btn-sm btn-pkwu-nav" style="background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-weight:600;"><i data-lucide="shopping-bag" style="width:13px;height:13px"></i> PKWU</a>
+        <div class="navbar-actions-divider"></div>
+        <a href="generate.html" class="btn btn-primary btn-sm">Buat PKL</a>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Masuk</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge badge-primary"><i data-lucide="sparkles"></i> AI-Assisted Report Builder SMK &amp; SMA &bull; Karya Neo Restu Yuano</span>
+      </div>
+
+      <h1 class="hero-title">
+        Bantu Susun Laporan PKL &amp; PKWU dari<br>
+        <span class="text-gradient">Pengalaman &amp; Proyekmu</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Susun laporan Praktik Kerja Lapangan (PKL) resmi dan laporan hasil Praktik Kewirausahaan (PKWU) berkelompok secara cepat, rapi, terstruktur, lengkap dengan perhitungan HPP &amp; BEP otomatis.
+      </p>
+
+      <div class="hero-cta">
+        <a href="generate.html" class="btn btn-primary btn-lg" id="cta-buat-laporan">
+          <i data-lucide="pen-line"></i> Buat Laporan PKL
+        </a>
+        <a href="generate-pkwu.html" class="btn btn-lg" style="background:rgba(245,158,11,0.18);border:1.5px solid rgba(245,158,11,0.45);color:#fcd34d;font-weight:700;">
+          <i data-lucide="shopping-bag"></i> Buat Laporan PKWU
+        </a>
+        <a href="#how" class="hero-secondary-link">Lihat cara kerja →</a>
+      </div>
+
+      <div class="hero-flow" aria-label="Alur pembuatan laporan">
+        <div><strong>1</strong><span>Pilih PKL atau PKWU</span></div>
+        <div><strong>2</strong><span>Review naskah A4</span></div>
+        <div><strong>3</strong><span>Download PDF / Word</span></div>
+      </div>
+
+      <!-- Trust Indicators (Transparent & Verified) -->
+      <div class="trust-bar">
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Tanpa kartu kredit untuk mencoba</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Preview sebelum membeli</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Format PDF & DOCX sesuai paket</div>
+        <div class="trust-item"><i data-lucide="check-circle-2"></i> Data diproses transparan & aman</div>
+      </div>
+
+      <!-- PWA APP INSTALL BANNER CARD -->
+      <div class="pwa-hero-promo-card" onclick="window.PWA && window.PWA.showInstallModal()" style="cursor:pointer;margin:1.75rem auto 1.25rem;max-width:760px;background:linear-gradient(135deg, rgba(79,70,229,0.16) 0%, rgba(6,182,212,0.12) 100%);border:1px solid rgba(99,102,241,0.4);border-radius:18px;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 12px 35px -10px rgba(79,70,229,0.3);transition:transform 0.2s, border-color 0.2s;">
+        <div style="display:flex;align-items:center;gap:1rem;text-align:left">
+          <div style="position:relative;width:54px;height:54px;flex-shrink:0;">
+            <img src="/assets/icon-192.png" alt="Icon JokiLaporan" style="width:100%;height:100%;border-radius:14px;box-shadow:0 4px 15px rgba(79,70,229,0.5);border:1px solid rgba(255,255,255,0.15)">
+            <span style="position:absolute;top:-4px;right:-4px;background:#06b6d4;color:#0b1120;font-size:0.6rem;font-weight:800;padding:2px 5px;border-radius:999px;">APK</span>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.25rem">
+              <span style="font-size:0.75rem;font-weight:700;color:#818cf8;background:rgba(99,102,241,0.2);padding:0.15rem 0.5rem;border-radius:6px;border:1px solid rgba(99,102,241,0.35);">📲 Versi Aplikasi PWA / APK Resmi</span>
+              <span style="font-size:0.75rem;font-weight:700;color:#86efac;background:rgba(34,197,94,0.18);padding:0.15rem 0.5rem;border-radius:6px;">Gratis &amp; Hemat Kuota</span>
+            </div>
+            <h3 style="font-size:1.05rem;font-weight:700;color:#fff;margin:0">Pasang Aplikasi JokiLaporan di HP / Laptop Kamu</h3>
+            <p style="font-size:0.8rem;color:#94a3b8;margin:0.2rem 0 0">Akses laporan PKL &amp; PKWU langsung dari layar utama tanpa ribet buka browser.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" style="box-shadow:0 4px 14px rgba(79,70,229,0.5);pointer-events:none">
+          <i data-lucide="download"></i> Pasang Sekarang
+        </button>
+      </div>
+
+      <!-- INTERACTIVE MINI GENERATOR -->
+      <div class="mini-gen-box" id="mini-generator">
+        <div style="text-align:left;margin-bottom:1.5rem">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+            <span class="badge badge-primary"><i data-lucide="sparkles"></i> Coba Mini Generator</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Live Demo Interaktif</span>
+          </div>
+          <h3 style="font-size:1.3rem;font-weight:700">Lihat Hasil Rangkaian AI Berdasarkan Kegiatanmu</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem">Isi formulir ringkas di bawah ini untuk melihat contoh BAB I (Pendahuluan) yang tersusun rapi.</p>
+        </div>
+
+        <div class="mini-gen-grid">
+          <!-- Form Input -->
+          <div style="text-align:left;display:flex;flex-direction:column;gap:0.85rem">
+            <div class="form-row">
+              <div class="form-group" style="margin:0">
+                <label class="form-label" style="font-size:0.8rem">Nama Siswa</label>
+                <input type="text" id="mg-nama" class="form-input" placeholder="Contoh: Ahmad Rizki" value="Ahmad Rizki">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="form-label" style="font-size:0.8rem">Nama Sekolah</label>
+                <input type="text" id="mg-sekolah" class="form-input" placeholder="Contoh: SMK Negeri 1 Bandung" value="SMK Negeri 1 Bandung">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin:0">
+                <label class="form-label" style="font-size:0.8rem">Jurusan</label>
+                <select id="mg-jurusan" class="form-select">
+                  <option value="Rekayasa Perangkat Lunak (RPL)" selected>Rekayasa Perangkat Lunak (RPL)</option>
+                  <option value="Teknik Komputer dan Jaringan (TKJ)">Teknik Komputer dan Jaringan (TKJ)</option>
+                  <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                  <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+                  <option value="Kuliner / Tata Boga">Kuliner / Tata Boga</option>
+                  <option value="Manajemen Perkantoran (MPLB)">Manajemen Perkantoran (MPLB)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0">
+                <label class="form-label" style="font-size:0.8rem">Tempat / Industri PKL</label>
+                <input type="text" id="mg-pt" class="form-input" placeholder="Contoh: PT. Inovasi Digital Nusantara" value="PT. Inovasi Digital Nusantara">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin:0">
+              <label class="form-label" style="font-size:0.8rem">Kegiatan Utama Selama PKL</label>
+              <textarea id="mg-kegiatan" class="form-textarea" rows="3" placeholder="Ceritakan 1-2 kegiatan intimu...">Membantu pengembangan modul antarmuka aplikasi web, merapikan integrasi API, dan melakukan pengujian fungsi sistem.</textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="generateMiniPreview()" id="btn-mini-gen">
+              <i data-lucide="sparkles"></i> ✨ Buat Preview Pendahuluan
+            </button>
+          </div>
+
+          <!-- Preview Output Paper -->
+          <div style="text-align:left">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+              <span style="font-size:0.78rem;font-weight:600;color:var(--text-secondary)">HASIL PREVIEW BAB I</span>
+              <span class="badge badge-neutral" style="font-size:0.7rem">Format Standar TNR 12pt</span>
+            </div>
+
+            <div class="mini-preview-sheet" id="mini-preview-output">
+              <h4>BAB I<br>PENDAHULUAN</h4>
+              <p><strong>1.1 Latar Belakang</strong></p>
+              <p id="mg-out-latar">
+                Praktik Kerja Lapangan (PKL) merupakan program penting bagi siswa SMK Negeri 1 Bandung khususnya kompetensi keahlian Rekayasa Perangkat Lunak (RPL). Melalui kegiatan di PT. Inovasi Digital Nusantara, siswa secara langsung mengaplikasikan kompetensi kejuruan dalam aktivitas nyata seperti membantu pengembangan modul antarmuka aplikasi web, merapikan integrasi API, dan melakukan pengujian fungsi sistem.
+              </p>
+              <p><strong>1.2 Tujuan PKL</strong></p>
+              <p id="mg-out-tujuan">
+                Tujuan dilaksanakannya kegiatan ini adalah memberikan pemahaman mendalam mengenai alur kerja profesional di PT. Inovasi Digital Nusantara, mengasah etos kerja, serta mempertajam keterampilan teknis di bidang Rekayasa Perangkat Lunak (RPL).
+              </p>
+            </div>
+
+            <div style="margin-top:1rem;display:flex;gap:0.75rem;justify-content:flex-end">
+              <button class="btn btn-outline btn-sm" onclick="copyMiniPreview()"><i data-lucide="copy"></i> Salin Teks</button>
+              <button class="btn btn-primary btn-sm" onclick="continueToFullGenerator()"><i data-lucide="arrow-right"></i> Buat Laporan Lengkap →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PREVIEW (LIHAT HASILNYA SEBELUM MEMBELI) -->
+<section class="section" id="preview-section" style="background:var(--bg-surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-2xl)">
+      <span class="section-tag">Transparansi Kualitas</span>
+      <h2 class="section-title">Lihat Hasilnya <span class="text-gradient">Sebelum Membeli</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Setiap laporan disusun rapi mengikuti struktur panduan resmi SMK/SMA di Indonesia dengan margin standar 4-4-3-3 cm dan format Times New Roman 12pt.
+      </p>
+    </div>
+
+    <!-- Document Mockup Viewer -->
+    <div class="doc-mockup-wrapper">
+      <div class="doc-mockup-header">
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <div style="width:10px;height:10px;border-radius:50%;background:#ef4444"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#22c55e"></div>
+          <span style="font-size:0.82rem;color:var(--text-muted);margin-left:0.5rem">Preview Struktur Dokumen Baku</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="badge badge-neutral" style="font-size:0.72rem">CONTOH / DEMO — Bukan data nyata</span>
+          <a href="contoh-laporan.html" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:0.25rem 0.6rem">Lihat Contoh Lengkap →</a>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="doc-mockup-tabs">
+        <button class="doc-tab-btn active" onclick="switchDocTab('cover', this)">Cover</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('pengantar', this)">Kata Pengantar</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('bab1', this)">BAB I Pendahuluan</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('bab2', this)">BAB II Profil Perusahaan</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('bab3', this)">BAB III Kegiatan PKL</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('bab4', this)">BAB IV Pembahasan</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('bab5', this)">BAB V Penutup</button>
+        <button class="doc-tab-btn" onclick="switchDocTab('lampiran', this)">Lampiran & Dokumentasi</button>
+      </div>
+
+      <!-- Body Preview Paper -->
+      <div class="doc-mockup-body">
+        <div class="doc-paper-view" id="doc-tab-content">
+          <!-- Rendered dynamically by JS -->
+          <div style="text-align:center;padding-top:1.5rem">
+            <h3 style="font-size:14pt;font-weight:bold;margin-bottom:0.25rem;letter-spacing:1px">LAPORAN</h3>
+            <h4 style="font-size:12pt;font-weight:bold;margin-bottom:1.5rem">PRAKTIK KERJA LAPANGAN (PKL)</h4>
+            <div style="font-size:11pt;font-weight:bold;margin-bottom:2rem;color:#2563eb">DI PT. TEKNOLOGI CIPTA INOVASI</div>
+            <div style="width:70px;height:70px;margin:1.5rem auto;background:#e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#64748b">
+              [Logo Sekolah]
+            </div>
+            <div style="margin:2.5rem 0 1.5rem;font-size:10.5pt">
+              <p style="margin-bottom:0.25rem">Disusun Oleh:</p>
+              <p><strong>Ahmad Pratama</strong><br>NIS: 212210452<br>Kompetensi Keahlian: Rekayasa Perangkat Lunak</p>
+            </div>
+            <div style="margin-top:2.5rem;font-size:10.5pt;font-weight:bold">
+              SMK NEGERI 1 INDONESIA<br>2025/2026
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:1rem 1.5rem;background:#0d121f;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <span style="font-size:0.82rem;color:var(--text-muted)">Contoh di atas menggambarkan format dokumen keluaran generator.</span>
+        <div style="display:flex;gap:0.75rem">
+          <a href="contoh-laporan.html" class="btn btn-outline btn-sm"><i data-lucide="file-text"></i> Unduh Sampel PDF</a>
+          <a href="contoh-laporan.html" class="btn btn-primary btn-sm"><i data-lucide="file-code"></i> Unduh Sampel DOCX</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION CARA KERJA -->
+<section class="section" id="how">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Alur Penggunaan</span>
+      <h2 class="section-title">Cara Kerja yang <span class="text-gradient">Sederhana & Jelas</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Empat langkah transparan dari pengalaman nyata kamu hingga laporan siap dicetak.
+      </p>
+    </div>
+
+    <div class="stepper-grid">
+      <div class="stepper-card reveal">
+        <div class="stepper-num">01</div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Isi Data PKL</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Masukkan data sekolah, tempat PKL, jurusan, serta catatan kegiatan yang telah kamu laksanakan.
+        </p>
+      </div>
+
+      <div class="stepper-card reveal">
+        <div class="stepper-num">02</div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.5rem">AI Membantu Menyusun</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          AI mengubah pengalaman dan catatan kegiatanmu menjadi narasi kalimat akademis yang baku dan terstruktur.
+        </p>
+      </div>
+
+      <div class="stepper-card reveal">
+        <div class="stepper-num">03</div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Review & Sunting</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Tinjau preview setiap bab secara langsung di browser. Kamu dapat menyesuaikan data sebelum difinalisasi.
+        </p>
+      </div>
+
+      <div class="stepper-card reveal">
+        <div class="stepper-num">04</div>
+        <h3 style="font-size:1.15rem;margin-bottom:0.5rem">Download & Siap Cetak</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Unduh laporan dalam format yang tersedia pada paketmu: PDF siap cetak atau DOCX Word yang bisa diedit.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="generate.html" class="btn btn-primary btn-lg"><i data-lucide="rocket"></i> Mulai Buat Laporan Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION POSITIONING AI (INTEGRITAS & ETIKA) -->
+<section class="section" style="background:linear-gradient(180deg, var(--bg-base) 0%, rgba(37,99,235,0.06) 50%, var(--bg-base) 100%)">
+  <div class="container">
+    <div style="max-width:820px;margin:0 auto;text-align:center;background:var(--bg-card);border:1px solid var(--border-strong);border-radius:var(--radius-2xl);padding:3rem 2rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-80px;right:-80px;width:180px;height:180px;background:var(--primary);filter:blur(90px);opacity:0.25;pointer-events:none"></div>
+
+      <span class="badge badge-primary" style="margin-bottom:1rem"><i data-lucide="shield-check"></i> Prinsip Integritas Akademis</span>
+      <h2 style="font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:1rem">
+        "Pengalaman PKL tetap berasal dari kamu.<br>
+        <span class="text-gradient">Kami membantu menyusunnya."</span>
+      </h2>
+      <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8;max-width:660px;margin:0 auto 1.5rem">
+        JokiLaporan bukan pembuat cerita fiktif. Kami merancang asisten AI untuk membantu siswa yang kesulitan menyusun kalimat baku, mengatur sistematika bab, dan merapikan format dokumen Word. Fakta kegiatan, tempat PKL, dan pembelajaran tetap bersumber dari pengalaman nyata siswa.
+      </p>
+
+      <div style="display:inline-flex;align-items:center;gap:0.75rem;padding:0.6rem 1.2rem;background:var(--bg-glass);border:1px solid var(--border);border-radius:var(--radius-lg);font-size:0.85rem;color:var(--text-muted)">
+        <i data-lucide="info" style="color:var(--primary-light);width:16px;height:16px"></i>
+        Dokumen keluaran selalu disarankan untuk ditinjau kembali bersama guru pembimbing sekolah.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Fitur Produk</span>
+      <h2 class="section-title">Fitur yang Memudahkan <span class="text-gradient">Penyusunan</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Fokus pada kenyamanan, kerapian format baku, dan transparansi proses.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-purple"><i data-lucide="sparkles"></i></div>
+        <h3 style="margin-bottom:0.75rem">AI-assisted Writing</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Bantu menyusun kalimat latar belakang, profil, dan kesimpulan dari catatan kegiatan mentahmu tanpa keluar dari fakta yang diberikan.
+        </p>
+      </div>
+
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-cyan"><i data-lucide="file-text"></i></div>
+        <h3 style="margin-bottom:0.75rem">PDF & DOCX Lengkap</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Unduh dalam format PDF siap cetak atau DOCX Word yang dapat diedit bebas di Microsoft Word maupun Google Docs sesuai paket.
+        </p>
+      </div>
+
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-pink"><i data-lucide="edit-3"></i></div>
+        <h3 style="margin-bottom:0.75rem">Easy Editing</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Review data di setiap langkah. Bisa sunting kembali data kegiatan maupun foto dokumentasi kapan saja sebelum dokumen difinalisasi.
+        </p>
+      </div>
+
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-amber"><i data-lucide="layers"></i></div>
+        <h3 style="margin-bottom:0.75rem">Template Berdasarkan Jurusan</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Struktur bab dan istilah teknis disesuaikan dengan kurikulum kejuruan SMK seperti RPL, TKJ, DKV, Akuntansi, dan lainnya.
+        </p>
+      </div>
+
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-green"><i data-lucide="smartphone"></i></div>
+        <h3 style="margin-bottom:0.75rem">Mobile Friendly</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Akses lancar dari browser HP. Desain responsif memungkinkan siswa mengisi log kegiatan langsung saat di tempat PKL.
+        </p>
+      </div>
+
+      <div class="card card-hover reveal">
+        <div class="feature-icon feature-icon-indigo"><i data-lucide="shield"></i></div>
+        <h3 style="margin-bottom:0.75rem">Privacy First</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6">
+          Data formulir tersimpan di localStorage browser Anda. Konten teks kegiatan dikirim ke Google Gemini API melalui proxy server kami (HTTPS terenkripsi) hanya saat fitur AI digunakan. Kami tidak menjual data Anda.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE BERDASARKAN JURUSAN -->
+<section class="section" style="background:var(--bg-surface)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Struktur Kejuruan</span>
+      <h2 class="section-title">Template untuk <span class="text-gradient">Berbagai Jurusan</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Kami menyediakan struktur laporan yang disesuaikan dengan bidang kerja masing-masing jurusan.
+      </p>
+    </div>
+
+    <div class="jurusan-grid">
+      <!-- RPL -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Rekayasa Perangkat Lunak (RPL)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup web development, mobile apps, database management, dan QA testing software.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- TKJ -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Teknik Komputer & Jaringan (TKJ)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup instalasi LAN/WiFi, konfigurasi Mikrotik, perakitan PC, CCTV, dan fiber optic.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- DKV -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Desain Komunikasi Visual (DKV)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup desain grafis, ilustrasi, media percetakan, fotografi, dan konten digital.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- AKL -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Akuntansi & Keuangan (AKL)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup pembukuan, rekonsiliasi kas/bank, administrasi pajak, nota transaksi, dan stock opname.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- Kuliner / Tata Boga -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Kuliner / Tata Boga</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup operasional kitchen hotel/resto, bakery & pastry, pengolahan hidangan, dan hygiene sanitasi.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- MPLB -->
+      <div class="jurusan-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-success"><i data-lucide="check"></i> Tersedia</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / MAK</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Manajemen Perkantoran (MPLB)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Mencakup kearsipan persuratan, pelayanan tamu kantor, administrasi rapat, dan korespondensi bisnis.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:0.75rem">
+          <a href="generate.html" style="font-size:0.82rem;color:var(--primary-light);font-weight:600">Gunakan Template Ini →</a>
+        </div>
+      </div>
+
+      <!-- PKWU (Semua Jurusan) -->
+      <div class="jurusan-card" style="border: 1.5px solid rgba(245,158,11,0.4); background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(99,102,241,0.04));">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-warning" style="background:rgba(245,158,11,0.2);color:#fcd34d"><i data-lucide="sparkles"></i> Semua Jurusan</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">SMK / SMA / MA</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Produk Kreatif &amp; Kewirausahaan (PKWU)</h4>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+            Laporan wirausaha kelompok lengkap: profil usaha, analisis SWOT, struktur tim, kalkulasi modal, HPP, BEP, laba/rugi, &amp; lampiran foto.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px solid rgba(245,158,11,0.3);padding-top:0.75rem">
+          <a href="generate-pkwu.html" style="font-size:0.82rem;color:#fcd34d;font-weight:700;display:inline-flex;align-items:center;gap:4px">Buat Laporan PKWU Kelompok →</a>
+        </div>
+      </div>
+
+      <!-- Jurusan Segera Hadir (Honest Disclosure) -->
+      <div class="jurusan-card coming-soon">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-neutral">Segera Hadir</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Tahap Finalisasi</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Teknik Mesin & Fabrikasi</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.5">
+            Pengelasan, mesin bubut, milling, dan fabrikasi manufaktur industri.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px dashed var(--border);padding-top:0.75rem">
+          <span style="font-size:0.78rem;color:var(--text-muted)">Bisa gunakan opsi "Jurusan Lainnya"</span>
+        </div>
+      </div>
+
+      <div class="jurusan-card coming-soon">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-neutral">Segera Hadir</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Tahap Finalisasi</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Teknik Kendaraan Ringan (TKR)</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.5">
+            Perawatan berkala mesin mobil, sistem rem, transmisi, dan kelistrikan otomotif.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px dashed var(--border);padding-top:0.75rem">
+          <span style="font-size:0.78rem;color:var(--text-muted)">Bisa gunakan opsi "Jurusan Lainnya"</span>
+        </div>
+      </div>
+
+      <div class="jurusan-card coming-soon">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-neutral">Segera Hadir</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Tahap Riset</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Farmasi Klinis & Komunitas</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.5">
+            Peracikan resep obat, penataan persediaan apotek, dan pelayanan farmasi.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px dashed var(--border);padding-top:0.75rem">
+          <span style="font-size:0.78rem;color:var(--text-muted)">Bisa gunakan opsi "Jurusan Lainnya"</span>
+        </div>
+      </div>
+
+      <div class="jurusan-card coming-soon">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+            <span class="badge badge-neutral">Segera Hadir</span>
+            <span style="font-size:0.75rem;color:var(--text-muted)">Tahap Riset</span>
+          </div>
+          <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem">Perhotelan (Front Office)</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.5">
+            Pelayanan tamu hotel, reservasi kamar, housekeeping, dan banquet service.
+          </p>
+        </div>
+        <div style="margin-top:1rem;border-top:1px dashed var(--border);padding-top:0.75rem">
+          <span style="font-size:0.78rem;color:var(--text-muted)">Bisa gunakan opsi "Jurusan Lainnya"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING (SOURCE OF TRUTH CONSISTENCY) -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Paket & Biaya</span>
+      <h2 class="section-title">Harga Transparan, <span class="text-gradient">Tanpa Biaya Tersembunyi</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Pilih paket sesuai kebutuhanmu. Seluruh informasi format file dan hak revisi tertera jelas tanpa ada janji palsu.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- BASIC -->
+      <div class="pricing-card reveal">
+        <div>
+          <div style="font-size:2rem;margin-bottom:0.5rem"><i data-lucide="file"></i></div>
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Basic</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Cocok untuk mencoba dan referensi awal</p>
+        </div>
+        <div class="pricing-price">
+          <span class="pricing-amount text-gradient" style="font-size:2.4rem">Gratis</span>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> 1x Dokumen Laporan PKL</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Format PDF (dengan watermark)</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Template standar SMK nasional</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Opsi sponsor reward singkat (15-30 detik)</li>
+          <li><span class="check check-no"><i data-lucide="x"></i></span> <span style="color:var(--text-muted)">Format DOCX Word</span></li>
+          <li><span class="check check-no"><i data-lucide="x"></i></span> <span style="color:var(--text-muted)">Revisi data via sistem</span></li>
+        </ul>
+        <a href="generate.html?plan=basic" class="btn btn-outline btn-full" id="select-basic">Pilih Basic</a>
+      </div>
+
+      <!-- PRO (FEATURED) -->
+      <div class="pricing-card featured reveal">
+        <div class="pricing-popular"><span class="badge badge-success"><i data-lucide="star"></i> Terpopuler</span></div>
+        <div>
+          <div style="font-size:2rem;margin-bottom:0.5rem"><i data-lucide="star"></i></div>
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Pro</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Paling banyak dipilih siswa untuk cetak & edit</p>
+        </div>
+        <div class="pricing-price">
+          <span class="pricing-currency">Rp</span>
+          <span class="pricing-amount text-gradient">30K</span>
+          <span style="font-size:0.8rem;color:var(--text-muted)">/ sekali</span>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> 1x Dokumen Laporan PKL lengkap</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> <strong>Download PDF + DOCX (Word bisa diedit)</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> <strong>Tanpa Watermark & Bebas Iklan</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> <strong>Hingga 5x revisi data laporan</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Template variasi dinamis sesuai jurusan</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Lampiran foto dokumentasi hingga 100 foto</li>
+        </ul>
+        <a href="generate.html?plan=pro" class="btn btn-primary btn-full" id="select-pro">Pilih Pro</a>
+      </div>
+
+      <!-- PREMIUM (AI-ASSISTED) -->
+      <div class="pricing-card reveal" style="border: 2px solid #2563eb; position:relative">
+        <div class="pricing-popular"><span class="badge badge-warning"><i data-lucide="sparkles"></i> AI-Assisted</span></div>
+        <div>
+          <div style="font-size:2rem;margin-bottom:0.5rem;color:#f59e0b"><i data-lucide="crown"></i></div>
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem">Premium (AI-Assisted)</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.25rem">Bantuan AI optimal untuk penyusunan narasi</p>
+        </div>
+        <div class="pricing-price">
+          <span class="pricing-currency">Rp</span>
+          <span class="pricing-amount text-gradient">50K</span>
+          <span style="font-size:0.8rem;color:var(--text-muted)">/ sekali</span>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check check-yes"><i data-lucide="sparkles" style="color:#38bdf8"></i></span> <strong style="color:#38bdf8">Asistensi AI untuk Bab I, IV, & V</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> <strong>Hingga 3x Laporan PKL berbeda</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Download PDF & DOCX (Word tanpa watermark)</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Tanpa Iklan & prioritas pemrosesan</li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> <strong>Hingga 10x revisi data & narasi AI</strong></li>
+          <li><span class="check check-yes"><i data-lucide="check"></i></span> Kegiatan & foto dokumentasi tanpa batas</li>
+        </ul>
+        <a href="generate.html?plan=premium" class="btn btn-outline btn-full" id="select-premium" style="border-color:var(--primary-light);color:var(--primary-light)">Pilih Premium AI</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY STUDENTS CHOOSE US (REPLACING FAKE REVIEWS) -->
+<section class="section" id="why-us" style="background:var(--bg-surface)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Keunggulan</span>
+      <h2 class="section-title">Kenapa Siswa Memilih <span class="text-gradient">JokiLaporan?</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Dibuat untuk mempermudah proses penyusunan laporan PKL secara rapi, cepat, dan tetap menghargai hasil kegiatan siswa.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card reveal">
+        <div style="font-size:1.8rem;color:#38bdf8;margin-bottom:0.75rem"><i data-lucide="align-left"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem">Format Standar Nasional Rapi</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Tidak perlu pusing mengatur margin 4-4-3-3 cm, spasi 1.5, penomoran romawi, atau daftar tabel secara manual. Semuanya otomatis terstruktur.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <div style="font-size:1.8rem;color:#34d399;margin-bottom:0.75rem"><i data-lucide="clock"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem">Menghemat Waktu Penyusunan</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Siswa sering kelelahan setelah berjam-jam bekerja di tempat PKL. Platform ini membantu merangkum kegiatan harian menjadi laporan siap baca tanpa begadang.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <div style="font-size:1.8rem;color:#fbbf24;margin-bottom:0.75rem"><i data-lucide="check-square"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem">Kontrol Penuh & Bisa Diedit</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.6">
+          Kamu memegang kendali penuh. File DOCX yang diunduh dapat disesuaikan kembali sewaktu-waktu sesuai masukan dari guru pembimbing sekolah.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS / CERITA SISWA -->
+<section class="section" id="testimonials" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Pengalaman Siswa</span>
+      <h2 class="section-title">Cerita Nyata dari <span class="text-gradient">Pelajar SMK</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Mereka yang telah sukses menyelesaikan laporan PKL dan PKWU tanpa stres dan siap menghadapi sidang sekolah.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Testi 1 -->
+      <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-surface);border:1px solid var(--border-primary);position:relative">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div style="color:#fbbf24;font-size:0.95rem;letter-spacing:2px">★★★★★</div>
+            <span class="badge badge-primary" style="font-size:0.7rem">Paket Pro</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.65;font-style:italic;margin-bottom:1.5rem">
+            "Waktu itu pulang magang selalu malam dan capek banget, deadline laporan tinggal 4 hari. Pake JokiLaporan terbantu banget di Bab I dan Bab IV. Format margin 4-4-3-3 cm dan daftarnya langsung rapi. Tinggal download Word lalu disesuaikan dikit. Alhamdulillah langsung ACC tanpa banyak revisi!"
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #0284c7, #38bdf8);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.9rem">RA</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary)">Rizky Aditya</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">SMK Negeri 1 Jakarta • TKJ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 2 -->
+      <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-surface);border:1px solid var(--border-primary);position:relative">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div style="color:#fbbf24;font-size:0.95rem;letter-spacing:2px">★★★★★</div>
+            <span class="badge badge-primary" style="font-size:0.7rem">Paket Pro</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.65;font-style:italic;margin-bottom:1.5rem">
+            "Paling suka fitur Live Preview-nya! Bisa lihat langsung tiap halaman A4 sebelum bayar. Kalimatnya nyambung sama kegiatan harian yang aku input, bukan template asal copas internet. Pas sidang guru penguji nanya detail dan aku bisa jawab lancar karena data memang dari aktivitasku sendiri."
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #ec4899, #f43f5e);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.9rem">NP</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary)">Nabila Putri</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">SMKN 2 Bandung • Akuntansi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 3 -->
+      <div class="card reveal" style="display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-surface);border:1.5px solid rgba(245,158,11,0.3);position:relative">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div style="color:#fbbf24;font-size:0.95rem;letter-spacing:2px">★★★★★</div>
+            <span class="badge badge-warning" style="font-size:0.7rem;background:rgba(245,158,11,0.2);color:#fcd34d">Laporan PKWU</span>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.65;font-style:italic;margin-bottom:1.5rem">
+            "Laporan wirausaha kelompok kami selesai dalam waktu sehari. Dari analisis SWOT, struktur organisasi anggota kelompok, sampai perhitungan modal, HPP dan BEP otomatis dihitungin akurat. Guru pembimbing kagum formatnya lengkap dan rapi banget!"
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #f59e0b, #d97706);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.9rem">DP</div>
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;color:var(--text-primary)">Dimas Prayoga &amp; Tim</div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">SMKN 1 Pracimantoro • PKWU</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (STRICTLY CONSISTENT WITH IMPLEMENTATION) -->
+<section class="section" id="faq">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--space-3xl)">
+      <span class="section-tag">Tanya Jawab</span>
+      <h2 class="section-title">Pertanyaan yang <span class="text-gradient">Sering Diajukan</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Jawaban jujur sesuai dengan sistem dan fitur yang sebenarnya tersedia.</p>
+    </div>
+
+    <div style="max-width:740px;margin:0 auto">
+      <div class="faq-item">
+        <div class="faq-question">Apakah saya bisa mencoba secara gratis? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Bisa! Anda dapat menggunakan paket Basic secara gratis melalui dukungan sponsor reward singkat (15-30 detik). Anda bisa mengisi data, melihat live preview, dan mengunduh format PDF dengan watermark versi gratis.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Apakah bisa download format DOCX (Word)? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Format DOCX tersedia pada paket <strong>Pro</strong> dan <strong>Premium</strong>. File DOCX ini dapat dibuka dan diedit secara leluasa di Microsoft Word, Google Docs, atau WPS Office. Paket Basic menyediakan format PDF.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Berapa kali batas revisi yang didapatkan? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Paket Basic tidak menyediakan revisi via sistem. Paket <strong>Pro</strong> mendapatkan hingga <strong>5x revisi</strong> data laporan, dan paket <strong>Premium</strong> mendapatkan hingga <strong>10x revisi</strong> data laporan dan asistensi AI. Anda juga dapat menyunting file DOCX secara bebas di komputer Anda sendiri.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Bagaimana data dan privasi saya diproses? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Data teks dan foto Anda tersimpan di penyimpanan lokal browser Anda. Apabila Anda menggunakan fitur penyusunan AI pada paket Premium, data teks kegiatan dikirimkan melalui proxy server terenkripsi ke Google Gemini API semata-mata untuk penyusunan tata bahasa. Kami tidak menjual data Anda kepada pihak ketiga.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Apakah AI yang membuat seluruh isi laporan saya? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Tidak. Fakta kegiatan, tempat PKL, nama pembimbing, dan tanggal pelaksanaan wajib diisi oleh Anda sendiri. AI hanya bertindak sebagai asisten bahasa untuk merapikan kalimat pembuka (Latar Belakang), perumusan tujuan, dan simpulan agar sesuai dengan standar bahasa laporan akademis.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Apakah laporan ini dijamin pasti langsung diterima guru? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Kami tidak memberikan jaminan mutlak karena setiap sekolah dan guru pembimbing memiliki selera serta format khusus tersendiri. Namun struktur template kami mengikuti panduan umum SMK Indonesia. Dengan tersedianya format DOCX, Anda dapat dengan mudah menyesuaikan bagian kecil jika terdapat koreksi dari guru.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Apakah platform ini bisa digunakan lewat smartphone / HP? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Ya, seluruh antarmuka JokiLaporan responsif dan dapat diakses melalui browser smartphone (Chrome, Safari, dsb.). Anda dapat mengisi log kegiatan harian secara praktis langsung dari HP Anda.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Bagaimana jika saya menemukan kesalahan ketik setelah download? <span class="faq-icon">+</span></div>
+        <div class="faq-answer">Untuk pengguna paket Pro & Premium, Anda dapat memanfaatkan tombol "Edit Kembali Data" di dashboard/halaman hasil (sesuai kuota revisi), atau langsung mengedit teks yang keliru di dalam dokumen DOCX Word yang telah Anda unduh.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;padding:4rem 2rem;background:linear-gradient(135deg,rgba(37,99,235,0.18),rgba(2,132,199,0.12));border:1px solid rgba(56,189,248,0.4);border-radius:var(--radius-xl);position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(37,99,235,0.2) 0%,transparent 70%);pointer-events:none"></div>
+      <div style="position:relative">
+        <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:1rem">Mulai Susun Laporan PKL <span class="text-gradient">Sekarang</span></h2>
+        <p style="color:var(--text-secondary);font-size:1.05rem;max-width:540px;margin:0 auto 2rem">
+          Tidak perlu pusing dengan format Word yang berantakan. Coba generator sekarang dan lihat hasilnya secara gratis.
+        </p>
+        <a href="generate.html" class="btn btn-primary btn-lg" id="cta-final"><i data-lucide="pen-line"></i> Buat Laporan PKL Saya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="navbar-logo" style="margin-bottom:1rem;display:inline-flex">
+          <div class="logo-icon"><i data-lucide="file-text"></i></div>
+          <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
+        </a>
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7">
+          Platform penyusunan laporan PKL berbantuan AI untuk siswa SMK & vokasi Indonesia.<br>
+          <em>"Bantu susun laporan PKL dari pengalamanmu sendiri."</em>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="generate.html">Buat Laporan</a></li>
+          <li><a href="contoh-laporan.html">Contoh Laporan</a></li>
+          <li><a href="#pricing">Paket & Harga</a></li>
+          <li><a href="#features">Fitur Unggulan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Informasi & Hukum</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">Kebijakan Privasi</a></li>
+          <li><a href="terms.html">Syarat & Ketentuan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bantuan & Kontak</h4>
+        <ul>
+          <li><a href="https://wa.me/6287758175436" target="_blank" rel="noopener">WhatsApp Support</a></li>
+          <li><a href="mailto:support@jokilaporan.id">Email: support@jokilaporan.id</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="footer-year">2025</span>&#8211;<span id="footer-year2"></span> JokiLaporan.id — Hak Cipta Dilindungi &bull; Inovasi AI oleh <strong>Neo Restu Yuano</strong></span>
+      <span>Dibuat &amp; Dikembangkan dengan ❤️ oleh <strong style="color:var(--primary-light)">Neo Restu Yuano</strong> untuk kemajuan vokasi Indonesia.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" title="Kembali ke atas">↑</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="log-in"></i> Masuk ke Akun</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="login-email" class="form-input" placeholder="email@contoh.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Masuk</button>
+    </form>
+    <p style="text-align:center;margin-top:1.5rem;color:var(--text-secondary);font-size:0.9rem">
+      Belum punya akun? <button onclick="closeModal('loginModal');openModal('registerModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Daftar sekarang</button>
+    </p>
+    <p style="text-align:center;margin-top:0.75rem;color:var(--text-secondary);font-size:0.85rem">
+      <button onclick="closeModal('loginModal');openModal('forgotPasswordModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Lupa password?</button>
+    </p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="forgotPasswordModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="mail"></i> Reset Password</h3>
+      <button class="modal-close" onclick="closeModal('forgotPasswordModal')">×</button>
+    </div>
+    <p class="auth-help-text">Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru.</p>
+    <form onsubmit="handleForgotPassword(event)">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="forgot-email" class="form-input" placeholder="email@contoh.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Kirim Tautan Reset</button>
+    </form>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="user-plus"></i> Buat Akun Siswa</h3>
+      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    </div>
+    <form onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" id="reg-name" class="form-input" placeholder="Nama lengkap kamu" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="reg-email" class="form-input" placeholder="email@contoh.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="reg-password" class="form-input" placeholder="Min. 6 karakter" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Daftar Gratis</button>
+    </form>
+    <p style="text-align:center;margin-top:1.5rem;color:var(--text-secondary);font-size:0.9rem">
+      Sudah punya akun? <button onclick="closeModal('registerModal');openModal('loginModal')" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:600">Masuk di sini</button>
+    </p>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="scripts/packages.js"></script>
+<script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
+
+<script>
+  // Dynamic Product Preview Tabs
+  const PREVIEW_DATA = {
+    cover: `
+      <div style="text-align:center;padding-top:1rem">
+        <h3 style="font-size:13pt;font-weight:bold;margin-bottom:0.25rem;letter-spacing:1px">LAPORAN</h3>
+        <h4 style="font-size:11.5pt;font-weight:bold;margin-bottom:1.5rem">PELAKSANAAN PRAKTIK KERJA LAPANGAN (PKL)</h4>
+        <div style="font-size:11pt;font-weight:bold;margin-bottom:2rem;color:#1d4ed8">DI PT. TEKNOLOGI CIPTA INOVASI</div>
+        <div style="width:70px;height:70px;margin:1.5rem auto;background:#f1f5f9;border:1px dashed #cbd5e1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#64748b">
+          [Logo Sekolah]
+        </div>
+        <div style="margin:2.5rem 0 1.5rem;font-size:10pt">
+          <p style="margin-bottom:0.25rem">Disusun Oleh:</p>
+          <p><strong>Ahmad Pratama</strong><br>NIS: 212210452<br>Kompetensi Keahlian: Rekayasa Perangkat Lunak</p>
+        </div>
+        <div style="margin-top:2.5rem;font-size:10.5pt;font-weight:bold">
+          SMK NEGERI 1 INDONESIA<br>2025/2026
+        </div>
+      </div>
+    `,
+    pengantar: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1.5rem">KATA PENGANTAR</h4>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Puji syukur kehadirat Tuhan Yang Maha Esa atas segala limpahan rahmat dan karunia-Nya, sehingga penulis dapat menyelesaikan kegiatan Praktik Kerja Lapangan (PKL) di PT. Teknologi Cipta Inovasi serta menyusun laporan ini dengan baik dan tepat pada waktunya.
+        </p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Laporan ini disusun sebagai salah satu syarat kelulusan dan pemenuhan kurikulum kejuruan pada Sekolah Menengah Kejuruan (SMK). Penulis menyampaikan terima kasih yang sebesar-besarnya kepada Kepala Sekolah, Guru Pembimbing, serta segenap pimpinan dan staf PT. Teknologi Cipta Inovasi atas bimbingan dan kesempatan berharga yang diberikan.
+        </p>
+        <p style="text-align:right;margin-top:2rem">
+          Bandung, September 2025<br><br><br><strong>Penulis</strong>
+        </p>
+      </div>
+    `,
+    bab1: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB I<br>PENDAHULUAN</h4>
+        <p><strong>1.1 Latar Belakang</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Sekolah Menengah Kejuruan (SMK) merupakan lembaga pendidikan yang berorientasi pada kesiapan kerja peserta didik. Pelaksanaan Praktik Kerja Lapangan (PKL) bertujuan menjembatani kompetensi teoritis di bangku sekolah dengan kebutuhan riil dunia usaha dan dunia industri (DU/DI).
+        </p>
+        <p><strong>1.2 Tujuan PKL</strong></p>
+        <ol style="margin-left:2.5rem;margin-bottom:1rem">
+          <li>Menerapkan keilmuan dan keterampilan praktis kejuruan di lingkungan industri nyata.</li>
+          <li>Menumbuhkan etos kerja, disiplin, tanggung jawab, dan kemampuan komunikasi profesional.</li>
+          <li>Mengenal alur kerja dan standar mutu yang diterapkan di dunia kerja komersial.</li>
+        </ol>
+      </div>
+    `,
+    bab2: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB II<br>PROFIL PERUSAHAAN</h4>
+        <p><strong>2.1 Sejarah dan Perkembangan Perusahaan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          PT. Teknologi Cipta Inovasi didirikan pada tahun 2018 sebagai perusahaan yang bergerak dalam solusi perangkat lunak dan transformasi digital bagi UMKM dan korporasi di Indonesia.
+        </p>
+        <p><strong>2.2 Visi dan Misi</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:0.5rem">
+          <strong>Visi:</strong> Menjadi penyedia solusi digital terkemuka yang memberdayakan industri nasional secara berkelanjutan.
+        </p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          <strong>Misi:</strong> Menghadirkan produk perangkat lunak berkualitas tinggi, mengedepankan keamanan informasi, dan membina talenta muda teknologi.
+        </p>
+      </div>
+    `,
+    bab3: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB III<br>PELAKSANAAN KEGIATAN PKL</h4>
+        <p><strong>3.1 Lingkup Pekerjaan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Selama periode 3 bulan pelaksanaan PKL, praktikan ditempatkan pada divisi Software Engineering dan terlibat aktif dalam beberapa kegiatan kunci, di antaranya perancangan antarmuka pengguna, penulisan kode komponen web, serta perbaikan bug sistem.
+        </p>
+        <p><strong>3.2 Kendala yang Dihadapi dan Solusi</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          Tantangan utama yang dihadapi meliputi penyesuaian terhadap arsitektur kode modern. Masalah tersebut berhasil diatasi melalui asistensi intensif dari pembimbing industri dan studi dokumentasi teknis mandiri.
+        </p>
+      </div>
+    `,
+    bab4: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB IV<br>PEMBAHASAN</h4>
+        <p><strong>4.1 Keterkaitan Kegiatan PKL dengan Kompetensi Keahlian</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Selama pelaksanaan PKL di PT. Teknologi Cipta Inovasi, kegiatan yang dilaksanakan memiliki keterkaitan erat dengan mata pelajaran kejuruan Rekayasa Perangkat Lunak, khususnya Pemodelan Perangkat Lunak, Pemrograman Web dan Perangkat Bergerak, serta Basis Data.
+        </p>
+        <p><strong>4.2 Penerapan Teori di Dunia Industri</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Konsep clean code, version control (Git), dan dokumentasi API yang dipelajari di sekolah berhasil diterapkan dalam pengerjaan modul sistem inventaris. Penerapan standar industri membantu mempercepat proses pengujian dan integrasi modul antarmuka.
+        </p>
+        <p><strong>4.3 Analisis Sinkronisasi Industri</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          Pengalaman lapangan menunjukkan bahwa industri membutuhkan kecepatan adaptasi terhadap framework modern dan kemampuan kolaborasi tim, selain penguasaan sintaks pemrograman dasar.
+        </p>
+      </div>
+    `,
+    bab5: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">BAB V<br>PENUTUP</h4>
+        <p><strong>5.1 Kesimpulan</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify;margin-bottom:1rem">
+          Pelaksanaan Praktik Kerja Lapangan memberikan pengalaman nyata yang sangat bernilai. Praktikan tidak hanya mengasah keterampilan teknis pemrograman, namun juga memahami pentingnya kerja sama tim, ketepatan tenggat waktu, dan adaptabilitas di lingkungan profesional.
+        </p>
+        <p><strong>5.2 Saran</strong></p>
+        <p style="text-indent:1.5rem;text-align:justify">
+          Kepada pihak sekolah, disarankan untuk terus memperbarui silabus kejuruan agar sejalan dengan perkembangan teknologi mutakhir di industri. Kepada adik kelas, persiapkan penguasaan dasar keilmuan secara matang sebelum memasuki masa PKL.
+        </p>
+      </div>
+    `,
+    lampiran: `
+      <div>
+        <h4 style="text-align:center;font-size:12pt;font-weight:bold;margin-bottom:1rem">LAMPIRAN DOKUMENTASI KEGIATAN</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+          <div style="border:1px solid #e2e8f0;padding:0.75rem;text-align:center;background:#f8fafc;border-radius:4px">
+            <div style="aspect-ratio:4/3;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.8rem">
+              [Foto Sesi Briefing Proyek]
+            </div>
+            <div style="font-size:8.5pt;margin-top:0.4rem">Gambar 1. Sesi koordinasi mingguan tim pengembang</div>
+          </div>
+          <div style="border:1px solid #e2e8f0;padding:0.75rem;text-align:center;background:#f8fafc;border-radius:4px">
+            <div style="aspect-ratio:4/3;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.8rem">
+              [Foto Pengujian Modul Sistem]
+            </div>
+            <div style="font-size:8.5pt;margin-top:0.4rem">Gambar 2. Proses pengujian fungsi fitur antarmuka</div>
+          </div>
+        </div>
+      </div>
+    `
+  };
+
+  function switchDocTab(tabKey, btn) {
+    document.querySelectorAll('.doc-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const container = document.getElementById('doc-tab-content');
+    if (container && PREVIEW_DATA[tabKey]) {
+      container.innerHTML = PREVIEW_DATA[tabKey];
+    }
+  }
+
+  // Interactive Mini Generator logic
+  function generateMiniPreview() {
+    const nama = document.getElementById('mg-nama')?.value.trim() || 'Ahmad Rizki';
+    const sekolah = document.getElementById('mg-sekolah')?.value.trim() || 'SMK Negeri 1 Bandung';
+    const jurusan = document.getElementById('mg-jurusan')?.value || 'Rekayasa Perangkat Lunak (RPL)';
+    const pt = document.getElementById('mg-pt')?.value.trim() || 'PT. Inovasi Digital Nusantara';
+    const kegiatan = document.getElementById('mg-kegiatan')?.value.trim() || 'Membantu tugas operasional dan teknis kejuruan.';
+
+    const latarEl = document.getElementById('mg-out-latar');
+    const tujuanEl = document.getElementById('mg-out-tujuan');
+
+    if (latarEl && tujuanEl) {
+      latarEl.innerHTML = `Praktik Kerja Lapangan (PKL) merupakan wahana strategis bagi siswa <strong>${sekolah}</strong>, khususnya kompetensi keahlian <strong>${jurusan}</strong>. Selama menjalankan kegiatan di <strong>${pt}</strong>, siswa atas nama <strong>${nama}</strong> secara nyata mempraktikkan keterampilan melalui serangkaian tugas utama seperti: <em>${kegiatan}</em>. Hal ini selaras dengan tujuan penguatan kompetensi vokasi kejuruan.`;
+
+      tujuanEl.innerHTML = `Tujuan utama dari penulisan laporan ini adalah mendokumentasikan pencapaian kompetensi siswa di <strong>${pt}</strong>, menganalisis keselarasan materi sekolah dengan tuntutan industri, serta melatih kemampuan pelaporan ilmiah secara sistematis.`;
+
+      APP.notify('Preview Bab I berhasil dirangkai!', 'success');
+    }
+  }
+
+  function copyMiniPreview() {
+    const el = document.getElementById('mini-preview-output');
+    if (el) {
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        APP.notify('Teks preview berhasil disalin ke clipboard!', 'success');
+      }).catch(() => {
+        APP.notify('Gagal menyalin teks.', 'error');
+      });
+    }
+  }
+
+  function continueToFullGenerator() {
+    const nama = document.getElementById('mg-nama')?.value.trim() || '';
+    const sekolah = document.getElementById('mg-sekolah')?.value.trim() || '';
+    const jurusan = document.getElementById('mg-jurusan')?.value || '';
+    const pt = document.getElementById('mg-pt')?.value.trim() || '';
+    const kegiatan = document.getElementById('mg-kegiatan')?.value.trim() || '';
+
+    // Save initial draft
+    const draftData = {
+      namaSiswa: nama,
+      sekolah: sekolah,
+      jurusan: jurusan,
+      namaPerusahaan: pt,
+      bidangUsaha: jurusan,
+      activities: kegiatan ? [{
+        title: 'Kegiatan Inti PKL',
+        date: new Date().toISOString().split('T')[0],
+        desc: kegiatan
+      }] : []
+    };
+
+    APP.storage.set('joki_wizard_autosave', { ...draftData, currentStep: 2, savedAt: new Date().toISOString() });
+    APP.notify('Menyiapkan formulir lengkap...', 'info');
+    setTimeout(() => {
+      window.location.href = 'generate.html';
+    }, 600);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  });
+</script>
+
+</body>
+</html>
+

@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Klaim Reward — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="styles/main.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
 </head>
 <body style="background:var(--bg-default)">
 
@@ -63,12 +69,18 @@
       </div>
       
       <button id="btn-claim" class="btn btn-primary btn-lg btn-full" disabled style="opacity:0.5">Membuka Dokumen...</button>
+      <div style="margin-top:1rem">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm" style="color:var(--text-secondary)">
+          <i data-lucide="arrow-left" style="width:14px;height:14px;margin-right:4px"></i> Kembali ke Dashboard
+        </a>
+      </div>
     </div>
   </div>
   
 </div>
 
 <script src="scripts/app.js"></script>
+<script src="scripts/pwa.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
@@ -169,3 +181,4 @@ function finishReward(orderId) {
 </script>
 </body>
 </html>
+

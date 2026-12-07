@@ -1,274 +1,1107 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard Siswa — JokiLaporan.id</title>
-  <link rel="stylesheet" href="styles/main.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta name="description"
+    content="Kelola laporan PKL, pantau status verifikasi transfer, unduh file DOCX/PDF, dan ajukan revisi.">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    /* Order Status Cards */
+    .order-status-card {
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-fast);
+      margin-bottom: 1rem;
+    }
+
+    .order-status-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-card-pending {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(217, 119, 6, 0.03) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .status-card-paid {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(16, 185, 129, 0.03) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-card-rejected {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(220, 38, 38, 0.03) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      animation: pulseAnim 1.6s infinite;
+      margin-right: 6px;
+    }
+
+    @keyframes pulseAnim {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+      }
+    }
+
+    .quick-stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .revision-box {
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ─── Light Theme Overrides (Matching Main Theme) ─── */
+    :root {
+      --ui-bg: #f8fafc;
+      --ui-card: #ffffff;
+      --ui-border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --primary-light: #2563eb;
+      --border-primary: #e2e8f0;
+      --border: #e2e8f0;
+      --bg-card: #ffffff;
+      --bg-glass: #eff6ff;
+    }
+
+    html, body {
+      background-color: #f8fafc !important;
+      color: #334155 !important;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .navbar-links a {
+      color: #475569 !important;
+    }
+
+    .navbar-links a:hover {
+      color: #2563eb !important;
+      background: #eff6ff !important;
+    }
+
+    .nav-mobile-toggle {
+      color: #0f172a !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    .navbar-links.mobile-open {
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .nav-profile-trigger {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    .nav-profile-menu {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    .nav-profile-name {
+      color: #0f172a !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .nav-profile-logout {
+      color: #334155 !important;
+    }
+
+    .nav-profile-logout:hover {
+      background: #f8fafc !important;
+    }
+
+    .page-header {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      padding: 5.5rem 0 2rem !important;
+    }
+
+    .page-header h1, h1, h2, h3, h4 {
+      color: #0f172a !important;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+
+    .card {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+      color: #334155 !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    }
+
+    .btn-outline {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+      color: #0f172a !important;
+    }
+
+    .btn-ghost {
+      color: #334155 !important;
+      background: #f1f5f9 !important;
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    .badge-neutral {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    .badge-primary {
+      background: #eff6ff !important;
+      color: #2563eb !important;
+      border: 1px solid #bfdbfe !important;
+    }
+
+    .usage-bar {
+      background: #e2e8f0 !important;
+    }
+
+    .revision-box {
+      background: #eff6ff !important;
+      border: 1px dashed #93c5fd !important;
+      color: #1e293b !important;
+    }
+
+    #revisions-card > div[style*="background:rgba(255,255,255,0.03)"] {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    .brand-group-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    .brand-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* ─── Dashboard Colored Panels ─── */
+    #payment-orders-card {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      border-color: #3b82f6 !important;
+      color: #ffffff !important;
+    }
+    #payment-orders-card > div:first-child h2,
+    #payment-orders-card > div:first-child h2 i {
+      color: #ffffff !important;
+    }
+    #payment-orders-card > div:first-child p {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+    #payment-orders-card #order-count-badge {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+    }
+    #payment-orders-list > div {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-radius: 14px !important;
+    }
+    #payment-orders-list h3,
+    #payment-orders-list h4,
+    #payment-orders-list strong {
+      color: #0f172a !important;
+    }
+    #payment-orders-list p {
+      color: #475569 !important;
+    }
+
+    .panel-draft {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+      border-color: #fde047 !important;
+      color: #0f172a !important;
+    }
+    .panel-draft > div:first-child h2 {
+      color: #0f172a !important;
+    }
+    .panel-draft > div:first-child h2 i {
+      color: #854d0e !important;
+    }
+    #draft-container > div {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-radius: 14px !important;
+    }
+    #draft-container h3,
+    #draft-container h4,
+    #draft-container strong {
+      color: #0f172a !important;
+    }
+
+    .panel-history {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+    }
+    .panel-history > h2,
+    .panel-history > h2 i {
+      color: #ffffff !important;
+    }
+    #history-container > div {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-radius: 14px !important;
+    }
+    #history-container h3,
+    #history-container h4,
+    #history-container strong {
+      color: #0f172a !important;
+    }
+
+    .panel-plan {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    #revisions-card {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+      border-color: #93c5fd !important;
+      color: #ffffff !important;
+    }
+    #revisions-card h3,
+    #revisions-card h3 i {
+      color: #ffffff !important;
+    }
+    #revisions-card > p {
+      color: rgba(255, 255, 255, 0.94) !important;
+    }
+    #revisions-card > div[style*="border-radius"] {
+      background: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+    #revisions-card #revision-count-display {
+      color: #2563eb !important;
+    }
+    #revisions-card #wa-revision-btn {
+      background: #ffffff !important;
+      color: #1d4ed8 !important;
+      border-color: #ffffff !important;
+      font-weight: 700 !important;
+    }
+
+    .panel-support {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-left: 4px solid #25d366 !important;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="container">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo">
-        <div class="logo-icon"><i data-lucide="file-text"></i></div>
-        <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
-      </a>
-      <ul class="navbar-links">
-        <li><a href="dashboard.html" style="color:var(--text-primary);background:var(--bg-glass)">Dashboard</a></li>
-        <li><a href="generate.html">Buat Laporan</a></li>
-      </ul>
-      <div class="navbar-actions"></div>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="/index.html" class="brand-group-nav">
+          <div class="brand-icon-box">
+            <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+          </div>
+          <div class="brand-text-col">
+            <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+            <span class="brand-tagline">Laporan Jadi Lebih Mudah</span>
+          </div>
+        </a>
+        <ul class="navbar-links">
+          <li><a href="/index.html">Beranda</a></li>
+          <li><a href="/admin/index.html">Panel Admin</a></li>
+          <li><a href="/generate.html">Buat Laporan</a></li>
+          <li><a href="/contoh-laporan.html">Contoh Laporan</a></li>
+        </ul>
+        <div class="navbar-actions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header" style="padding: 6rem 0 2rem;text-align:left">
+    <div class="container">
+      <div class="dashboard-welcome-row"
+        style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div class="dashboard-welcome-copy" style="min-width:0;flex:1">
+          <h1 style="font-size:clamp(1.4rem,4vw,2rem);font-weight:800;margin-bottom:0.25rem;word-break:break-word">
+            Selamat datang, <span class="text-gradient" id="user-name">Siswa</span> 👋
+          </h1>
+          <p style="color:var(--text-secondary);font-size:0.9rem">
+            Pantau status verifikasi pembayaran, unduh naskah laporan, dan kelola revisi kamu di sini.
+          </p>
+        </div>
+        <div class="dashboard-welcome-actions" style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="refreshDashboard(true)">
+            <i data-lucide="refresh-cw" id="refresh-icon"></i> Cek Status Terkini
+          </button>
+          <a href="/generate.html" class="btn btn-primary btn-sm">
+            <i data-lucide="plus"></i> Buat Laporan PKL
+          </a>
+          <a href="/generate-pkwu.html" class="btn btn-sm"
+            style="background:#f59e0b;color:#000;font-weight:700;display:inline-flex;align-items:center;gap:0.35rem">
+            <i data-lucide="shopping-bag" style="width:14px;height:14px"></i> Buat Laporan PKWU
+          </a>
+        </div>
+      </div>
     </div>
   </div>
-</nav>
 
-<!-- HEADER -->
-<div class="page-header" style="padding: 6rem 0 2rem;text-align:left">
-  <div class="container">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
-      <div>
-        <h1 style="font-size:2rem;font-weight:800;margin-bottom:0.25rem">Selamat datang, <span class="text-gradient" id="user-name">Siswa</span> 👋</h1>
-        <p style="color:var(--text-secondary)">Kelola laporan PKL dan lihat status langgananmu di sini.</p>
-      </div>
-      <div>
-        <a href="generate.html" class="btn btn-primary"><i data-lucide="plus"></i> Buat Laporan Baru</a>
-      </div>
-    </div>
-  </div>
-</div>
+  <div class="container" style="padding-bottom:4rem">
+    <div class="grid-3" style="margin-top:1.5rem;align-items:start">
 
-<div class="container" style="padding-bottom:4rem">
-  <div class="grid-3" style="margin-top:2rem;align-items:start">
-    
-    <!-- MAIN COLUMN -->
-    <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 1.5rem;">
-      
-      <!-- Laporan Aktif / Draft -->
-      <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-          <h2 style="font-size:1.1rem;display:flex;align-items:center;gap:0.5rem"><i data-lucide="clock" style="color:var(--warning)"></i> Laporan Belum Selesai (Draft)</h2>
-        </div>
-        <div id="draft-container">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-      
-      <!-- Riwayat Laporan -->
-      <div class="card">
-        <h2 style="font-size:1.1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem"><i data-lucide="check-circle-2" style="color:var(--success)"></i> Riwayat Laporan Selesai</h2>
-        <div id="history-container">
-          <div class="empty-state">
-            <div class="empty-state-icon"><i data-lucide="file-text"></i></div>
-            <div class="empty-state-title">Belum ada laporan selesai</div>
-            <div class="empty-state-desc">Buat laporan pertamamu sekarang!</div>
-            <a href="generate.html" class="btn btn-outline" style="margin-top:1rem">Mulai Buat Laporan</a>
+      <!-- MAIN COLUMN -->
+      <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 1.5rem;">
+
+        <!-- 1. STATUS PESANAN & VERIFIKASI (HIGH IMPACT PRIORITY) -->
+        <div class="card" id="payment-orders-card">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.5rem">
+            <div>
+              <h2 style="font-size:1.15rem;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+                <i data-lucide="credit-card" style="color:var(--primary-light)"></i> Status Pesanan & Pembayaran
+              </h2>
+              <p style="font-size:0.82rem;color:var(--text-muted)">
+                Verifikasi transfer manual oleh admin (estimasi ≤ 15 menit)
+              </p>
+            </div>
+            <span class="badge badge-neutral" id="order-count-badge" style="font-size:0.75rem">0 Pesanan</span>
+          </div>
+
+          <div id="payment-orders-list">
+            <!-- Rendered by JS -->
           </div>
         </div>
-      </div>
 
-    </div>
-    
-    <!-- SIDEBAR -->
-    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-      
-      <!-- Plan Info -->
-      <div class="card" style="background:linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.05));border-color:var(--primary-light)">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-          <h3 style="font-size:1rem">Status Langganan</h3>
-          <span class="badge badge-primary" id="plan-badge">Gratis</span>
-        </div>
-        
-        <div style="margin-bottom:1.5rem">
-          <div class="usage-bar-wrap">
-            <span style="min-width:70px">Laporan</span>
-            <div class="usage-bar"><div class="usage-bar-fill" id="usage-report" style="width:0%"></div></div>
-            <span id="usage-report-text">0/1</span>
+        <!-- 2. Laporan Aktif / Draft -->
+        <div class="card panel-draft">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+            <h2 style="font-size:1.1rem;display:flex;align-items:center;gap:0.5rem">
+              <i data-lucide="clock" style="color:var(--warning)"></i> Draft Laporan Belum Selesai
+            </h2>
           </div>
-          <div class="usage-bar-wrap" style="margin-top:0.75rem">
-            <span style="min-width:70px">Kegiatan</span>
-            <div class="usage-bar"><div class="usage-bar-fill" id="usage-act" style="width:0%"></div></div>
-            <span id="usage-act-text">0/10</span>
+          <div id="draft-container">
+            <!-- Rendered by JS -->
           </div>
         </div>
-        
-        <a href="index.html#pricing" class="btn btn-primary btn-full"><i data-lucide="arrow-up-circle"></i> Upgrade Paket</a>
-      </div>
-      
-      <!-- Reward Tokens -->
-      <div class="card" id="reward-card" style="display:none">
-        <h3 style="font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
-          <i data-lucide="gift" style="color:var(--warning)"></i> Reward Aktif
-        </h3>
-        <div id="reward-list"></div>
-      </div>
-      
-    </div>
-  </div>
-</div>
 
-<script src="scripts/app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const user = APP.getUser();
-  if (!user) {
-    window.location.href = 'index.html';
-    return;
-  }
-  
-  APP.setupNavbar();
-  
-  // Set greeting
-  const nameEl = document.getElementById('user-name');
-  if (nameEl) nameEl.textContent = user.name.split(' ')[0];
-  
-  loadDraft();
-  loadHistory();
-  loadPlanInfo(user);
-  loadRewards();
-  
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-});
-
-function loadDraft() {
-  const container = document.getElementById('draft-container');
-  const draftData = APP.storage.get('joki_wizard_autosave');
-  
-  if (!draftData || Object.keys(draftData).length === 0) {
-    container.innerHTML = `
-      <div style="text-align:center;padding:2rem 1rem;color:var(--text-muted);border:1px dashed var(--border);border-radius:var(--radius-lg)">
-        <p style="margin-bottom:0.5rem">Tidak ada draft tersimpan.</p>
-      </div>`;
-    return;
-  }
-  
-  const stepLabel = draftData.currentStep ? `Berhenti di Step ${draftData.currentStep}` : 'Draft';
-  const savedAt = draftData.savedAt ? APP.formatDate(draftData.savedAt) : 'Belum lama ini';
-  const title = draftData.namaPerusahaan || 'Laporan PKL Baru';
-  const pct = Math.round(((draftData.currentStep || 1) / 9) * 100);
-  
-  container.innerHTML = `
-    <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;transition:all var(--transition-fast)" class="card-hover">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
-        <div>
-          <h3 style="font-size:1.1rem;margin-bottom:0.25rem">${title}</h3>
-          <div style="font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:1rem">
-            <span style="display:flex;align-items:center;gap:0.3rem"><i data-lucide="clock" style="width:14px;height:14px"></i> Tersimpan: ${savedAt}</span>
-            <span class="badge badge-warning">${stepLabel}</span>
+        <!-- 3. Riwayat Laporan Selesai -->
+        <div class="card panel-history">
+          <h2 style="font-size:1.1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem">
+            <i data-lucide="check-circle-2" style="color:var(--success)"></i> Riwayat & File Laporan
+          </h2>
+          <div id="history-container">
+            <!-- Rendered by JS -->
           </div>
         </div>
-        <div style="display:flex;gap:0.5rem">
-          <button class="btn btn-outline btn-sm" onclick="APP.storage.remove('joki_wizard_autosave');loadDraft()"><i data-lucide="trash-2"></i> Hapus</button>
-          <a href="generate.html" class="btn btn-primary btn-sm"><i data-lucide="play"></i> Lanjutkan</a>
-        </div>
-      </div>
-      
-      <div style="display:flex;align-items:center;gap:0.75rem">
-        <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden">
-          <div style="width:${pct}%;height:100%;background:var(--grad-primary);border-radius:3px"></div>
-        </div>
-        <span style="font-size:0.75rem;font-weight:700;color:var(--primary-light)">${pct}%</span>
-      </div>
-    </div>
-  `;
-}
 
-function loadHistory() {
-  const container = document.getElementById('history-container');
-  const orders = APP.getOrders();
-  
-  if (orders.length === 0) return; // Keep empty state
-  
-  let html = '<div style="display:flex;flex-direction:column;gap:1rem">';
-  orders.forEach(order => {
-    const data = order.formData || {};
-    const title = data.namaPerusahaan || 'Laporan PKL';
-    const school = data.sekolah || '-';
-    
-    html += `
-      <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem" class="card-hover">
-        <div style="display:flex;align-items:center;gap:1rem">
-          <div style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--bg-glass);display:flex;align-items:center;justify-content:center;color:var(--success)">
-            <i data-lucide="check-circle-2"></i>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+        <!-- Plan Info -->
+        <div class="card panel-plan">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <h3 style="font-size:1rem">Status Langganan</h3>
+            <span class="badge badge-primary" id="plan-badge">Gratis</span>
           </div>
-          <div>
-            <h3 style="font-size:1rem;margin-bottom:0.2rem">${title}</h3>
-            <div style="font-size:0.8rem;color:var(--text-muted)">
-              ${school} • ${APP.formatDateShort(order.createdAt)} • <span class="badge badge-neutral" style="font-size:0.65rem">${order.planName}</span>
+
+          <div style="margin-bottom:1.25rem">
+            <div class="usage-bar-wrap">
+              <span style="min-width:70px">Laporan</span>
+              <div class="usage-bar">
+                <div class="usage-bar-fill" id="usage-report" style="width:0%"></div>
+              </div>
+              <span id="usage-report-text">0/1</span>
+            </div>
+            <div class="usage-bar-wrap" style="margin-top:0.75rem">
+              <span style="min-width:70px">Kegiatan</span>
+              <div class="usage-bar">
+                <div class="usage-bar-fill" id="usage-act" style="width:0%"></div>
+              </div>
+              <span id="usage-act-text">0/10</span>
             </div>
           </div>
+
+          <div id="plan-features-summary"
+            style="margin-bottom:1.25rem;font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.4rem">
+            <!-- Populated by JS -->
+          </div>
+
+          <a href="/index.html#pricing" class="btn btn-primary btn-full"><i data-lucide="arrow-up-circle"></i> Upgrade
+            Paket</a>
         </div>
-        <div>
-          <a href="result.html?id=${order.id}" class="btn btn-outline btn-sm"><i data-lucide="download"></i> Download</a>
+
+        <!-- Revision Counter Card -->
+        <div class="card" id="revisions-card">
+          <h3 style="font-size:1rem;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem">
+            <i data-lucide="refresh-cw" style="color:var(--primary-light)"></i> Kuota Revisi Kamu
+          </h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.5;margin-bottom:1rem">
+            Siswa dengan paket Pro & Premium mendapatkan jaminan revisi jika ada koreksi dari guru pembimbing.
+          </p>
+          <div
+            style="background:rgba(255,255,255,0.03);border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:1rem;text-align:center">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--primary-light)" id="revision-count-display">0</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">Sisa Kesempatan Revisi</div>
+          </div>
+          <a id="wa-revision-btn"
+            href="https://wa.me/6287758175436?text=Halo+Admin+JokiLaporan,+saya+ingin+mengajukan+revisi+laporan+PKL."
+            target="_blank" rel="noopener" class="btn btn-outline btn-full btn-sm" style="margin-top:1rem">
+            <i data-lucide="message-circle"></i> Ajukan Revisi via WA
+          </a>
+        </div>
+
+        <!-- Reward Tokens -->
+        <div class="card" id="reward-card" style="display:none">
+          <h3 style="font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem">
+            <i data-lucide="gift" style="color:var(--warning)"></i> Reward Aktif
+          </h3>
+          <div id="reward-list"></div>
+        </div>
+
+        <!-- Quick WA Support Card -->
+        <div class="card panel-support" style="border-left: 4px solid #25d366">
+          <h3 style="font-size:0.95rem;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem">
+            <i data-lucide="help-circle" style="color:#25d366"></i> Butuh Bantuan Cepat?
+          </h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.5;margin-bottom:0.75rem">
+            Hubungi admin kami untuk konfirmasi pembayaran darurat atau konsultasi format laporan sekolahmu.
+          </p>
+          <a href="https://wa.me/6287758175436" target="_blank" rel="noopener" class="btn btn-sm"
+            style="background:#25d366;color:white;border:none;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:0.4rem">
+            <i data-lucide="message-circle"></i> Chat Admin (087758175436)
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/packages.js"></script>
+  <script src="/scripts/app.js"></script>
+  <script>
+    const WA_ADMIN = '6287758175436';
+    const PAY_KEY = 'joki_payment_orders';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let user = APP.getUser();
+      if (!user) {
+        window.location.href = '/index.html';
+        return;
+      }
+
+      APP.setupNavbar();
+
+      // Sync user with database
+      user = syncUserWithDb(user);
+
+      // Set greeting
+      const nameEl = document.getElementById('user-name');
+      if (nameEl) nameEl.textContent = (user.name || 'Siswa').split(' ')[0];
+
+      loadPaymentOrders(user);
+      loadDraft();
+      loadHistory(user);
+      loadPlanInfo(user);
+      loadRewards();
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    // ─── Sync user state from joki_users and confirmed orders ──────────────────────
+    function syncUserWithDb(currentUser) {
+      const users = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+      const dbUser = users.find(u => u.id === currentUser.id);
+
+      // Also check if any order in joki_payment_orders for this user is marked paid
+      const payOrders = APP.storage.get(PAY_KEY) || [];
+      const paidOrder = payOrders.find(o =>
+        (o.id === currentUser.pendingOrderId || o.clientName === currentUser.name) && o.status === 'paid'
+      );
+
+      let updated = { ...currentUser };
+      if (dbUser) {
+        updated.plan = dbUser.plan || updated.plan;
+        updated.revisions = dbUser.revisions !== undefined ? dbUser.revisions : updated.revisions;
+      }
+      if (paidOrder) {
+        updated.plan = paidOrder.plan || updated.plan;
+        if (updated.revisions === undefined || updated.revisions === 0) {
+          updated.revisions = paidOrder.plan === 'pro' ? 5 : paidOrder.plan === 'premium' ? 10 : 0;
+        }
+      }
+
+      if (JSON.stringify(updated) !== JSON.stringify(currentUser)) {
+        APP.storage.set(APP.KEYS?.currentUser || 'joki_current_user', updated);
+      }
+      return updated;
+    }
+
+    // ─── Refresh button ─────────────────────────────────────────────────────────
+    function refreshDashboard(showToast = false) {
+      const icon = document.getElementById('refresh-icon');
+      if (icon) icon.classList.add('spin');
+
+      const user = syncUserWithDb(APP.getUser() || {});
+      loadPaymentOrders(user);
+      loadDraft();
+      loadHistory(user);
+      loadPlanInfo(user);
+      loadRewards();
+
+      setTimeout(() => {
+        if (icon) icon.classList.remove('spin');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        if (showToast) APP.notify('Status pesanan berhasil diperbarui!', 'success');
+      }, 400);
+    }
+
+    // ─── 1. Load Payment Orders & Verification Status ────────────────────────────
+    function loadPaymentOrders(user) {
+      const container = document.getElementById('payment-orders-list');
+      const countBadge = document.getElementById('order-count-badge');
+      if (!container) return;
+
+      const payOrders = APP.storage.get(PAY_KEY) || [];
+      const clientOrders = APP.getOrders() || [];
+      const clientOrderIds = new Set(clientOrders.map(o => o.id));
+
+      // Filter orders relevant to this student
+      // Check if matches order ID in clientOrders, or user pendingOrderId, or user name
+      const userOrders = payOrders.filter(o =>
+        clientOrderIds.has(o.id) ||
+        o.id === user.pendingOrderId ||
+        (o.clientName && o.clientName.toLowerCase() === (user.name || '').toLowerCase())
+      );
+
+      if (countBadge) {
+        countBadge.textContent = `${userOrders.length} Pesanan`;
+      }
+
+      if (userOrders.length === 0) {
+        container.innerHTML = `
+      <div style="text-align:center;padding:2rem 1rem;color:var(--text-muted);border:1px dashed var(--border-primary);border-radius:var(--radius-xl)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🛒</div>
+        <p style="font-weight:600;color:var(--text-secondary);margin-bottom:0.25rem">Belum ada pesanan aktif</p>
+        <p style="font-size:0.82rem;margin-bottom:1rem">Buat laporan PKL baru dan pilih paket Pro atau Premium untuk mendapatkan laporan Word & PDF lengkap.</p>
+        <a href="/generate.html" class="btn btn-primary btn-sm"><i data-lucide="plus"></i> Mulai Buat Laporan</a>
+      </div>
+    `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      // Render list of user orders (newest first)
+      const sorted = [...userOrders].reverse();
+      container.innerHTML = sorted.map(order => {
+        const isPaid = order.status === 'paid';
+        const isPending = order.status === 'pending';
+        const isRejected = order.status === 'rejected';
+
+        const cardClass = isPaid ? 'status-card-paid' : isRejected ? 'status-card-rejected' : 'status-card-pending';
+        const planName = (order.plan === 'premium') ? 'Premium (AI-Assisted)' : (order.plan === 'pro') ? 'Pro' : 'Basic';
+        const planBadgeClass = (order.plan === 'premium') ? 'badge-warning' : (order.plan === 'pro') ? 'badge-primary' : 'badge-neutral';
+        const methodLabel = (order.method === 'dana') ? '💙 DANA' : (order.method === 'seabank') ? '🏦 SeaBank' : (order.method || 'Transfer');
+        const amountStr = order.amount ? `Rp ${order.amount.toLocaleString('id-ID')}` : 'Rp 0';
+        const dateStr = order.createdAt ? APP.formatDate(order.createdAt) : '-';
+
+        const isPkwu = order.formData && (order.formData.reportType === 'pkwu' || Boolean(order.formData.namaKelompok));
+        const reportBadge = isPkwu
+          ? `<span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;font-size:0.72rem"><i data-lucide="shopping-bag" style="width:11px;height:11px"></i> PKWU</span>`
+          : `<span class="badge badge-primary" style="font-size:0.72rem"><i data-lucide="file-text" style="width:11px;height:11px"></i> PKL</span>`;
+        const reportTypeLabel = isPkwu ? `laporan PKWU (${order.formData.namaProduk || 'Wirausaha'})` : 'laporan PKL';
+
+        // WA links
+        const waConfirmMsg = `Halo Admin JokiLaporan, saya ingin konfirmasi transfer pesanan:%0A• ID Pesanan: *${order.id}*%0A• Nama: *${user.name}*%0A• Paket: *${planName}*%0A• Nominal: *${amountStr}*%0AMohon segera dicek. Terima kasih! 🙏 `;
+        const waConfirmUrl = `https://wa.me/${WA_ADMIN}?text=${waConfirmMsg}`;
+
+        const waRevisionMsg = `Halo Admin JokiLaporan, saya ingin mengajukan revisi ${reportTypeLabel}:%0A• ID Pesanan: *${order.id}*%0A• Nama: *${user.name}*%0A• Paket: *${planName}*%0A• Bagian yang ingin direvisi:%0A(tuliskan detail revisi di sini)`;
+        const waRevisionUrl = `https://wa.me/${WA_ADMIN}?text=${waRevisionMsg}`;
+
+        return `
+      <div class="order-status-card ${cardClass}">
+        <!-- Top row: ID, Plan, Status -->
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.75rem">
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+            <span style="font-family:monospace;font-weight:700;font-size:0.92rem;color:var(--text-primary)">
+              ${order.id}
+            </span>
+            ${reportBadge}
+            <span class="badge ${planBadgeClass}">${planName}</span>
+            <span class="badge badge-neutral" style="font-size:0.72rem">${methodLabel}</span>
+          </div>
+
+          <!-- Status badge -->
+          <div>
+            ${isPending ? `
+              <span class="quick-stat-badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(245,158,11,0.4)">
+                <span class="pulse-dot"></span> Menunggu Verifikasi Admin
+              </span>
+            ` : isPaid ? `
+              <span class="quick-stat-badge" style="background:rgba(34,197,94,0.2);color:#86efac;border:1px solid rgba(34,197,94,0.4)">
+                <i data-lucide="check-circle" style="width:13px;height:13px"></i> Pembayaran Dikonfirmasi
+              </span>
+            ` : `
+              <span class="quick-stat-badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4)">
+                <i data-lucide="x-circle" style="width:13px;height:13px"></i> Perlu Konfirmasi Ulang
+              </span>
+            `}
+          </div>
+        </div>
+
+        <!-- Meta info row -->
+        <div style="display:flex;gap:1.5rem;font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;flex-wrap:wrap">
+          <span>Nominal: <strong style="color:var(--text-primary)">${amountStr}</strong></span>
+          <span>Dibuat: ${dateStr}</span>
+          ${order.confirmedAt ? `<span style="color:#86efac">Dikonfirmasi: ${APP.formatDate(order.confirmedAt)}</span>` : ''}
+        </div>
+
+        <!-- Explanation Message -->
+        <div style="font-size:0.85rem;line-height:1.6;margin-bottom:1rem">
+          ${isPending ? `
+            <p style="color:var(--text-secondary);margin:0">
+              ⏳ <strong>Transfer kamu sedang dalam antrean verifikasi.</strong> Tim admin biasanya memeriksa bukti transfer dalam waktu <strong>≤ 15 menit</strong>. Begitu dikonfirmasi, kamu bisa langsung mengunduh file DOCX & PDF lengkap tanpa watermark.
+            </p>
+          ` : isPaid ? `
+            <p style="color:var(--text-secondary);margin:0">
+              🎉 <strong>Pembayaran telah terverifikasi!</strong> Naskah laporan kamu sudah terbuka penuh. Kamu dapat mengunduh dokumen siap print atau meminta revisi jika ada perbaikan dari pembimbing.
+            </p>
+          ` : `
+            <p style="color:#fca5a5;margin:0">
+              ⚠️ <strong>Catatan Admin:</strong> ${order.note || 'Bukti transfer belum valid atau nominal tidak sesuai. Silakan hubungi admin di WhatsApp untuk verifikasi ulang.'}
+            </p>
+          `}
+        </div>
+
+        <!-- Action buttons row -->
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+          ${isPaid ? `
+            <a href="/result.html?id=${order.id}" class="btn btn-primary btn-sm">
+              <i data-lucide="download"></i> Buka & Download Laporan
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="previewOrder('${order.id}')">
+              <i data-lucide="eye"></i> Pratinjau Naskah
+            </button>
+            <a href="${waRevisionUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="color:var(--primary-light)">
+              <i data-lucide="message-circle"></i> Ajukan Revisi
+            </a>
+          ` : isPending ? `
+            <a href="${waConfirmUrl}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#25d366;color:white;border:none;display:inline-flex;align-items:center;gap:0.4rem">
+              <i data-lucide="message-circle"></i> Kirim / Follow-up Bukti WA
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="refreshDashboard(true)">
+              <i data-lucide="refresh-cw"></i> Cek Ulang Status
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="previewOrder('${order.id}')">
+              <i data-lucide="eye"></i> Lihat Naskah Draft
+            </button>
+          ` : `
+            <a href="https://wa.me/${WA_ADMIN}?text=Halo+Admin+JokiLaporan,+saya+ingin+konfirmasi+pesanan+saya+yang+ditolak+ID:+${order.id}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#25d366;color:white;border:none;display:inline-flex;align-items:center;gap:0.4rem">
+              <i data-lucide="message-circle"></i> Chat Admin untuk Bantuan
+            </a>
+          `}
         </div>
       </div>
     `;
-  });
-  html += '</div>';
-  container.innerHTML = html;
-}
+      }).join('');
 
-function loadPlanInfo(user) {
-  const plan = APP.PLANS[user.plan] || APP.PLANS.free;
-  const orders = APP.getOrders();
-  
-  // Badge
-  const badge = document.getElementById('plan-badge');
-  if (badge) {
-    badge.textContent = plan.name;
-    if (plan.id === 'pro') badge.className = 'badge badge-primary';
-    else if (plan.id === 'premium') badge.className = 'badge badge-warning';
-    else badge.className = 'badge badge-neutral';
-  }
-  
-  // Usage
-  const maxRep = plan.maxReports;
-  const currRep = orders.length;
-  
-  const repPct = maxRep === -1 ? 0 : Math.min(100, (currRep / maxRep) * 100);
-  const repFill = document.getElementById('usage-report');
-  const repText = document.getElementById('usage-report-text');
-  
-  if (repFill) {
-    repFill.style.width = repPct + '%';
-    if (repPct >= 100) repFill.classList.add('danger');
-    else if (repPct >= 80) repFill.classList.add('warning');
-  }
-  if (repText) repText.textContent = maxRep === -1 ? `${currRep}/∞` : `${currRep}/${maxRep}`;
-  
-  // Try to count activities in current draft
-  let actCount = 0;
-  const draftData = APP.storage.get('joki_wizard_autosave');
-  if (draftData && draftData.activities) actCount = draftData.activities.length;
-  
-  const maxAct = plan.maxActivities;
-  const actPct = maxAct === -1 ? 0 : Math.min(100, (actCount / maxAct) * 100);
-  const actFill = document.getElementById('usage-act');
-  const actText = document.getElementById('usage-act-text');
-  
-  if (actFill) {
-    actFill.style.width = actPct + '%';
-    if (actPct >= 100) actFill.classList.add('danger');
-    else if (actPct >= 80) actFill.classList.add('warning');
-  }
-  if (actText) actText.textContent = maxAct === -1 ? `${actCount}/∞` : `${actCount}/${maxAct}`;
-}
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
 
-function loadRewards() {
-  const tokens = APP.storage.get(APP.KEYS?.rewardTokens || 'joki_reward_tokens') || [];
-  const valid = tokens.filter(t => !t.used && new Date(t.expiresAt) > new Date());
-  
-  const card = document.getElementById('reward-card');
-  const list = document.getElementById('reward-list');
-  
-  if (!card || !list) return;
-  
-  if (valid.length > 0) {
-    card.style.display = 'block';
-    list.innerHTML = valid.map(t => `
+    // ─── 2. Draft Autosave (PKL & PKWU) ─────────────────────────────────────────
+    function loadDraft() {
+      const container = document.getElementById('draft-container');
+      const pklDraft = APP.storage.get('joki_wizard_autosave');
+      const pkwuDraft = APP.storage.get('joki_pkwu_autosave');
+
+      const hasPkl = pklDraft && Object.keys(pklDraft).length > 0;
+      const hasPkwu = pkwuDraft && Object.keys(pkwuDraft).length > 0;
+
+      if (!hasPkl && !hasPkwu) {
+        container.innerHTML = `
+      <div style="text-align:center;padding:1.75rem 1rem;color:var(--text-muted);border:1px dashed var(--border-primary);border-radius:var(--radius-lg)">
+        <p style="margin-bottom:0.25rem;font-size:0.85rem">Tidak ada draft tersimpan.</p>
+        <p style="font-size:0.75rem">Data form yang kamu ketik akan otomatis disimpan di sini.</p>
+      </div>`;
+        return;
+      }
+
+      let cardsHtml = '<div style="display:flex;flex-direction:column;gap:1rem">';
+
+      if (hasPkl) {
+        const stepLabel = pklDraft.currentStep ? `Berhenti di Step ${pklDraft.currentStep}` : 'Draft PKL';
+        const savedAt = pklDraft.savedAt ? APP.formatDate(pklDraft.savedAt) : 'Baru saja';
+        const title = pklDraft.namaPerusahaan ? `PKL: ${pklDraft.namaPerusahaan}` : 'Draft Laporan PKL Baru';
+        const pct = Math.round(((pklDraft.currentStep || 1) / 9) * 100);
+
+        cardsHtml += `
+      <div style="border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:1.25rem;transition:all var(--transition-fast)" class="card-hover">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+              <span class="badge badge-primary" style="font-size:0.65rem">PKL</span>
+              <h3 style="font-size:1.05rem;margin:0">${title}</h3>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:1rem">
+              <span style="display:flex;align-items:center;gap:0.3rem"><i data-lucide="clock" style="width:14px;height:14px"></i> Tersimpan: ${savedAt}</span>
+              <span class="badge badge-warning">${stepLabel}</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem">
+            <button class="btn btn-outline btn-sm" onclick="APP.storage.remove('joki_wizard_autosave');loadDraft()"><i data-lucide="trash-2"></i> Hapus</button>
+            <a href="/generate.html" class="btn btn-primary btn-sm"><i data-lucide="play"></i> Lanjutkan PKL</a>
+          </div>
+        </div>
+        
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div style="flex:1;height:6px;background:var(--border-primary);border-radius:3px;overflow:hidden">
+            <div style="width:${pct}%;height:100%;background:var(--grad-primary);border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:700;color:var(--primary-light)">${pct}%</span>
+        </div>
+      </div>
+    `;
+      }
+
+      if (hasPkwu) {
+        const savedAt = pkwuDraft.savedAt ? APP.formatDate(pkwuDraft.savedAt) : 'Baru saja';
+        const title = pkwuDraft.namaProduk ? `PKWU: ${pkwuDraft.namaProduk}` : (pkwuDraft.namaKelompok ? `PKWU: ${pkwuDraft.namaKelompok}` : 'Draft Laporan PKWU Wirausaha');
+
+        cardsHtml += `
+      <div style="border:1.5px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.03);border-radius:var(--radius-lg);padding:1.25rem;transition:all var(--transition-fast)" class="card-hover">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem">
+              <span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;font-size:0.65rem">PKWU</span>
+              <h3 style="font-size:1.05rem;margin:0">${title}</h3>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:1rem">
+              <span style="display:flex;align-items:center;gap:0.3rem"><i data-lucide="clock" style="width:14px;height:14px"></i> Tersimpan: ${savedAt}</span>
+              <span class="badge" style="background:rgba(245,158,11,0.15);color:#fcd34d">Kelompok Wirausaha</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem">
+            <button class="btn btn-outline btn-sm" onclick="APP.storage.remove('joki_pkwu_autosave');loadDraft()"><i data-lucide="trash-2"></i> Hapus</button>
+            <a href="/generate-pkwu.html" class="btn btn-sm" style="background:#f59e0b;color:#000;font-weight:700;display:inline-flex;align-items:center;gap:0.35rem"><i data-lucide="play" style="width:13px;height:13px"></i> Lanjutkan PKWU</a>
+          </div>
+        </div>
+      </div>
+    `;
+      }
+
+      cardsHtml += '</div>';
+      container.innerHTML = cardsHtml;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // ─── 3. Riwayat Laporan ──────────────────────────────────────────────────────
+    function loadHistory(user) {
+      const container = document.getElementById('history-container');
+      const orders = APP.getOrders();
+      const payOrders = APP.storage.get(PAY_KEY) || [];
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon"><i data-lucide="file-text"></i></div>
+        <div class="empty-state-title">Belum ada naskah laporan</div>
+        <div class="empty-state-desc">Buat laporan pertamamu lewat wizard 9-langkah yang mudah!</div>
+        <a href="/generate.html" class="btn btn-outline" style="margin-top:1rem">Mulai Buat Laporan</a>
+      </div>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      let html = '<div style="display:flex;flex-direction:column;gap:1rem">';
+      orders.forEach(order => {
+        const data = order.formData || {};
+        const isPkwu = data.reportType === 'pkwu' || Boolean(data.namaKelompok);
+        const title = isPkwu
+          ? `PKWU: ${data.namaProduk || data.namaKelompok || 'Usaha Kelompok'}`
+          : (data.namaPerusahaan ? `PKL: ${data.namaPerusahaan}` : 'Laporan PKL');
+        const typeBadge = isPkwu
+          ? '<span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;font-size:0.65rem">PKWU</span>'
+          : '<span class="badge badge-primary" style="font-size:0.65rem">PKL</span>';
+        const school = data.sekolah || '-';
+
+        // Check payment status for paid plans
+        const isFree = order.planId === 'free' || order.planId === 'basic';
+        const payOrder = payOrders.find(p => p.id === order.id);
+        const isPaid = isFree || (payOrder && payOrder.status === 'paid') || user.plan === 'pro' || user.plan === 'premium';
+        const isPending = !isFree && (!payOrder || payOrder.status === 'pending');
+
+        html += `
+      <div style="border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem" class="card-hover">
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:var(--bg-glass);display:flex;align-items:center;justify-content:center;color:${isPaid ? 'var(--success)' : 'var(--warning)'}">
+            <i data-lucide="${isPaid ? 'check-circle-2' : 'clock'}"></i>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+              ${typeBadge}
+              <h3 style="font-size:0.98rem;margin:0">${title}</h3>
+              ${isPaid
+            ? '<span class="badge badge-success" style="font-size:0.65rem">Siap Cetak / Download</span>'
+            : '<span class="badge badge-warning" style="font-size:0.65rem">Menunggu Verifikasi</span>'
+          }
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted)">
+              ${school} • ${APP.formatDateShort(order.createdAt)} • <span class="badge badge-neutral" style="font-size:0.65rem">${order.planName || order.planId}</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-outline btn-sm" onclick="previewOrder('${order.id}')"><i data-lucide="eye"></i> Pratinjau</button>
+          <a href="/result.html?id=${order.id}" class="btn ${isPaid ? 'btn-primary' : 'btn-outline'} btn-sm">
+            <i data-lucide="download"></i> Download ${isPaid ? '(DOCX & PDF)' : 'File'}
+          </a>
+          <button class="btn btn-ghost btn-sm" onclick="deleteOrder('${order.id}')" title="Hapus dari riwayat" style="padding:0.4rem 0.5rem">
+            <i data-lucide="trash-2" style="color:var(--danger);width:16px;height:16px"></i>
+          </button>
+        </div>
+      </div>
+    `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function previewOrder(id) {
+      let order = APP.getOrderById(id);
+      if (!order || !order.formData) {
+        const payOrders = APP.storage.get(PAY_KEY) || [];
+        order = payOrders.find(o => o.id === id);
+      }
+      if (!order || !order.formData) {
+        APP.notify('Data laporan tidak ditemukan', 'error');
+        return;
+      }
+      APP.storage.set('joki_preview_data', order.formData);
+      window.open(`/preview.html?id=${encodeURIComponent(id)}`, '_blank');
+    }
+
+    function deleteOrder(id) {
+      if (!confirm('Apakah Anda yakin ingin menghapus arsip laporan ini dari riwayat?')) return;
+      const user = APP.getUser();
+      if (!user) return;
+      const allOrders = APP.storage.get('joki_orders') || [];
+      const updated = allOrders.filter(o => o.id !== id);
+      APP.storage.set('joki_orders', updated);
+      APP.notify('Laporan berhasil dihapus dari riwayat', 'info');
+      loadHistory(user);
+      loadPlanInfo(user);
+    }
+
+    // ─── 4. Plan Info & Revisions ───────────────────────────────────────────────
+    function loadPlanInfo(user) {
+      const plan = APP.PLANS[user.plan] || APP.PLANS.free;
+      const orders = APP.getOrders();
+
+      // Badge
+      const badge = document.getElementById('plan-badge');
+      if (badge) {
+        badge.textContent = plan.name;
+        if (plan.id === 'pro') badge.className = 'badge badge-primary';
+        else if (plan.id === 'premium') badge.className = 'badge badge-warning';
+        else badge.className = 'badge badge-neutral';
+      }
+
+      // Usage
+      const maxRep = plan.maxReports;
+      const currRep = orders.length;
+
+      const repPct = maxRep === -1 ? 0 : Math.min(100, (currRep / maxRep) * 100);
+      const repFill = document.getElementById('usage-report');
+      const repText = document.getElementById('usage-report-text');
+
+      if (repFill) {
+        repFill.style.width = repPct + '%';
+        if (repPct >= 100) repFill.classList.add('danger');
+        else if (repPct >= 80) repFill.classList.add('warning');
+      }
+      if (repText) repText.textContent = maxRep === -1 ? `${currRep}/∞` : `${currRep}/${maxRep}`;
+
+      // Try to count activities in current draft
+      let actCount = 0;
+      const draftData = APP.storage.get('joki_wizard_autosave');
+      if (draftData && draftData.activities) actCount = draftData.activities.length;
+
+      const maxAct = plan.maxActivities;
+      const actPct = maxAct === -1 ? 0 : Math.min(100, (actCount / maxAct) * 100);
+      const actFill = document.getElementById('usage-act');
+      const actText = document.getElementById('usage-act-text');
+
+      if (actFill) {
+        actFill.style.width = actPct + '%';
+        if (actPct >= 100) actFill.classList.add('danger');
+        else if (actPct >= 80) actFill.classList.add('warning');
+      }
+      if (actText) actText.textContent = maxAct === -1 ? `${actCount}/∞` : `${actCount}/${maxAct}`;
+
+      // Summary list
+      const summaryEl = document.getElementById('plan-features-summary');
+      if (summaryEl) {
+        if (user.plan === 'premium') {
+          summaryEl.innerHTML = `
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> Naskah Asistensi AI Aktif</div>
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> Export DOCX & PDF Tanpa Watermark</div>
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> 10x Garansi Revisi Guru</div>
+      `;
+        } else if (user.plan === 'pro') {
+          summaryEl.innerHTML = `
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> Export DOCX & PDF Tanpa Watermark</div>
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> 5x Garansi Revisi Guru</div>
+        <div style="color:var(--text-muted)"><i data-lucide="minus" style="width:12px;height:12px"></i> Belum ada Asistensi AI</div>
+      `;
+        } else {
+          summaryEl.innerHTML = `
+        <div style="color:#86efac"><i data-lucide="check" style="width:12px;height:12px"></i> 1x Laporan Dasar</div>
+        <div style="color:var(--text-muted)"><i data-lucide="minus" style="width:12px;height:12px"></i> Perlu tonton reward untuk PDF</div>
+        <div style="color:var(--text-muted)"><i data-lucide="minus" style="width:12px;height:12px"></i> Belum ada file DOCX & Revisi</div>
+      `;
+        }
+      }
+
+      // Revision count display
+      const revDisplay = document.getElementById('revision-count-display');
+      if (revDisplay) {
+        const revs = user.revisions !== undefined ? user.revisions : (user.plan === 'premium' ? 10 : user.plan === 'pro' ? 5 : 0);
+        revDisplay.textContent = `${revs}x`;
+      }
+    }
+
+    // ─── 5. Reward Tokens ───────────────────────────────────────────────────────
+    function loadRewards() {
+      const tokens = APP.storage.get(APP.KEYS?.rewardTokens || 'joki_reward_tokens') || [];
+      const valid = tokens.filter(t => !t.used && new Date(t.expiresAt) > new Date());
+
+      const card = document.getElementById('reward-card');
+      const list = document.getElementById('reward-list');
+
+      if (!card || !list) return;
+
+      if (valid.length > 0) {
+        card.style.display = 'block';
+        list.innerHTML = valid.map(t => `
       <div style="border:1px dashed var(--warning);background:rgba(245,158,11,0.05);padding:0.75rem;border-radius:var(--radius-md);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem">
         <div style="width:32px;height:32px;border-radius:50%;background:rgba(245,158,11,0.2);color:var(--warning);display:flex;align-items:center;justify-content:center">
           <i data-lucide="gift" style="width:16px;height:16px"></i>
@@ -279,8 +1112,11 @@ function loadRewards() {
         </div>
       </div>
     `).join('');
-  }
-}
-</script>
+      } else {
+        card.style.display = 'none';
+      }
+    }
+  </script>
 </body>
+
 </html>

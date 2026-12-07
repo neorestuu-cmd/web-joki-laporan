@@ -1,1 +1,33 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Vercel deployment
+.vercel/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Build output
+dist/
+build/
+
 .vercel
+.env*

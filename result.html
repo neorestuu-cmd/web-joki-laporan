@@ -1,11 +1,43 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laporan Selesai — JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta name="description" content="Laporan PKL kamu sudah selesai dirangkai! Unduh file DOCX Microsoft Word dan PDF siap cetak.">
+  <meta property="og:site_name" content="JokiLaporan.id">
+  <meta property="og:title" content="Laporan PKL Siap Unduh — JokiLaporan.id">
+  <meta property="og:description" content="Laporan PKL kamu sudah selesai dirangkai! Unduh file DOCX Microsoft Word dan PDF siap cetak.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jokilaporan-mobile.vercel.app/result.html">
+  <meta property="og:image" content="https://jokilaporan-mobile.vercel.app/assets/LOGO-SMKN-1-PRACI-822x1024.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laporan PKL Siap Unduh — JokiLaporan.id">
+  <meta name="twitter:description" content="Laporan PKL kamu sudah selesai dirangkai! Unduh file DOCX Microsoft Word dan PDF siap cetak.">
+  <meta name="twitter:image" content="https://jokilaporan-mobile.vercel.app/assets/LOGO-SMKN-1-PRACI-822x1024.png">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="styles/main.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
 
@@ -17,7 +49,11 @@
         <div class="logo-icon"><i data-lucide="file-text"></i></div>
         <span class="text-gradient">JokiLaporan</span><span style="color:var(--text-secondary)">.id</span>
       </a>
-      <div class="navbar-actions"></div>
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">
+          <i data-lucide="layout-dashboard"></i> Dashboard Saya
+        </a>
+      </div>
     </div>
   </div>
 </nav>
@@ -26,12 +62,36 @@
 <div class="page-header" style="padding-bottom:1rem">
   <div class="container">
     <div style="display:flex;justify-content:center;margin-bottom:1.5rem">
-      <div style="width:72px;height:72px;border-radius:50%;background:rgba(34,197,94,0.15);color:#86efac;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 30px rgba(34,197,94,0.2)">
+      <div id="result-status-icon" style="width:72px;height:72px;border-radius:50%;background:rgba(34,197,94,0.15);color:#86efac;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 0 30px rgba(34,197,94,0.2)">
         <i data-lucide="check"></i>
       </div>
     </div>
-    <h1 class="page-header-title">Laporan <span class="text-gradient">Siap Diunduh</span>! 🎉</h1>
+    <h1 class="page-header-title" id="result-page-title">Laporan <span class="text-gradient">Siap Diunduh</span>! 🎉</h1>
     <p class="page-header-subtitle">Order ID: <span id="order-id-display" style="font-family:monospace;color:var(--text-primary)">...</span></p>
+
+    <!-- PENDING WARNING NOTICE -->
+    <div id="payment-pending-notice" style="display:none;background:rgba(245,158,11,0.12);border:1.5px solid rgba(245,158,11,0.4);border-radius:var(--radius-lg);padding:1.25rem;margin:1.5rem auto 0;max-width:720px;text-align:left;">
+      <div style="display:flex;align-items:flex-start;gap:0.85rem;">
+        <span style="font-size:1.8rem;line-height:1">⏳</span>
+        <div style="flex:1">
+          <h3 style="font-size:1.05rem;color:#fcd34d;font-weight:700;margin-bottom:0.3rem">Menunggu Konfirmasi Pembayaran Admin</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;margin-bottom:0.75rem">
+            Pesanan ini sedang dalam antrean verifikasi pembayaran admin. File Word (.DOCX) dan cetak PDF bersih tanpa watermark terkunci sampai pembayaran disetujui. Kirimkan bukti transfer ke WhatsApp admin agar segera diverifikasi.
+          </p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+            <a id="btn-wa-confirm-result" href="#" target="_blank" class="btn btn-sm" style="background:#25d366;color:white;border:none;display:inline-flex;align-items:center;gap:0.4rem">
+              <i data-lucide="message-circle" style="width:14px;height:14px"></i> Konfirmasi Transfer via WA
+            </a>
+            <button class="btn btn-sm btn-outline" onclick="window.location.reload()">
+              <i data-lucide="refresh-cw" style="width:13px;height:13px"></i> Cek Ulang Status
+            </button>
+            <button class="btn btn-sm btn-ghost" onclick="openPreview()" style="color:var(--text-primary)">
+              <i data-lucide="eye" style="width:13px;height:13px"></i> Lihat Pratinjau Draft
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -45,7 +105,7 @@
         
         <div style="display:flex;flex-direction:column;gap:1rem">
           <!-- PDF -->
-          <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem">
+          <div class="result-download-card" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem">
             <div style="width:48px;height:48px;border-radius:var(--radius-md);background:rgba(239,68,68,0.15);color:#fca5a5;display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i data-lucide="file-text"></i>
             </div>
@@ -53,11 +113,11 @@
               <div style="font-weight:700">Format PDF</div>
               <div style="font-size:0.8rem;color:var(--text-muted)" id="pdf-status">Siap didownload</div>
             </div>
-            <button class="btn btn-primary" onclick="downloadPdf()"><i data-lucide="download"></i> PDF</button>
+            <button class="btn btn-primary btn-flow-next" onclick="downloadPdf()"><i data-lucide="download"></i> Download PDF</button>
           </div>
           
           <!-- DOCX -->
-          <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem;position:relative" id="docx-card">
+          <div class="result-download-card" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1rem;position:relative" id="docx-card">
             <div style="width:48px;height:48px;border-radius:var(--radius-md);background:rgba(59,130,246,0.15);color:#93c5fd;display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i data-lucide="file-text"></i>
             </div>
@@ -65,10 +125,10 @@
               <div style="font-weight:700;display:flex;align-items:center;gap:0.5rem">Format DOCX (Word) <span class="badge badge-warning" id="docx-badge" style="display:none">Pro</span></div>
               <div style="font-size:0.8rem;color:var(--text-muted)" id="docx-desc">Bisa diedit kembali</div>
             </div>
-            <button class="btn btn-outline" id="btn-docx" onclick="downloadDocx()"><i data-lucide="download"></i> DOCX</button>
+            <button class="btn btn-outline" id="btn-docx" onclick="downloadDocx()"><i data-lucide="download"></i> Download DOCX</button>
             
             <!-- Locked overlay -->
-            <div id="docx-locked" style="display:none;position:absolute;inset:0;background:rgba(18,18,31,0.8);backdrop-filter:blur(2px);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;gap:1rem">
+            <div id="docx-locked" style="display:none;position:absolute;inset:0;background:rgba(18,18,31,0.8);backdrop-filter:blur(2px);border-radius:var(--radius-lg);align-items:center;justify-content:center;gap:1rem">
               <div style="font-size:0.9rem;font-weight:600"><i data-lucide="lock" style="width:14px;height:14px;display:inline"></i> Fitur Pro/Premium</div>
               <a href="index.html#pricing" class="btn btn-primary btn-sm">Upgrade Paket</a>
             </div>
@@ -79,10 +139,10 @@
       <!-- ACTIONS -->
       <div class="card">
         <h3 style="font-size:1rem;margin-bottom:1rem">Tindakan Lain</h3>
-        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-          <button class="btn btn-outline" onclick="openPreview()"><i data-lucide="eye"></i> Preview Full</button>
-          <button class="btn btn-outline" onclick="editReport()"><i data-lucide="edit-3"></i> Edit Kembali Data</button>
-          <a href="dashboard.html" class="btn btn-ghost"><i data-lucide="home"></i> Ke Dashboard</a>
+        <div class="result-actions-row" style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button class="btn btn-outline" onclick="openPreview()"><i data-lucide="eye"></i> Lihat Preview Lengkap</button>
+          <button class="btn btn-outline" onclick="editReport()"><i data-lucide="edit-3"></i> Edit Data Laporan</button>
+          <a href="dashboard.html" class="btn btn-primary"><i data-lucide="home"></i> Kembali ke Dashboard</a>
         </div>
       </div>
     </div>
@@ -95,11 +155,13 @@
       <div style="background:#e5e7eb;padding:2rem;display:flex;justify-content:center;height:500px;overflow-y:auto;position:relative">
         
         <!-- Document container -->
-        <div style="width:100%;max-width:350px;background:white;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.2);color:black;font-family:'Times New Roman',serif;font-size:9pt;line-height:1.4;position:relative;min-height:500px" id="mini-preview-container">
+        <div style="width:100%;max-width:350px;background:white;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.2);color:black;font-family:'Times New Roman',serif;font-size:9pt;line-height:1.4;position:relative;min-height:500px;overflow:hidden;border-radius:4px;box-sizing:border-box" id="mini-preview-container">
           <div style="text-align:center;margin-top:2rem">
             <h4 style="font-size:12pt;margin-bottom:0.5rem" id="mp-title">LAPORAN PKL</h4>
             <br><br>
-            <div style="width:60px;height:60px;border:1px solid #ccc;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;color:#999;font-size:8px">[LOGO]</div>
+            <div style="width:80px;height:80px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;">
+              <img id="mp-cover-img" src="" alt="Foto/Logo" style="max-height:80px;max-width:80px;object-fit:contain;border-radius:4px;" onerror="this.style.display='none'">
+            </div>
             <p style="font-weight:bold" id="mp-pt">NAMA PERUSAHAAN</p>
             <br><br><br>
             <p>Disusun Oleh:</p>
@@ -113,7 +175,7 @@
           </div>
           
           <!-- Watermark preview (if free) -->
-          <div id="mp-watermark" style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-size:2rem;font-weight:900;color:rgba(124,58,237,0.1);white-space:nowrap;pointer-events:none">VERSI GRATIS</div>
+          <div id="mp-watermark" style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-size:2rem;font-weight:900;color:rgba(0,0,0,0.08);white-space:nowrap;pointer-events:none">VERSI GRATIS</div>
         </div>
         
       </div>
@@ -122,47 +184,83 @@
   </div>
 </div>
 
+<script src="scripts/packages.js"></script>
 <script src="scripts/app.js"></script>
 <!-- Include docx.js for document generation -->
 <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
 <script src="scripts/db.js"></script>
+<script src="scripts/ai.js"></script>
 <script src="scripts/generator.js"></script>
+<script src="scripts/pkwu-generator.js"></script>
+<script src="scripts/pwa.js"></script>
 
 <script>
 let currentOrder = null;
 let reportData = null;
 let generatedReport = null;
 let plan = null;
+let isOrderPaid = false;
+let currentOrderId = null;
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   APP.setupNavbar();
   
   const urlParams = new URLSearchParams(window.location.search);
-  const orderId = urlParams.get('id');
+  currentOrderId = urlParams.get('id');
   
-  if (!orderId) {
+  if (!currentOrderId) {
     window.location.href = 'dashboard.html';
     return;
   }
   
-  document.getElementById('order-id-display').textContent = orderId;
+  document.getElementById('order-id-display').textContent = currentOrderId;
   
-  currentOrder = APP.getOrderById(orderId);
+  currentOrder = APP.getOrderById(currentOrderId);
   if (!currentOrder) {
-    APP.notify('Order tidak ditemukan!', 'error');
-    setTimeout(() => window.location.href = 'dashboard.html', 1500);
-    return;
+    try {
+      const res = await fetch('/api/storage');
+      if (res.ok) {
+        const payload = await res.json();
+        if (Array.isArray(payload.data)) {
+          const item = payload.data.find(d => d.key === 'joki_payment_orders');
+          if (item && item.value) {
+            localStorage.setItem('joki_payment_orders', JSON.stringify(item.value));
+          }
+        }
+      }
+    } catch (e) {}
+    // Coba cari di joki_payment_orders
+    const payOrders = APP.storage.get('joki_payment_orders') || [];
+    const payOrd = payOrders.find(o => o.id === currentOrderId);
+    if (payOrd && payOrd.formData) {
+      // Build minimal order object
+      currentOrder = {
+        id: currentOrderId,
+        planId: payOrd.plan || 'basic',
+        formData: payOrd.formData,
+        status: payOrd.status || 'pending'
+      };
+    } else {
+      APP.notify('Order tidak ditemukan!', 'error');
+      setTimeout(() => window.location.href = 'dashboard.html', 1500);
+      return;
+    }
   }
   
   reportData = currentOrder.formData;
   plan = APP.PLANS[currentOrder.planId] || APP.PLANS.free;
+  
+  // Check payment status
+  const entitlement = APP.getEntitlement ? await APP.getEntitlement(currentOrderId) : { entitled: false };
+  isOrderPaid = Boolean(entitlement.entitled);
   
   // Save to preview data for preview.html
   APP.storage.set('joki_preview_data', reportData);
   
   // Generate report
   try {
-    generatedReport = GENERATOR.generate(reportData);
+    const isPkwu = (reportData && (reportData.reportType === 'pkwu' || Boolean(reportData.namaKelompok))) && typeof PKWU_GENERATOR !== 'undefined';
+    generatedReport = isPkwu ? PKWU_GENERATOR.generate(reportData) : GENERATOR.generate(reportData);
     updateUI();
   } catch(err) {
     console.error(err);
@@ -170,62 +268,242 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   if (typeof lucide !== 'undefined') lucide.createIcons();
+
+  // Jika status pending, pantau secara otomatis (real-time watcher)
+  if (!isOrderPaid && currentOrder.planId !== 'free' && currentOrder.planId !== 'basic') {
+    startStatusWatcher();
+  }
 });
+
+let statusWatcherInterval = null;
+
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const o1 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    o1.type = 'sine';
+    o1.frequency.setValueAtTime(659.25, now);
+    g1.gain.setValueAtTime(0.18, now);
+    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    o1.connect(g1);
+    g1.connect(ctx.destination);
+    o1.start(now);
+    o1.stop(now + 0.35);
+
+    const o2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(987.77, now + 0.18);
+    g2.gain.setValueAtTime(0.22, now + 0.18);
+    g2.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+    o2.connect(g2);
+    g2.connect(ctx.destination);
+    o2.start(now + 0.18);
+    o2.stop(now + 0.65);
+  } catch(e) {}
+}
+
+function triggerDesktopNotification(title, body) {
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'granted') {
+    try { new Notification(title, { body, icon: 'assets/LOGO-SMKN-1-PRACI-822x1024.png' }); } catch(e) {}
+  }
+}
+
+function startStatusWatcher() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+
+  async function checkStatus() {
+    if (isOrderPaid) return;
+    try {
+      const res = await fetch('/api/storage');
+      if (res.ok) {
+        const payload = await res.json();
+        if (Array.isArray(payload.data)) {
+          const item = payload.data.find(d => d.key === 'joki_payment_orders');
+          if (item && item.value) {
+            localStorage.setItem('joki_payment_orders', JSON.stringify(item.value));
+          }
+        }
+      }
+    } catch (e) {}
+    const payOrders = APP.storage.get('joki_payment_orders') || [];
+    const ord = payOrders.find(o => o.id === currentOrderId);
+    if (ord && ord.status === 'paid') {
+      isOrderPaid = true;
+      currentOrder.status = 'paid';
+      clearInterval(statusWatcherInterval);
+      playSuccessChime();
+      triggerDesktopNotification('🎉 Pembayaran Dikonfirmasi!', 'Pesanan ' + currentOrderId + ' telah diverifikasi admin. Naskah lengkap telah terbuka!');
+      APP.notify('🎉 Pembayaran Anda berhasil diverifikasi! Naskah telah terbuka otomatis.', 'success');
+      updateUI();
+    }
+  }
+
+  statusWatcherInterval = setInterval(checkStatus, 3000);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'joki_payment_orders') checkStatus();
+  });
+}
 
 function updateUI() {
   if (!reportData || !plan) return;
   
-  // Update Mini Preview
-  document.getElementById('mp-nama').textContent = reportData.namaSiswa || '-';
-  document.getElementById('mp-nis').textContent = reportData.nis || '-';
-  document.getElementById('mp-jurusan').textContent = reportData.jurusan || '-';
-  document.getElementById('mp-sekolah').textContent = reportData.sekolah || '-';
-  document.getElementById('mp-pt').textContent = reportData.namaPerusahaan || '-';
-  
-  // Plan specific features
-  const wm = document.getElementById('mp-watermark');
-  const pdfStatus = document.getElementById('pdf-status');
-  
-  if (!plan.canPdfNoWatermark) {
-    wm.style.display = 'block';
-    pdfStatus.innerHTML = '<span style="color:var(--warning)">Memiliki watermark</span>';
+  // ── Pending payment notice ──
+  const pendingNotice = document.getElementById('payment-pending-notice');
+  const isFreeOrPaid = (currentOrder.planId === 'free' || currentOrder.planId === 'basic');
+  const isPendingTransfer = (currentOrder.status === 'pending');
+
+  if (!isOrderPaid && !isFreeOrPaid) {
+    // Paid plan but transfer not yet confirmed
+    if (pendingNotice) pendingNotice.style.display = 'block';
+    // Update WA confirm button with order ID
+    const waBtn = document.getElementById('btn-wa-confirm-result');
+    if (waBtn) {
+      const waMsg = `Halo JokiLaporan, saya ingin konfirmasi transfer pesanan.%0A%0AID Pesanan: *${currentOrderId}*%0APaket: *${plan.name || currentOrder.planId}*%0A%0AMohon segera diverifikasi. Terima kasih! 🙏`;
+      waBtn.href = `https://wa.me/6287758175436?text=${waMsg}`;
+    }
+    // Update page header to show pending state
+    const titleEl = document.getElementById('result-page-title');
+    const iconEl = document.getElementById('result-status-icon');
+    if (titleEl) titleEl.innerHTML = 'Laporan <span class="text-gradient">Menunggu Pembayaran</span> ⏳';
+    if (iconEl) {
+      iconEl.style.background = 'rgba(245,158,11,0.15)';
+      iconEl.style.color = '#fcd34d';
+      iconEl.style.boxShadow = '0 0 30px rgba(245,158,11,0.2)';
+      iconEl.innerHTML = '<i data-lucide="clock"></i>';
+    }
   } else {
-    wm.style.display = 'none';
-    pdfStatus.innerHTML = '<span style="color:var(--success)">Tanpa watermark</span>';
+    if (pendingNotice) pendingNotice.style.display = 'none';
+    const titleEl = document.getElementById('result-page-title');
+    const iconEl = document.getElementById('result-status-icon');
+    if (titleEl) titleEl.innerHTML = 'Laporan <span class="text-gradient">Selesai Dibuat!</span> 🎉';
+    if (iconEl) {
+      iconEl.style.background = 'rgba(34,197,94,0.15)';
+      iconEl.style.color = '#86efac';
+      iconEl.style.boxShadow = '0 0 30px rgba(34,197,94,0.2)';
+      iconEl.innerHTML = '<i data-lucide="check-circle-2"></i>';
+    }
+  }
+
+  // ── Render mini cover preview ──
+  const miniContainer = document.getElementById('mini-preview-container');
+  const isPkwu = (reportData && (reportData.reportType === 'pkwu' || Boolean(reportData.namaKelompok))) && typeof PKWU_GENERATOR !== 'undefined';
+  if (miniContainer && generatedReport) {
+    if (isPkwu) {
+      miniContainer.innerHTML = PKWU_GENERATOR.generateHtmlPreview(generatedReport, 'cover');
+      if (!plan.canPdfNoWatermark || !isOrderPaid) {
+        if (PKWU_GENERATOR.addWatermark) {
+          PKWU_GENERATOR.addWatermark(miniContainer, isOrderPaid ? 'VERSI GRATIS' : 'DRAFT — BELUM LUNAS');
+        }
+      }
+    } else if (typeof GENERATOR !== 'undefined') {
+      miniContainer.innerHTML = GENERATOR.generateHtmlPreview(generatedReport, 'cover');
+      if (!plan.canPdfNoWatermark || !isOrderPaid) {
+        GENERATOR.addWatermark(miniContainer, isOrderPaid ? 'VERSI GRATIS' : 'DRAFT — BELUM LUNAS');
+      }
+    }
+  } else if (miniContainer && reportData) {
+    // Fallback: populate manually if GENERATOR unavailable
+    const coverImg = document.getElementById('mp-cover-img');
+    if (coverImg) {
+      const src = reportData.coverPhoto || '';
+      if (src) { coverImg.src = src; coverImg.style.display = 'block'; }
+      else { coverImg.style.display = 'none'; }
+    }
+    const mpPt = document.getElementById('mp-pt');
+    if (mpPt) mpPt.textContent = reportData.namaPerusahaan || 'NAMA PERUSAHAAN';
+    const mpNama = document.getElementById('mp-nama');
+    if (mpNama) mpNama.textContent = reportData.namaSiswa || '';
+    const mpNis = document.getElementById('mp-nis');
+    if (mpNis) mpNis.textContent = reportData.nis || reportData.nim || '';
+    const mpJurusan = document.getElementById('mp-jurusan');
+    if (mpJurusan) mpJurusan.textContent = reportData.jurusan || '';
+    const mpSekolah = document.getElementById('mp-sekolah');
+    if (mpSekolah) mpSekolah.textContent = (reportData.sekolah || 'SMK NEGERI 1 PRACIMANTORO').toUpperCase();
+  }
+  // Populate cover image from reportData even when GENERATOR renders (cover photo)
+  if (reportData) {
+    const coverImgEl = document.getElementById('mp-cover-img');
+    if (coverImgEl && reportData.coverPhoto) {
+      coverImgEl.src = reportData.coverPhoto;
+    }
+  }
+
+  // ── PDF status label ──
+  const pdfStatus = document.getElementById('pdf-status');
+  if (pdfStatus) {
+    if (!isOrderPaid && !isFreeOrPaid) {
+      pdfStatus.innerHTML = '<span style="color:var(--warning)">⏳ Menunggu konfirmasi</span>';
+    } else if (!plan.canPdfNoWatermark) {
+      pdfStatus.innerHTML = '<span style="color:var(--warning)">Memiliki watermark</span>';
+    } else {
+      pdfStatus.innerHTML = '<span style="color:var(--success)">Tanpa watermark</span>';
+    }
   }
   
+  // ── DOCX locked overlay ──
   const docxLocked = document.getElementById('docx-locked');
   const docxBadge = document.getElementById('docx-badge');
   
-  if (!plan.canDocx) {
-    docxLocked.style.display = 'flex';
-    docxBadge.style.display = 'inline-block';
-  } else {
-    docxLocked.style.display = 'none';
-  }
-}
+  // Lock DOCX if: plan doesn't support it, OR payment not confirmed
+  const docxBlocked = !plan.canDocx || (!isOrderPaid && !isFreeOrPaid);
+  if (docxLocked) docxLocked.style.display = docxBlocked ? 'flex' : 'none';
+  if (docxBadge) docxBadge.style.display = !plan.canDocx ? 'inline-block' : 'none';
 
-function openPreview() {
-  window.open('preview.html', '_blank');
+  // ── Update DOCX locked overlay text based on reason ──
+  if (docxLocked && !isOrderPaid && !isFreeOrPaid && plan.canDocx) {
+    docxLocked.innerHTML = `
+      <div style="text-align:center;padding:0.5rem 1rem">
+        <div style="font-size:0.9rem;font-weight:600;margin-bottom:0.5rem"><i data-lucide="clock" style="width:14px;height:14px;display:inline"></i> Menunggu Konfirmasi</div>
+        <div style="font-size:0.75rem;color:var(--text-secondary)">DOCX akan tersedia setelah transfer diverifikasi admin</div>
+      </div>`;
+  }
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 function editReport() {
-  // Put data back to wizard autosave
-  APP.storage.set('joki_wizard_autosave', { ...reportData, currentStep: 9, savedAt: new Date().toISOString() });
-  window.location.href = 'generate.html';
+  const isPkwu = (reportData && (reportData.reportType === 'pkwu' || Boolean(reportData.namaKelompok)));
+  if (isPkwu) {
+    APP.storage.set('joki_pkwu_autosave', { ...reportData, savedAt: new Date().toISOString() });
+    window.location.href = 'generate-pkwu.html';
+  } else {
+    // Put data back to wizard autosave
+    APP.storage.set('joki_wizard_autosave', { ...reportData, currentStep: 9, savedAt: new Date().toISOString() });
+    window.location.href = 'generate.html';
+  }
 }
 
 function downloadPdf() {
-  APP.notify('Mempersiapkan PDF...', 'info');
-  // In a real app, this would use html2pdf or jsPDF
-  // For demo, we just show notification
+  if (!isOrderPaid && currentOrder.planId !== 'free' && currentOrder.planId !== 'basic') {
+    APP.notify('⏳ PDF bersih terkunci sampai pembayaran dikonfirmasi admin.', 'warning');
+    return;
+  }
+  APP.notify('Membuka halaman Preview untuk Simpan/Cetak PDF...', 'info');
+  const previewUrl = currentOrderId
+    ? `preview.html?id=${encodeURIComponent(currentOrderId)}`
+    : 'preview.html';
   setTimeout(() => {
-    APP.notify('Fitur download PDF sedang dalam simulasi.', 'success');
-  }, 1500);
+    window.open(previewUrl, '_blank');
+  }, 500);
 }
 
 async function downloadDocx() {
-  if (!plan.canDocx) return;
+  if (!plan.canDocx) {
+    APP.notify('Format DOCX hanya tersedia untuk Paket Pro dan Premium.', 'warning');
+    return;
+  }
+  if (!isOrderPaid && currentOrder.planId !== 'free' && currentOrder.planId !== 'basic') {
+    APP.notify('⏳ File DOCX terkunci. Konfirmasi transfer via WhatsApp admin terlebih dahulu.', 'warning');
+    return;
+  }
   
   const btn = document.getElementById('btn-docx');
   const originalHtml = btn.innerHTML;
@@ -234,13 +512,23 @@ async function downloadDocx() {
   if (typeof lucide !== 'undefined') lucide.createIcons();
   
   try {
-    const blob = await GENERATOR.generateDocx(generatedReport);
+    let blob;
+    let filename;
+    const isPkwu = (reportData && (reportData.reportType === 'pkwu' || Boolean(reportData.namaKelompok))) && typeof PKWU_GENERATOR !== 'undefined';
+    if (isPkwu) {
+      blob = await PKWU_GENERATOR.generateDocx(generatedReport);
+      const safeName = (reportData.namaProduk || reportData.namaKelompok || reportData.namaSiswa || 'PKWU').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+      filename = `Laporan_PKWU_${safeName}.docx`;
+    } else {
+      blob = await GENERATOR.generateDocx(generatedReport);
+      filename = `Laporan_PKL_${(reportData.namaSiswa || 'Siswa').replace(/\s+/g, '_')}.docx`;
+    }
     
     // Create download link
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Laporan_PKL_${reportData.namaSiswa.replace(/\s+/g, '_')}.docx`;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -256,6 +544,13 @@ async function downloadDocx() {
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
 }
+
+function openPreview() {
+  const previewUrl = currentOrderId
+    ? `preview.html?id=${encodeURIComponent(currentOrderId)}`
+    : 'preview.html';
+  window.open(previewUrl, '_blank');
+}
 </script>
 
 <style>
@@ -263,3 +558,4 @@ async function downloadDocx() {
 </style>
 </body>
 </html>
+

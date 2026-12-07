@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engine Template — Admin JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/admin/admin-theme.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" style="position:sticky;z-index:100;border-bottom:1px solid var(--border-primary)">
+  <div class="container" style="max-width:100%">
+    <div class="navbar-inner">
+      <a href="/admin/index.html" class="brand-group-nav">
+        <div class="brand-icon-box">
+          <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+          <span class="brand-tagline">Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions" style="display:flex;align-items:center;gap:1rem">
+        <span class="badge badge-primary">Mode Admin</span>
+        <a href="/index.html" class="btn btn-ghost btn-sm" target="_blank"><i data-lucide="external-link"></i> Ke Website</a>
+        <button onclick="APP.logout()" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Menu Utama</div>
+    <a href="/admin/index.html" class="admin-nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="/admin/schools.html" class="admin-nav-item"><i data-lucide="school"></i> Data Sekolah &amp; Jurusan</a>
+    <a href="/admin/templates.html" class="admin-nav-item active"><i data-lucide="layout-template"></i> Engine Template</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Penjualan &amp; User</div>
+    <a href="/admin/payments.html" class="admin-nav-item"><i data-lucide="check-circle-2"></i> Konfirmasi Pembayaran <span class="nav-badge" id="sidebar-pending-count" style="display:none">0</span></a>
+    <a href="/admin/plans.html" class="admin-nav-item"><i data-lucide="credit-card"></i> Paket &amp; Harga</a>
+    <a href="/admin/users.html" class="admin-nav-item"><i data-lucide="users"></i> Pengguna</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Sistem</div>
+    <a href="#" class="admin-nav-item" onclick="event.preventDefault(); resetDb()" style="background:#ef4444 !important;color:#ffffff !important;border:1px solid #dc2626 !important;font-weight:700;box-shadow:0 2px 8px rgba(239,68,68,0.3)"><i data-lucide="refresh-cw" style="color:#ffffff"></i> Reset Database</a>
+  </aside>
+  
+  <!-- CONTENT -->
+  <main class="admin-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">Engine Template</h1>
+        <p style="color:var(--text-secondary)">Kelola template pertanyaan dan struktur laporan per jurusan</p>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-nav" style="max-width:700px">
+      <button class="tab-btn active" onclick="switchTab('tpl')" id="tab-btn-tpl"><i data-lucide="file-text"></i> Data Template</button>
+      <button class="tab-btn" onclick="switchTab('questions')" id="tab-btn-questions"><i data-lucide="help-circle"></i> Bank Pertanyaan</button>
+      <button class="tab-btn" onclick="switchTab('categories')" id="tab-btn-categories"><i data-lucide="layers"></i> Kategori & Tipe Kegiatan</button>
+    </div>
+
+    <!-- TAB: TEMPLATES -->
+    <div id="tab-tpl">
+      <div class="card" style="margin-bottom:2rem">
+        <div style="margin-bottom:1rem;text-align:right">
+          <button class="btn btn-primary" onclick="APP.notify('Fitur tambah template belum tersedia. Silakan gunakan yang ada.', 'info')"><i data-lucide="plus"></i> Buat Template Baru</button>
+        </div>
+        
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Template</th>
+                <th>Nama Jurusan / Template</th>
+                <th>Tipe</th>
+                <th>Judul Default</th>
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="template-list">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: QUESTIONS -->
+    <div id="tab-questions" style="display:none">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+          <div>
+            <label class="form-label" style="margin-bottom:0.25rem">Pilih Template Laporan:</label>
+            <select id="filter-tpl" class="form-select" onchange="loadQuestions()" style="width:280px"></select>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="APP.notify('Fitur kustomisasi pertanyaan sedang disiapkan.', 'info')"><i data-lucide="plus"></i> Tambah Pertanyaan</button>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Urutan</th>
+                <th>Bagian (Section)</th>
+                <th>Tipe Input</th>
+                <th>Pertanyaan / Label</th>
+                <th>Wajib?</th>
+              </tr>
+            </thead>
+            <tbody id="question-list">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: WORK CATEGORIES & ACTIVITY TYPES -->
+    <div id="tab-categories" style="display:none">
+      <!-- Work Categories -->
+      <div class="card" style="margin-bottom:2rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h3 style="font-size:1.1rem;font-weight:700;margin:0">Kategori Pekerjaan (Work Categories)</h3>
+          <button class="btn btn-primary btn-sm" onclick="APP.notify('Fitur tambah kategori sedang disiapkan.', 'info')"><i data-lucide="plus"></i> Tambah Kategori</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Kategori</th>
+                <th>Jurusan Terkait</th>
+                <th>Jumlah Tipe Kegiatan</th>
+              </tr>
+            </thead>
+            <tbody id="wc-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity Types -->
+      <div class="card" style="margin-bottom:2rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h3 style="font-size:1.1rem;font-weight:700;margin:0">Tipe Kegiatan (Activity Types)</h3>
+          <div style="display:flex;gap:0.75rem;align-items:center">
+            <select id="filter-wc" class="form-select" onchange="loadActivityTypes()" style="width:220px">
+              <option value="">Semua Kategori</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="APP.notify('Fitur tambah tipe kegiatan sedang disiapkan.', 'info')"><i data-lucide="plus"></i> Tambah Tipe</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Tipe Kegiatan</th>
+                <th>Kategori</th>
+                <th>Pertanyaan Teknis</th>
+              </tr>
+            </thead>
+            <tbody id="at-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Activity Questions Detail -->
+      <div class="card" id="aq-detail-card" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h3 style="font-size:1.1rem;font-weight:700;margin:0" id="aq-detail-title">Pertanyaan Teknis</h3>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('aq-detail-card').style.display='none'"><i data-lucide="x"></i> Tutup</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Urutan</th>
+                <th>Label Pertanyaan</th>
+                <th>Tipe Input</th>
+                <th>Placeholder</th>
+                <th>Wajib?</th>
+              </tr>
+            </thead>
+            <tbody id="aq-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script src="/scripts/db.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!APP.requireAdmin()) return;
+  
+  loadTemplates();
+  updateSidebarPendingBadge();
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+function updateSidebarPendingBadge() {
+  const payOrders = APP.storage.get('joki_payment_orders') || [];
+  const pending = payOrders.filter(o => o.status === 'pending').length;
+  const badge = document.getElementById('sidebar-pending-count');
+  if (badge) {
+    badge.textContent = pending;
+    badge.style.display = pending > 0 ? 'inline-block' : 'none';
+  }
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-btn-${tabId}`).classList.add('active');
+  
+  document.getElementById('tab-tpl').style.display = tabId === 'tpl' ? 'block' : 'none';
+  document.getElementById('tab-questions').style.display = tabId === 'questions' ? 'block' : 'none';
+  document.getElementById('tab-categories').style.display = tabId === 'categories' ? 'block' : 'none';
+  
+  if (tabId === 'questions' && document.getElementById('filter-tpl').options.length === 0) {
+    populateTplFilter();
+  }
+  if (tabId === 'categories') {
+    loadWorkCategories();
+    loadActivityTypes();
+  }
+}
+
+function loadTemplates() {
+  const tpls = DB.templates.getAll();
+  const tbody = document.getElementById('template-list');
+  
+  tbody.innerHTML = tpls.map(t => `
+    <tr>
+      <td style="font-family:monospace;font-size:0.8rem">${t.id}</td>
+      <td style="font-weight:600">${t.name}</td>
+      <td><span class="badge badge-neutral">${t.departmentType}</span></td>
+      <td>${t.reportTitle.substring(0, 30)}...</td>
+      <td style="text-align:right">
+        <button class="btn btn-ghost btn-sm" onclick="switchTab('questions'); document.getElementById('filter-tpl').value='${t.id}'; loadQuestions();"><i data-lucide="settings"></i> Konfigurasi</button>
+      </td>
+    </tr>
+  `).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function populateTplFilter() {
+  const tpls = DB.templates.getAll();
+  const select = document.getElementById('filter-tpl');
+  select.innerHTML = tpls.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  loadQuestions();
+}
+
+function loadQuestions() {
+  const tplId = document.getElementById('filter-tpl').value;
+  if (!tplId) return;
+  
+  const questions = DB.questions.getByTemplate(tplId);
+  const tbody = document.getElementById('question-list');
+  
+  if (questions.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Tidak ada pertanyaan untuk template ini</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = questions.map((q, idx) => `
+    <tr>
+      <td>${q.order}</td>
+      <td><span class="badge badge-primary">${q.sectionKey}</span></td>
+      <td><code>${q.type}</code></td>
+      <td style="font-weight:600">${q.label}</td>
+      <td>
+        ${q.required 
+          ? '<i data-lucide="check-circle-2" style="color:#86efac;width:16px;height:16px"></i> Ya' 
+          : '<i data-lucide="x-circle" style="color:var(--text-muted);width:16px;height:16px"></i> Tidak'}
+      </td>
+    </tr>
+  `).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+// ====== WORK CATEGORIES & ACTIVITY TYPES ======
+function loadWorkCategories() {
+  const wcs = DB.workCategories.getAll();
+  const ats = DB.activityTypes.getAll();
+  const tbody = document.getElementById('wc-list');
+  
+  if (wcs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Belum ada kategori pekerjaan</td></tr>';
+    return;
+  }
+  
+  // Populate filter dropdown
+  const filterWc = document.getElementById('filter-wc');
+  if (filterWc.options.length <= 1) {
+    filterWc.innerHTML = '<option value="">Semua Kategori</option>' + 
+      wcs.map(wc => `<option value="${wc.id}">${wc.name}</option>`).join('');
+  }
+  
+  tbody.innerHTML = wcs.map(wc => {
+    const typeCount = ats.filter(at => at.workCategoryId === wc.id).length;
+    const deptNames = (wc.departments || []).join(', ') || '-';
+    return `
+    <tr>
+      <td style="font-family:monospace;font-size:0.8rem">${wc.id}</td>
+      <td style="font-weight:600">${wc.name}</td>
+      <td><span class="badge badge-neutral" style="font-size:0.75rem">${deptNames}</span></td>
+      <td><span class="badge badge-primary">${typeCount} tipe</span></td>
+    </tr>`;
+  }).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function loadActivityTypes() {
+  const filterVal = document.getElementById('filter-wc')?.value || '';
+  let ats = DB.activityTypes.getAll();
+  if (filterVal) {
+    ats = ats.filter(at => at.workCategoryId === filterVal);
+  }
+  
+  const wcs = DB.workCategories.getAll();
+  const aqs = DB.activityQuestions.getAll();
+  const tbody = document.getElementById('at-list');
+  
+  if (ats.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Tidak ada tipe kegiatan ditemukan</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = ats.map(at => {
+    const wc = wcs.find(w => w.id === at.workCategoryId);
+    const wcName = wc ? wc.name : '-';
+    const qCount = aqs.filter(aq => aq.activityTypeId === at.id).length;
+    return `
+    <tr>
+      <td style="font-family:monospace;font-size:0.8rem">${at.id}</td>
+      <td style="font-weight:600">${at.name}</td>
+      <td><span class="badge badge-neutral">${wcName}</span></td>
+      <td>
+        <button class="btn btn-ghost btn-sm" onclick="showActivityQuestions('${at.id}', '${at.name.replace(/'/g, "\\'")}')"
+          style="color:var(--primary-light)">
+          <i data-lucide="list" style="width:14px;height:14px"></i> ${qCount} pertanyaan
+        </button>
+      </td>
+    </tr>`;
+  }).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function showActivityQuestions(actTypeId, actTypeName) {
+  const qs = DB.activityQuestions.getByActivityType(actTypeId);
+  const card = document.getElementById('aq-detail-card');
+  const title = document.getElementById('aq-detail-title');
+  const tbody = document.getElementById('aq-list');
+  
+  title.textContent = `Pertanyaan Teknis — ${actTypeName}`;
+  card.style.display = 'block';
+  
+  if (qs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Tidak ada pertanyaan teknis untuk tipe ini</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = qs.map(q => `
+    <tr>
+      <td>${q.order}</td>
+      <td style="font-weight:600">${q.label}</td>
+      <td><code>${q.type || 'text'}</code></td>
+      <td style="color:var(--text-muted);font-size:0.85rem">${q.placeholder || '-'}</td>
+      <td>
+        ${q.required 
+          ? '<i data-lucide="check-circle-2" style="color:#86efac;width:16px;height:16px"></i> Ya' 
+          : '<i data-lucide="x-circle" style="color:var(--text-muted);width:16px;height:16px"></i> Tidak'}
+      </td>
+    </tr>
+  `).join('');
+  
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
+

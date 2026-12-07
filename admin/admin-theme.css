@@ -1,0 +1,456 @@
+/* Shared Light Theme for JokiLaporan.id Admin Panel */
+:root {
+  --ui-bg: #f8fafc;
+  --ui-card: #ffffff;
+  --ui-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --primary-light: #2563eb;
+  --border-primary: #e2e8f0;
+  --border: #e2e8f0;
+  --bg-card: #ffffff;
+  --bg-glass: #eff6ff;
+}
+
+html, body {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+}
+
+.brand-group-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.brand-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.brand-tagline {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.nav-profile-trigger {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.nav-profile-menu {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+}
+
+.nav-profile-name {
+  color: #0f172a !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.nav-profile-logout {
+  color: #334155 !important;
+}
+
+.nav-profile-logout:hover {
+  background: #f8fafc !important;
+}
+
+.admin-sidebar,
+.admin-nav {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.admin-sidebar-title {
+  color: #64748b !important;
+}
+
+.admin-nav-item {
+  color: #475569 !important;
+  border-radius: 10px !important;
+}
+
+.admin-nav-item:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.admin-nav-item.active {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  font-weight: 700 !important;
+}
+
+.card,
+.stat-card,
+.order-card,
+.modal-box,
+.modal-content {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+  color: #334155 !important;
+}
+
+.order-card.status-pending { border-left: 4px solid #f59e0b !important; }
+.order-card.status-paid { border-left: 4px solid #10b981 !important; }
+.order-card.status-rejected { border-left: 4px solid #ef4444 !important; }
+
+.detail-box {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+h1, h2, h3, h4, .stat-value, .stat-card-value, .detail-val {
+  color: #0f172a !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.stat-value, .stat-card-value {
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+}
+
+.text-muted, .stat-label, .detail-label {
+  color: #475569 !important;
+}
+
+.filter-tab {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+.filter-tab:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.filter-tab.active {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.form-input,
+select.form-input,
+textarea.form-input,
+.note-input {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.form-input:focus,
+select.form-input:focus,
+textarea.form-input:focus,
+.note-input:focus {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+select option,
+select.form-input option {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+.btn-outline {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+.btn-outline:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+.btn-ghost {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+.btn-ghost:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.btn-confirm {
+  background: #dcfce7 !important;
+  border: 1px solid #86efac !important;
+  color: #166534 !important;
+}
+
+.btn-reject {
+  background: #fee2e2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+.badge-primary {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+.badge-neutral {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.badge-pending {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1px solid #fde68a !important;
+}
+
+.badge-paid {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #86efac !important;
+}
+
+.badge-rejected {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fca5a5 !important;
+}
+
+table {
+  border-collapse: collapse !important;
+  width: 100%;
+}
+
+table th {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 0.65rem 0.75rem !important;
+}
+
+table td {
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 0.65rem 0.75rem !important;
+}
+
+/* Tab Navigation (.tab-nav & .tab-btn) */
+.tab-nav {
+  background: #eff6ff !important;
+  border: 1.5px solid #bfdbfe !important;
+  border-radius: 14px !important;
+  padding: 0.4rem !important;
+  gap: 0.45rem !important;
+}
+
+.tab-btn {
+  background: #dbeafe !important;
+  color: #1e40af !important;
+  border: 1px solid #93c5fd !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+}
+
+.tab-btn:hover {
+  background: #bfdbfe !important;
+  color: #1e3a8a !important;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+}
+
+/* Payments Page: Filter Tabs & Colored Order Cards */
+.filter-tab.tab-pending {
+  background: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+  font-weight: 700 !important;
+}
+.filter-tab.tab-pending.active {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+  border-color: #ca8a04 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35) !important;
+}
+
+.filter-tab.tab-paid {
+  background: #dcfce7 !important;
+  border-color: #86efac !important;
+  color: #166534 !important;
+  font-weight: 700 !important;
+}
+.filter-tab.tab-paid.active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+}
+
+.filter-tab.tab-rejected {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+  font-weight: 700 !important;
+}
+.filter-tab.tab-rejected.active {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35) !important;
+}
+
+.filter-tab:not(.tab-pending):not(.tab-paid):not(.tab-rejected) {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+.filter-tab:not(.tab-pending):not(.tab-paid):not(.tab-rejected).active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+.order-card.pending-card {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+  border: 1.5px solid #eab308 !important;
+  color: #0f172a !important;
+}
+.order-card.pending-card .order-card-top,
+.order-card.pending-card .order-card-top span,
+.order-card.pending-card .order-card-top strong {
+  color: #0f172a !important;
+}
+.order-card.pending-card .order-card-actions {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+.order-card.paid-card {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: 1.5px solid #34d399 !important;
+  color: #ffffff !important;
+}
+.order-card.paid-card .order-card-top,
+.order-card.paid-card .order-card-top span:not(.badge):not(.status-paid),
+.order-card.paid-card .order-card-top strong {
+  color: #ffffff !important;
+}
+.order-card.paid-card .order-card-actions {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.order-card.rejected-card {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border: 1.5px solid #f87171 !important;
+  color: #ffffff !important;
+}
+.order-card.rejected-card .order-card-top,
+.order-card.rejected-card .order-card-top span:not(.badge):not(.status-rejected),
+.order-card.rejected-card .order-card-top strong {
+  color: #ffffff !important;
+}
+.order-card.rejected-card .order-card-actions {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.order-card .order-card-body {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  margin: 0 0.75rem !important;
+  color: #000000 !important;
+}
+.order-card.pending-card .order-card-top > div {
+  color: #000000 !important;
+  font-weight: 600;
+}
+.order-card.paid-card .order-card-top > div,
+.order-card.rejected-card .order-card-top > div {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.order-card .order-detail-label {
+  color: #000000 !important;
+  font-weight: 700 !important;
+  opacity: 0.85;
+}
+.order-card .order-detail-value {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+.order-card .order-detail-value[style*="#86efac"],
+.order-card .order-detail-value a {
+  color: #15803d !important;
+  font-weight: 800 !important;
+}
+.order-card .order-card-body strong {
+  color: #000000 !important;
+}
+.order-card .order-card-top .badge,
+.order-card .order-card-top .status-pending,
+.order-card .order-card-top .status-paid,
+.order-card .order-card-top .status-rejected {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}

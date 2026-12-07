@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Pembayaran — Admin JokiLaporan.id</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+    <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .filter-tab {
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab:hover { border-color: var(--primary); color: var(--primary-light); }
+    .filter-tab.active {
+      background: rgba(37,99,235,0.15);
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+    .filter-tab.tab-pending.active { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); color: #fcd34d; }
+    .filter-tab.tab-paid.active { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.5); color: #86efac; }
+    .filter-tab.tab-rejected.active { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+
+    /* Order card */
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      transition: all 0.2s;
+    }
+    .order-card:hover { border-color: rgba(37,99,235,0.25); }
+    .order-card.pending-card { border-left: 4px solid rgba(245,158,11,0.6); }
+    .order-card.paid-card   { border-left: 4px solid rgba(34,197,94,0.6); }
+    .order-card.rejected-card { border-left: 4px solid rgba(239,68,68,0.6); }
+
+    .order-card-top {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-card-body {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .order-detail-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 130px;
+    }
+    .order-detail-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+    .order-detail-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .order-card-actions {
+      padding: 0.875rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Stat row */
+    .payment-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) { .payment-stats { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 500px) { .payment-stats { grid-template-columns: 1fr; } }
+
+    /* Modal confirm detail */
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row-label { color: var(--text-secondary); }
+    .detail-row-value { font-weight: 600; color: var(--text-primary); }
+
+    /* WA link inside admin */
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #4ade80;
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .wa-link:hover { color: #22c55e; }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+    .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state h3 { font-size: 1.2rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.4rem; }
+
+    /* Note input */
+    .note-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.875rem;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 70px;
+      font-family: inherit;
+      margin-top: 0.75rem;
+    }
+    .note-input:focus { outline: none; border-color: var(--primary); }
+
+    .confirm-actions-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-confirm { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.4); color: #86efac; }
+    .btn-confirm:hover { background: rgba(34,197,94,0.3); }
+    .btn-reject { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+    .btn-reject:hover { background: rgba(239,68,68,0.25); }
+
+    .badge-pending  { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+    .badge-paid     { background: rgba(34,197,94,0.15);  color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-rejected { background: rgba(239,68,68,0.15);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  </style>
+  <link rel="stylesheet" href="/admin/admin-theme.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" style="position:sticky;z-index:100;border-bottom:1px solid var(--border-primary)">
+  <div class="container" style="max-width:100%">
+    <div class="navbar-inner">
+      <a href="/admin/index.html" class="brand-group-nav">
+        <div class="brand-icon-box">
+          <i data-lucide="graduation-cap" style="width:21px;height:21px"></i>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">JokiLaporan<span style="color:#2563eb">.id</span></span>
+          <span class="brand-tagline">Admin Panel</span>
+        </div>
+      </a>
+      <div class="navbar-actions" style="display:flex;align-items:center;gap:1rem">
+        <span class="badge badge-primary">Mode Admin</span>
+        <a href="/index.html" class="btn btn-ghost btn-sm" target="_blank"><i data-lucide="external-link"></i> Ke Website</a>
+        <button onclick="APP.logout()" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title">Menu Utama</div>
+    <a href="/admin/index.html" class="admin-nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+    <a href="/admin/schools.html" class="admin-nav-item"><i data-lucide="school"></i> Data Sekolah &amp; Jurusan</a>
+    <a href="/admin/templates.html" class="admin-nav-item"><i data-lucide="layout-template"></i> Engine Template</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Penjualan &amp; User</div>
+    <a href="/admin/payments.html" class="admin-nav-item active"><i data-lucide="check-circle-2"></i> Konfirmasi Pembayaran <span class="nav-badge" id="sidebar-pending-count">0</span></a>
+    <a href="/admin/plans.html" class="admin-nav-item"><i data-lucide="credit-card"></i> Paket &amp; Harga</a>
+    <a href="/admin/users.html" class="admin-nav-item"><i data-lucide="users"></i> Pengguna</a>
+
+    <div class="admin-sidebar-title" style="margin-top:1.5rem">Sistem</div>
+    <a href="#" class="admin-nav-item" onclick="event.preventDefault(); resetDb()" style="background:#ef4444 !important;color:#ffffff !important;border:1px solid #dc2626 !important;font-weight:700;box-shadow:0 2px 8px rgba(239,68,68,0.3)"><i data-lucide="refresh-cw" style="color:#ffffff"></i> Reset Database</a>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="admin-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">Konfirmasi Pembayaran</h1>
+        <p style="color:var(--text-secondary)">Verifikasi transfer manual dari klien — Konfirmasi atau Tolak pesanan</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center">
+        <button class="btn btn-outline btn-sm" onclick="loadPayments()">
+          <i data-lucide="refresh-cw"></i> Refresh
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="openWaSettingsModal()">
+          <i data-lucide="settings"></i> Setting WA API
+        </button>
+        <a href="https://wa.me/6287758175436" target="_blank" class="btn btn-sm" style="background:#25d366;color:white;border:none;display:inline-flex;align-items:center;gap:0.5rem">
+          <i data-lucide="message-circle"></i> Buka WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="payment-stats">
+      <div class="stat-card" style="border-left:4px solid rgba(245,158,11,0.5)">
+        <div class="stat-card-label">Menunggu Konfirmasi</div>
+        <div class="stat-card-value" id="stat-pending" style="color:#fcd34d">0</div>
+        <div class="stat-card-change" style="color:#fcd34d">Perlu tindakan segera</div>
+      </div>
+      <div class="stat-card" style="border-left:4px solid rgba(34,197,94,0.5)">
+        <div class="stat-card-label">Dikonfirmasi (Bulan Ini)</div>
+        <div class="stat-card-value" id="stat-paid" style="color:#86efac">0</div>
+        <div class="stat-card-change up">Pembayaran valid</div>
+      </div>
+      <div class="stat-card" style="border-left:4px solid rgba(239,68,68,0.5)">
+        <div class="stat-card-label">Ditolak</div>
+        <div class="stat-card-value" id="stat-rejected" style="color:#fca5a5">0</div>
+        <div class="stat-card-change">Transfer tidak valid</div>
+      </div>
+      <div class="stat-card" style="border-left:4px solid rgba(56,189,248,0.5)">
+        <div class="stat-card-label">Total Pendapatan Terkonfirmasi</div>
+        <div class="stat-card-value" id="stat-revenue" style="color:#38bdf8">Rp 0</div>
+        <div class="stat-card-change">Sudah dikonfirmasi</div>
+      </div>
+    </div>
+
+    <!-- INFO BANNER -->
+    <div style="background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);border-radius:var(--radius-xl);padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:flex-start;gap:1rem">
+      <i data-lucide="info" style="color:#38bdf8;flex-shrink:0;margin-top:2px"></i>
+      <div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6">
+        <strong style="color:var(--text-primary)">Alur Konfirmasi Manual:</strong>
+        Klien transfer → Kirim bukti via WhatsApp → Kamu cek di WA → Konfirmasi di sini → Status pesanan klien otomatis diperbarui.
+        <br>Klik <strong>"+ Tambah Pesanan Manual"</strong> untuk mencatat pesanan yang masuk via WhatsApp.
+      </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">
+      <div class="filter-tabs" style="margin:0">
+        <button class="filter-tab tab-pending active" onclick="filterPayments('pending',this)">⏳ Menunggu</button>
+        <button class="filter-tab tab-paid" onclick="filterPayments('paid',this)">✅ Dikonfirmasi</button>
+        <button class="filter-tab tab-rejected" onclick="filterPayments('rejected',this)">❌ Ditolak</button>
+        <button class="filter-tab" onclick="filterPayments('all',this)">📋 Semua</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openAddOrder()">
+        <i data-lucide="plus"></i> + Tambah Pesanan Manual
+      </button>
+    </div>
+
+    <!-- ORDER LIST -->
+    <div id="orders-container">
+      <!-- Rendered by JS -->
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- MODAL: Konfirmasi / Detail -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalConfirm">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="check-circle-2"></i> Detail & Konfirmasi Pesanan</h3>
+      <button class="modal-close" onclick="closeModal('modalConfirm')">×</button>
+    </div>
+
+    <input type="hidden" id="confirm-order-id">
+
+    <div id="confirm-detail-rows" style="margin-bottom:1rem">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div>
+      <label style="font-size:0.82rem;color:var(--text-secondary);display:block;margin-bottom:0.4rem">
+        Catatan Admin (opsional)
+      </label>
+      <textarea id="confirm-note" class="note-input" placeholder="Contoh: Transfer diterima, nominal sesuai. Atau alasan penolakan..."></textarea>
+    </div>
+
+    <div class="confirm-actions-row">
+      <button class="btn btn-confirm btn-lg" style="flex:1" onclick="confirmPayment('paid')">
+        <i data-lucide="check-circle-2"></i> Konfirmasi — Sudah Bayar
+      </button>
+      <button class="btn btn-reject" onclick="confirmPayment('rejected')">
+        <i data-lucide="x-circle"></i> Tolak
+      </button>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem;text-align:center">
+      Mengkonfirmasi akan mengubah status paket klien menjadi aktif secara otomatis.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- MODAL: Setting Notifikasi WA API -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalWaSettings">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="message-square"></i> Pengaturan Notifikasi WhatsApp</h3>
+      <button class="modal-close" onclick="closeModal('modalWaSettings')">×</button>
+    </div>
+
+    <div style="margin-bottom:1rem">
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;line-height:1.5">
+        Notifikasi otomatis dikirim ke nomor WhatsApp klien begitu Anda menekan tombol <strong>Konfirmasi — Sudah Bayar</strong> atau <strong>Tolak</strong>.
+      </p>
+
+      <!-- QR Code & Device Status -->
+      <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1.25rem;text-align:center">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+          <span style="font-size:0.85rem;font-weight:600">Status Koneksi WA:</span>
+          <span id="wa-connection-badge" class="badge badge-warning" style="font-size:0.75rem">⏳ Cek Status...</span>
+        </div>
+
+        <div id="wa-qr-container" style="display:block;margin:0.5rem 0">
+          <p id="wa-qr-status-text" style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.5rem">
+            Buka WhatsApp di HP &gt; Menu (titik tiga) &gt; <strong>Perangkat Tertaut</strong> &gt; <strong>Tautkan Perangkat</strong> &gt; Scan QR di bawah:
+          </p>
+          <div style="position:relative;display:inline-block">
+            <img id="wa-qr-img" src="/assets/fonnte-qr.png" alt="Scan QR WhatsApp Fonnte" style="max-width:180px;height:auto;background:white;padding:8px;border-radius:8px;display:inline-block;box-shadow:0 4px 12px rgba(0,0,0,0.3)">
+          </div>
+          <div style="margin-top:0.5rem">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="loadLiveQr()" style="font-size:0.75rem">
+              <i data-lucide="refresh-cw"></i> Ambil QR Baru (Jika Kadaluarsa)
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top:0.75rem">
+          <button type="button" class="btn btn-outline btn-sm" onclick="checkFonnteStatus()">
+            <i data-lucide="check-circle"></i> Periksa Status Koneksi
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label" style="display:flex;align-items:center;justify-content:space-between">
+          <span>Device Token Fonnte</span>
+          <span style="font-size:0.75rem;color:var(--primary-light)">Otomatis Background</span>
+        </label>
+        <input type="text" id="setting-fonnte-token" class="form-input" placeholder="Dikonfigurasi di Environment Variables Vercel" style="font-family:monospace" disabled>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem">
+          Token device Fonnte dibaca aman dari Environment Variables Vercel. Nomor admin dapat diatur di bawah.
+        </p>
+      </div>
+
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nomor WhatsApp Admin</label>
+        <input type="text" id="setting-admin-wa" class="form-input" placeholder="6287758175436">
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:0.6rem;background:rgba(255,255,255,0.03);padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:1.5rem">
+        <input type="checkbox" id="setting-auto-wa-web" style="accent-color:var(--primary);margin-top:0.2rem">
+        <label for="setting-auto-wa-web" style="font-size:0.82rem;cursor:pointer;color:var(--text-secondary)">
+          <strong>Buka WhatsApp Web Otomatis</strong><br>
+          Jika belum scan QR atau kuota habis, sistem otomatis membuka WhatsApp Web dengan teks dan link download yang sudah terisi lengkap.
+        </label>
+      </div>
+
+      <div style="display:flex;gap:0.75rem">
+        <button class="btn btn-primary" style="flex:1" onclick="saveWaSettings()">
+          <i data-lucide="save"></i> Simpan Pengaturan
+        </button>
+        <button class="btn btn-outline" onclick="testWaSend()">
+          <i data-lucide="send"></i> Tes Kirim
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- MODAL: Tambah Pesanan Manual -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalAddOrder">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <h3 class="modal-title"><i data-lucide="plus-circle"></i> Tambah Pesanan Manual</h3>
+      <button class="modal-close" onclick="closeModal('modalAddOrder')">×</button>
+    </div>
+
+    <form onsubmit="saveManualOrder(event)">
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nama Klien</label>
+        <input type="text" id="add-name" class="form-input" required placeholder="Nama lengkap">
+      </div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nomor WhatsApp Klien</label>
+        <input type="text" id="add-wa" class="form-input" placeholder="Contoh: 08123456789">
+      </div>
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group">
+          <label class="form-label">Paket</label>
+          <select id="add-plan" class="form-select" required onchange="updateAddPrice()">
+            <option value="pro">Pro — Rp 30.000</option>
+            <option value="premium">Premium — Rp 50.000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Metode Bayar</label>
+          <select id="add-method" class="form-select">
+            <option value="dana">DANA</option>
+            <option value="seabank">SeaBank</option>
+            <option value="other">Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label class="form-label">Nominal Transfer (Rp)</label>
+        <input type="number" id="add-amount" class="form-input" placeholder="30000" min="0">
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Status Awal</label>
+        <select id="add-status" class="form-select">
+          <option value="pending">Menunggu Konfirmasi</option>
+          <option value="paid">Langsung Konfirmasi (Sudah Bayar)</option>
+        </select>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalAddOrder')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Pesanan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/scripts/packages.js"></script>
+<script src="/scripts/app.js"></script>
+<script src="/scripts/db.js"></script>
+
+<script>
+// ─── Storage key for payment orders ──────────────────────────────────────────
+const PAY_KEY = 'joki_payment_orders';
+const WA_NUMBER = '6287758175436';
+
+let allPaymentOrders = [];
+let currentFilter = 'pending';
+
+// ─── Plan price map ───────────────────────────────────────────────────────────
+const PLAN_PRICE = (typeof PACKAGES !== 'undefined') ? {
+  pro: PACKAGES.pro.price,
+  premium: PACKAGES.premium.price
+} : { pro: 30000, premium: 50000 };
+
+const PLAN_LABEL = {
+  free: 'Basic (Gratis)',
+  basic: 'Basic (Gratis)',
+  pro: 'Pro',
+  premium: 'Premium (AI-Assisted)'
+};
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (!APP.requireAdmin()) return;
+
+  // Merge localStorage orders (from clients) into payment orders if not already tracked
+  syncClientOrders();
+  loadPayments();
+  updateSidebarBadge();
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+});
+
+// ─── Sync orders created by clients from payment.js ─────────────────────────
+function syncClientOrders() {
+  const clientOrders = APP.getAllOrders() || [];
+  let payOrders = APP.storage.get(PAY_KEY) || [];
+  const existingIds = new Set(payOrders.map(o => o.id));
+
+  clientOrders.forEach(order => {
+    if (!existingIds.has(order.id) && order.planId !== 'free' && order.planId !== 'basic') {
+      // Get user info
+      const users = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+      const u = users.find(x => x.id === order.userId);
+      payOrders.push({
+        id: order.id,
+        clientName: u?.name || order.formData?.namaSiswa || 'Tidak Diketahui',
+        clientWa: '',
+        plan: order.planId,
+        method: 'dana', // default
+        amount: PLAN_PRICE[order.planId] || 0,
+        status: 'pending',
+        note: '',
+        createdAt: order.createdAt,
+        confirmedAt: null,
+        formData: order.formData || {}
+      });
+    }
+  });
+
+  APP.storage.set(PAY_KEY, payOrders);
+}
+
+// ─── Load & render ────────────────────────────────────────────────────────────
+function loadPayments() {
+  syncClientOrders();
+  allPaymentOrders = APP.storage.get(PAY_KEY) || [];
+
+  // Update stats
+  const pending = allPaymentOrders.filter(o => o.status === 'pending').length;
+  const paid = allPaymentOrders.filter(o => o.status === 'paid').length;
+  const rejected = allPaymentOrders.filter(o => o.status === 'rejected').length;
+  const revenue = allPaymentOrders.filter(o => o.status === 'paid').reduce((s, o) => s + (o.amount || 0), 0);
+
+  document.getElementById('stat-pending').textContent = pending;
+  document.getElementById('stat-paid').textContent = paid;
+  document.getElementById('stat-rejected').textContent = rejected;
+  document.getElementById('stat-revenue').textContent = 'Rp ' + revenue.toLocaleString('id-ID');
+
+  updateSidebarBadge(pending);
+  renderOrders(currentFilter);
+}
+
+function updateSidebarBadge(count) {
+  const badge = document.getElementById('sidebar-pending-count');
+  if (!badge) return;
+  const pending = count !== undefined ? count : (APP.storage.get(PAY_KEY) || []).filter(o => o.status === 'pending').length;
+  badge.textContent = pending;
+  badge.style.display = pending > 0 ? 'inline-block' : 'none';
+}
+
+function filterPayments(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderOrders(status);
+}
+
+function renderOrders(filter) {
+  const container = document.getElementById('orders-container');
+  let list = filter === 'all'
+    ? [...allPaymentOrders].reverse()
+    : allPaymentOrders.filter(o => o.status === filter).reverse();
+
+  if (list.length === 0) {
+    const msgs = {
+      pending: 'Tidak ada pesanan yang menunggu konfirmasi 🎉',
+      paid: 'Belum ada pesanan yang dikonfirmasi bulan ini',
+      rejected: 'Tidak ada pesanan yang ditolak',
+      all: 'Belum ada pesanan masuk'
+    };
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${filter === 'pending' ? '✅' : '📋'}</div>
+        <h3>${msgs[filter] || 'Tidak ada data'}</h3>
+        <p style="margin-top:0.5rem;font-size:0.85rem">Pesanan baru dari klien akan muncul di sini secara otomatis.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(order => {
+    const statusClass = order.status === 'paid' ? 'paid-card' : order.status === 'rejected' ? 'rejected-card' : 'pending-card';
+    const statusBadge = order.status === 'paid'
+      ? '<span class="status-paid">✅ Dikonfirmasi</span>'
+      : order.status === 'rejected'
+        ? '<span class="status-rejected">❌ Ditolak</span>'
+        : '<span class="status-pending">⏳ Menunggu</span>';
+
+    const planLabel = PLAN_LABEL[order.plan] || order.plan;
+    const planBadge = order.plan === 'premium'
+      ? 'badge-warning' : order.plan === 'pro' ? 'badge-primary' : 'badge-neutral';
+
+    const waLink = order.clientWa
+      ? `<a href="https://wa.me/${order.clientWa.replace(/\D/g,'')}" target="_blank" class="wa-link"><i data-lucide="message-circle" style="width:13px;height:13px"></i> ${order.clientWa}</a>`
+      : '<span style="color:var(--text-muted);font-size:0.82rem">—</span>';
+
+    const confirmedDate = order.confirmedAt
+      ? `<br><span style="font-size:0.78rem;color:var(--text-muted)">Dikonfirmasi: ${formatDt(order.confirmedAt)}</span>`
+      : '';
+
+    const isPkwu = order.formData && (order.formData.reportType === 'pkwu' || Boolean(order.formData.namaKelompok));
+    const reportBadge = isPkwu
+      ? `<span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;font-size:0.72rem"><i data-lucide="shopping-bag" style="width:12px;height:12px"></i> PKWU: ${escHtml(order.formData.namaProduk || order.formData.namaKelompok || 'Wirausaha')}</span>`
+      : `<span class="badge badge-primary" style="font-size:0.72rem"><i data-lucide="file-text" style="width:12px;height:12px"></i> PKL${order.formData?.jurusan ? ': ' + escHtml(order.formData.jurusan) : ''}</span>`;
+
+    return `
+    <div class="order-card ${statusClass}" id="card-${order.id}">
+      <div class="order-card-top">
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+          <span style="font-family:monospace;font-weight:700;color:var(--primary-light)">${order.id}</span>
+          ${reportBadge}
+          <span class="badge ${planBadge}">${planLabel}</span>
+          ${statusBadge}
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">${formatDt(order.createdAt)}${confirmedDate}</div>
+      </div>
+      <div class="order-card-body">
+        <div class="order-detail-group">
+          <div class="order-detail-label">Nama Klien</div>
+          <div class="order-detail-value">${escHtml(order.clientName || '—')}</div>
+        </div>
+        <div class="order-detail-group">
+          <div class="order-detail-label">WhatsApp</div>
+          <div class="order-detail-value">${waLink}</div>
+        </div>
+        <div class="order-detail-group">
+          <div class="order-detail-label">Metode Bayar</div>
+          <div class="order-detail-value">${formatMethod(order.method)}</div>
+        </div>
+        <div class="order-detail-group">
+          <div class="order-detail-label">Nominal</div>
+          <div class="order-detail-value" style="color:#86efac">Rp ${(order.amount||0).toLocaleString('id-ID')}</div>
+        </div>
+        ${order.note ? `<div class="order-detail-group" style="min-width:200px"><div class="order-detail-label">Catatan</div><div class="order-detail-value" style="font-weight:400;font-size:0.85rem;color:var(--text-secondary)">${escHtml(order.note)}</div></div>` : ''}
+      </div>
+      <div class="order-card-actions">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          ${order.status === 'pending' ? `
+            <button class="btn btn-confirm btn-sm" onclick="openConfirmModal('${order.id}')">
+              <i data-lucide="check-circle-2"></i> Konfirmasi Bayar
+            </button>
+            <button class="btn btn-reject btn-sm" onclick="quickReject('${order.id}')">
+              <i data-lucide="x-circle"></i> Tolak
+            </button>
+          ` : ''}
+          ${order.status !== 'pending' ? `
+            <button class="btn btn-outline btn-sm" onclick="resetToPending('${order.id}')">
+              <i data-lucide="rotate-ccw"></i> Reset ke Menunggu
+            </button>
+          ` : ''}
+          <button class="btn btn-ghost btn-sm" onclick="deleteOrder('${order.id}')">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+        ${order.clientWa ? `
+        <a href="https://wa.me/${order.clientWa.replace(/\D/g,'')}?text=Halo+${encodeURIComponent(order.clientName||'')},+${order.status==='paid'?'pembayaran+kamu+sudah+kami+konfirmasi!+Laporan+sedang+diproses.+Terima+kasih!':'ada+masalah+dengan+pembayaran+kamu.+Mohon+konfirmasi+ulang.'}" target="_blank" class="btn btn-sm" style="background:#25d366;color:white;border:none;display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem">
+          <i data-lucide="message-circle"></i> Balas WA
+        </a>
+        ` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+// ─── Open confirm modal ────────────────────────────────────────────────────
+function openConfirmModal(orderId) {
+  const order = allPaymentOrders.find(o => o.id === orderId);
+  if (!order) return;
+
+  document.getElementById('confirm-order-id').value = orderId;
+  document.getElementById('confirm-note').value = order.note || '';
+
+  const rows = [
+    { label: 'ID Pesanan', value: `<span style="font-family:monospace;color:var(--primary-light)">${order.id}</span>` },
+    { label: 'Klien', value: escHtml(order.clientName || '—') },
+    { label: 'Paket', value: `<span class="badge ${order.plan === 'premium' ? 'badge-warning' : 'badge-primary'}">${PLAN_LABEL[order.plan] || order.plan}</span>` },
+    { label: 'Metode', value: formatMethod(order.method) },
+    { label: 'Nominal', value: `<strong style="color:#86efac">Rp ${(order.amount||0).toLocaleString('id-ID')}</strong>` },
+    { label: 'Tanggal', value: formatDt(order.createdAt) },
+  ];
+
+  document.getElementById('confirm-detail-rows').innerHTML = rows.map(r =>
+    `<div class="detail-row"><span class="detail-row-label">${r.label}</span><span class="detail-row-value">${r.value}</span></div>`
+  ).join('');
+
+  openModal('modalConfirm');
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+// ─── WA Link Builder ──────────────────────────────────────────────────────
+function buildClientWaLink(order, status, note = '') {
+  if (!order.clientWa) return null;
+  const waNumber = order.clientWa.replace(/\D/g, '').replace(/^0/, '62');
+  const planLabel = { pro: 'Pro (Rp 30.000)', premium: 'Premium AI (Rp 50.000)', basic: 'Basic (Gratis)', free: 'Basic (Gratis)' }[order.plan] || order.plan;
+  const resultUrl = `/result.html?id=${encodeURIComponent(order.id)}`;
+
+  const isPkwu = order.formData && (order.formData.reportType === 'pkwu' || Boolean(order.formData.namaKelompok));
+  const reportTypeName = isPkwu
+    ? `laporan PKWU (${order.formData.namaProduk || order.formData.namaKelompok || 'Wirausaha'})`
+    : 'laporan PKL';
+
+  let text = '';
+  if (status === 'paid') {
+    text =
+      `✅ *Pembayaran Dikonfirmasi!*\n\n` +
+      `Halo ${order.clientName || 'Kak'} 👋\n\n` +
+      `Pembayaran pesanan ${reportTypeName} kamu sudah *dikonfirmasi* oleh admin JokiLaporan.id!\n\n` +
+      `📋 *Detail Pesanan:*\n` +
+      `• ID: \`${order.id}\`\n` +
+      `• Paket: *${planLabel}*\n` +
+      `• Status: ✅ Lunas & Aktif\n\n` +
+      `🎉 Kamu sekarang bisa *mengunduh file Word (.DOCX) & PDF bersih* tanpa watermark!\n\n` +
+      `👉 Klik link ini untuk unduh:\n${resultUrl}\n\n` +
+      `Terima kasih sudah mempercayakan ${reportTypeName} kamu ke JokiLaporan.id 🙏\n` +
+      `_Tim JokiLaporan.id_`;
+  } else {
+    text =
+      `❌ *Pembayaran Belum Disetujui*\n\n` +
+      `Halo ${order.clientName || 'Kak'} 👋\n\n` +
+      `Maaf, pembayaran untuk pesanan \`${order.id}\` belum dapat disetujui.\n\n` +
+      `📍 *Catatan Admin:*\n${note || 'Bukti transfer tidak valid atau nominal belum sesuai.'}\n\n` +
+      `Silakan hubungi kami kembali untuk konfirmasi ulang.\n` +
+      `_Tim JokiLaporan.id_`;
+  }
+  return `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+}
+
+// ─── Kirim notifikasi WA otomatis via API ─────────────────────────────────
+async function sendWaNotification(order, status, note = '') {
+  if (!order.clientWa) {
+    console.info('[notify/wa] Order has no clientWa');
+    return;
+  }
+
+  const autoOpenWa = localStorage.getItem('joki_auto_open_wa') !== 'false';
+
+  try {
+    const res = await fetch('/api/notify/whatsapp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${APP.getAccessToken()}`
+      },
+      body: JSON.stringify({
+        orderId:    order.id,
+        status,
+        clientWa:   order.clientWa,
+        clientName: order.clientName || '',
+        plan:       order.plan || 'pro',
+        note
+      })
+    });
+
+    const result = await res.json();
+
+    if (result.ok) {
+      APP.notify(`📍± Notifikasi WhatsApp otomatis terkirim ke ${order.clientWa}!`, 'success');
+      return;
+    } else if (result.skipped) {
+      // Token belum diset di Vercel atau admin UI
+      APP.notify(`ℹ️ Token API Fonnte belum diatur. Membuka WhatsApp Web ke ${order.clientWa}...`, 'info');
+      const waUrl = buildClientWaLink(order, status, note);
+      if (waUrl && autoOpenWa) {
+        window.open(waUrl, '_blank');
+      }
+      return;
+    } else {
+      APP.notify('⚠️ WA API gagal: ' + (result.error || 'Unknown') + '. Membuka WhatsApp manual...', 'warning');
+      const waUrl = buildClientWaLink(order, status, note);
+      if (waUrl) window.open(waUrl, '_blank');
+    }
+  } catch (err) {
+    console.warn('[notify/wa] API error, fallback to WA link:', err);
+    const waUrl = buildClientWaLink(order, status, note);
+    if (waUrl && autoOpenWa) {
+      window.open(waUrl, '_blank');
+    }
+  }
+}
+
+// ─── Modal WA Settings ────────────────────────────────────────────────────
+function openWaSettingsModal() {
+  const adminWa = localStorage.getItem('joki_admin_wa') || '6287758175436';
+  const autoOpen = localStorage.getItem('joki_auto_open_wa') !== 'false';
+
+  const tokenInput = document.getElementById('setting-fonnte-token');
+  const waInput = document.getElementById('setting-admin-wa');
+  const autoCheckbox = document.getElementById('setting-auto-wa-web');
+
+  if (tokenInput) {
+    tokenInput.value = '';
+    tokenInput.placeholder = 'Token dikonfigurasi di server Vercel';
+    tokenInput.disabled = true;
+  }
+  if (waInput) waInput.value = adminWa;
+  if (autoCheckbox) autoCheckbox.checked = autoOpen;
+
+  openModal('modalWaSettings');
+  checkFonnteStatus();
+}
+
+async function checkFonnteStatus() {
+  const badge = document.getElementById('wa-connection-badge');
+  const qrContainer = document.getElementById('wa-qr-container');
+  if (badge) badge.innerHTML = '<span class="spin" style="display:inline-block">⏳</span> Memeriksa...';
+
+  try {
+    const res = await fetch('/api/notify/whatsapp?action=status', {
+      headers: { Authorization: `Bearer ${APP.getAccessToken()}` }
+    });
+    const data = await res.json();
+    if (data.status && data.device_status === 'connect') {
+      if (badge) {
+        badge.className = 'badge badge-success';
+        badge.textContent = '🟢 Terhubung (' + (data.device || 'Aktif') + ')';
+      }
+      if (qrContainer) qrContainer.style.display = 'none';
+      APP.notify('✅ WhatsApp Admin sudah terhubung dan aktif!', 'success');
+    } else {
+      if (badge) {
+        badge.className = 'badge badge-warning';
+        badge.textContent = '🔴 Belum Terhubung (Scan QR)';
+      }
+      if (qrContainer) qrContainer.style.display = 'block';
+    }
+  } catch (err) {
+    if (badge) {
+      badge.className = 'badge badge-danger';
+      badge.textContent = '⚠️ Gagal Cek';
+    }
+  }
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+async function loadLiveQr() {
+  const qrImg = document.getElementById('wa-qr-img');
+  const statusText = document.getElementById('wa-qr-status-text');
+  if (statusText) statusText.textContent = '⏳ Memuat QR Code terbaru dari server WhatsApp...';
+
+  try {
+    const res = await fetch('/api/notify/whatsapp?action=qr', {
+      headers: { Authorization: `Bearer ${APP.getAccessToken()}` }
+    });
+    const data = await res.json();
+    if (data.url && qrImg) {
+      qrImg.src = 'data:image/png;base64,' + data.url;
+      if (statusText) statusText.innerHTML = '✅ <strong>QR Code Baru Aktif!</strong> Segera scan dari WhatsApp HP sekarang:';
+      APP.notify('QR Code baru berhasil dimuat. Segera scan dari WhatsApp!', 'info');
+    } else {
+      if (statusText) statusText.textContent = 'Gagal memuat QR baru (' + (data.reason || 'Coba lagi') + '). Buka dashboard Fonnte.';
+    }
+  } catch (err) {
+    if (statusText) statusText.textContent = 'Gagal memuat QR live: ' + err.message;
+  }
+}
+
+function saveWaSettings() {
+  const adminWa = document.getElementById('setting-admin-wa')?.value?.trim() || '6287758175436';
+  const autoOpen = document.getElementById('setting-auto-wa-web')?.checked ?? true;
+
+  localStorage.setItem('joki_admin_wa', adminWa);
+  localStorage.setItem('joki_auto_open_wa', autoOpen ? 'true' : 'false');
+
+  closeModal('modalWaSettings');
+  APP.notify('✅ Pengaturan notifikasi WhatsApp berhasil disimpan!', 'success');
+}
+
+async function testWaSend() {
+  const targetWa = document.getElementById('setting-admin-wa')?.value?.trim() || '6287758175436';
+
+  APP.notify('Mengirim pesan uji coba ke ' + targetWa + '...', 'info');
+
+  try {
+    const res = await fetch('/api/notify/whatsapp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${APP.getAccessToken()}`
+      },
+      body: JSON.stringify({
+        orderId: 'TEST-' + Date.now().toString().slice(-4),
+        status: 'paid',
+        clientWa: targetWa,
+        clientName: 'Admin Tester',
+        plan: 'pro'
+      })
+    });
+    const result = await res.json();
+    if (result.ok) {
+      APP.notify('🎉 Pesan uji coba berhasil dikirim via Fonnte!', 'success');
+    } else {
+      APP.notify('Gagal kirim uji coba: ' + (result.error || result.reason || 'Token tidak valid'), 'error');
+    }
+  } catch (err) {
+    APP.notify('Error: ' + err.message, 'error');
+  }
+}
+
+// ─── Confirm payment action ────────────────────────────────────────────────
+async function confirmPayment(newStatus) {
+  const orderId = document.getElementById('confirm-order-id').value;
+  const note = document.getElementById('confirm-note').value.trim();
+
+  const idx = allPaymentOrders.findIndex(o => o.id === orderId);
+  if (idx === -1) return;
+
+  allPaymentOrders[idx].status = newStatus;
+  allPaymentOrders[idx].note = note;
+  allPaymentOrders[idx].confirmedAt = new Date().toISOString();
+
+  // Jika dikonfirmasi lunas, upgrade plan user
+  if (newStatus === 'paid') {
+    upgradeUserPlan(allPaymentOrders[idx]);
+  }
+
+  APP.storage.set(PAY_KEY, allPaymentOrders);
+  closeModal('modalConfirm');
+
+  const msg = newStatus === 'paid'
+    ? '✅ Pembayaran dikonfirmasi! Mengirim notifikasi WA...'
+    : '❌ Pesanan ditolak. Mengirim notifikasi WA...';
+  APP.notify(msg, newStatus === 'paid' ? 'success' : 'warning');
+
+  // Kirim notifikasi WA otomatis
+  await sendWaNotification(allPaymentOrders[idx], newStatus, note);
+
+  loadPayments();
+}
+
+async function quickReject(orderId) {
+  if (!confirm('Tolak pesanan ini? Notifikasi WA akan dikirim otomatis ke klien.')) return;
+  const idx = allPaymentOrders.findIndex(o => o.id === orderId);
+  if (idx === -1) return;
+  allPaymentOrders[idx].status = 'rejected';
+  allPaymentOrders[idx].confirmedAt = new Date().toISOString();
+  APP.storage.set(PAY_KEY, allPaymentOrders);
+  APP.notify('❌ Pesanan ditolak. Mengirim notifikasi WA...', 'warning');
+
+  // Kirim notifikasi WA otomatis
+  await sendWaNotification(allPaymentOrders[idx], 'rejected', allPaymentOrders[idx].note || '');
+
+  loadPayments();
+}
+
+function resetToPending(orderId) {
+  const idx = allPaymentOrders.findIndex(o => o.id === orderId);
+  if (idx === -1) return;
+  allPaymentOrders[idx].status = 'pending';
+  allPaymentOrders[idx].confirmedAt = null;
+  APP.storage.set(PAY_KEY, allPaymentOrders);
+  APP.notify('Status direset ke Menunggu.', 'info');
+  loadPayments();
+}
+
+function deleteOrder(orderId) {
+  if (!confirm('Hapus pesanan ini dari daftar?')) return;
+  allPaymentOrders = allPaymentOrders.filter(o => o.id !== orderId);
+  APP.storage.set(PAY_KEY, allPaymentOrders);
+  APP.notify('Pesanan dihapus.', 'success');
+  loadPayments();
+}
+
+// ─── Upgrade user plan after confirmation ─────────────────────────────────
+function upgradeUserPlan(order) {
+  const users = APP.storage.get(APP.KEYS?.users || 'joki_users') || [];
+  const clientOrders = APP.getAllOrders() || [];
+  const clientOrder = clientOrders.find(o => o.id === order.id);
+
+  let targetUserId = clientOrder?.userId;
+  if (!targetUserId && order.clientName) {
+    const matchedUser = users.find(u => u.name?.toLowerCase() === order.clientName.toLowerCase());
+    if (matchedUser) targetUserId = matchedUser.id;
+  }
+
+  const revisions = order.plan === 'pro' ? 5 : order.plan === 'premium' ? 10 : 0;
+
+  if (targetUserId) {
+    const userIdx = users.findIndex(u => u.id === targetUserId);
+    if (userIdx !== -1) {
+      users[userIdx].plan = order.plan;
+      users[userIdx].revisions = revisions;
+      APP.storage.set(APP.KEYS?.users || 'joki_users', users);
+    }
+
+    const curr = APP.getUser();
+    if (curr && curr.id === targetUserId) {
+      APP.updateUser({ plan: order.plan, revisions });
+    }
+  }
+
+  // Also update client orders status
+  if (clientOrder) {
+    const orderIdx = clientOrders.findIndex(o => o.id === order.id);
+    if (orderIdx !== -1) {
+      clientOrders[orderIdx].status = 'paid';
+      APP.storage.set(APP.KEYS?.orders || 'joki_orders', clientOrders);
+    }
+  }
+}
+
+// ─── Add manual order ─────────────────────────────────────────────────────
+function openAddOrder() {
+  document.getElementById('add-name').value = '';
+  document.getElementById('add-wa').value = '';
+  document.getElementById('add-plan').value = 'pro';
+  document.getElementById('add-method').value = 'dana';
+  document.getElementById('add-amount').value = '30000';
+  document.getElementById('add-status').value = 'pending';
+  openModal('modalAddOrder');
+}
+
+function updateAddPrice() {
+  const plan = document.getElementById('add-plan').value;
+  document.getElementById('add-amount').value = PLAN_PRICE[plan] || 30000;
+}
+
+function saveManualOrder(e) {
+  e.preventDefault();
+  const plan = document.getElementById('add-plan').value;
+  const status = document.getElementById('add-status').value;
+
+  const newOrder = {
+    id: 'MAN-' + Date.now(),
+    clientName: document.getElementById('add-name').value.trim(),
+    clientWa: document.getElementById('add-wa').value.trim(),
+    plan,
+    method: document.getElementById('add-method').value,
+    amount: parseInt(document.getElementById('add-amount').value) || PLAN_PRICE[plan] || 0,
+    status,
+    note: '',
+    createdAt: new Date().toISOString(),
+    confirmedAt: status !== 'pending' ? new Date().toISOString() : null,
+    formData: {}
+  };
+
+  allPaymentOrders.push(newOrder);
+  APP.storage.set(PAY_KEY, allPaymentOrders);
+
+  closeModal('modalAddOrder');
+  APP.notify('Pesanan manual berhasil ditambahkan!', 'success');
+  filterPayments(status === 'paid' ? 'paid' : 'pending', null);
+  loadPayments();
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function formatDt(iso) {
+  if (!iso) return '—';
+  try {
+    return new Date(iso).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  } catch { return iso; }
+}
+
+function formatMethod(m) {
+  return m === 'dana' ? '💙 DANA' : m === 'seabank' ? '🏦 SeaBank' : m || '—';
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function resetDb() {
+  if (!confirm('⚠️ PERINGATAN: Anda yakin ingin Reset Database? Semua data sekolah & template akan dikembalikan ke default.')) return;
+  APP.storage.remove('joki_db_seeded');
+  if (typeof DB !== 'undefined') DB.seed();
+  APP.notify('Database direset!', 'success');
+  setTimeout(() => window.location.reload(), 800);
+}
+</script>
+</body>
+</html>
+

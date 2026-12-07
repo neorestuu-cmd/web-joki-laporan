@@ -1,0 +1,62 @@
+{
+  "id": "/",
+  "name": "JokiLaporan - Generator Laporan PKL & PKWU SMK karya Neo Restu Yuano",
+  "short_name": "JokiLaporan",
+  "description": "Aplikasi resmi JokiLaporan.id karya Neo Restu Yuano — Generator Laporan PKL & PKWU SMK otomatis berbasis AI sesuai template resmi sekolah.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e1a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat Laporan PKL Baru",
+      "short_name": "Laporan PKL",
+      "description": "Mulai pembuatan draft laporan PKL baru dengan AI",
+      "url": "/generate.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Buat Laporan PKWU Baru",
+      "short_name": "Laporan PKWU",
+      "description": "Mulai pembuatan laporan kewirausahaan PKWU SMK",
+      "url": "/generate-pkwu.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dashboard Siswa",
+      "short_name": "Dashboard",
+      "description": "Pantau status pesanan dan unduh dokumen laporan",
+      "url": "/dashboard.html",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["education", "productivity", "utilities"],
+  "prefer_related_applications": false
+}
