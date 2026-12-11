@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pembayaran — JokiLaporan.id</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="Selesaikan pembayaran untuk laporan PKL kamu. Tersedia DANA dan SeaBank.">
   <meta property="og:site_name" content="JokiLaporan.id">
   <meta property="og:title" content="Pembayaran Paket Laporan — JokiLaporan.id">
@@ -337,13 +337,30 @@
     }
 
     .method-logo {
-      font-size: 1.6rem;
-      line-height: 1;
+      display: block;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      object-fit: contain;
+    }
+
+    .method-logo-qris {
+      width: 56px;
+      flex-basis: 56px;
+    }
+
+    .account-method-logo {
+      display: block;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      object-fit: contain;
     }
 
     .method-info strong {
       font-size: 0.9rem;
       display: block;
+      color: var(--text-primary);
     }
 
     .method-info span {
@@ -746,6 +763,146 @@
         box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
       }
     }
+
+    :root {
+      --bg-base: #f8fafc;
+      --bg-surface: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-glass: rgba(37, 99, 235, 0.04);
+      --bg-glass-hover: rgba(37, 99, 235, 0.08);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-light: #2563eb;
+      --primary-dark: #1d4ed8;
+      --grad-primary: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: var(--border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .navbar .text-gradient {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .navbar .btn-ghost {
+      color: #475569 !important;
+    }
+
+    .navbar .btn-outline {
+      color: #1e293b;
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .page-header {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h1 {
+      color: var(--text-primary);
+    }
+
+    .page-header p {
+      color: #475569;
+    }
+
+    .page-header .text-gradient {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .pay-layout > div:first-child > .card {
+      background: #1d4ed8;
+      border-color: #3b82f6;
+      color: var(--text-primary);
+    }
+
+    .pay-layout > div:first-child > .card h2 {
+      color: #f8fafc;
+    }
+
+    .payment-method {
+      color: var(--text-primary);
+    }
+
+    .payment-method .method-info span {
+      color: var(--text-secondary);
+    }
+
+    .copy-btn.copied {
+      color: #15803d;
+    }
+
+    .wa-section h4 {
+      color: #15803d;
+    }
+
+    #payment-timer-banner > div:first-child > div > div:first-child {
+      color: #92400e !important;
+    }
+
+    #payment-timer-banner > div:first-child > div > div:last-child {
+      color: #475569 !important;
+    }
+
+    .summary-card {
+      background: #071b3a;
+      border-color: #1d4ed8;
+      color: #f8fafc;
+      --bg-surface: #0b2448;
+      --bg-card: #071b3a;
+      --bg-card-hover: #102d57;
+      --bg-glass: rgba(255, 255, 255, 0.06);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(148, 163, 184, 0.35);
+      --primary: #60a5fa;
+      --primary-light: #93c5fd;
+    }
+
+    .summary-card-header {
+      background: #0b2b5b;
+      border-bottom-color: #1e40af;
+    }
+
+    .summary-card-header h3 {
+      color: #f8fafc;
+    }
+
+    .summary-plan-badge {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: rgba(96, 165, 250, 0.36);
+    }
+
+    .summary-card .price-row {
+      background: #0b2448;
+      border-color: #1e3a65;
+    }
+
+    .summary-card .text-gradient {
+      background: linear-gradient(135deg, #93c5fd, #e0f2fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
   </style>
 
   <!-- Lucide Icons -->
@@ -854,7 +1011,7 @@
             <div class="pay-method-grid">
               <div class="payment-method" id="pm-dana" onclick="PAYMENT.selectMethod(this,'dana')">
                 <div class="payment-radio"></div>
-                <div class="method-logo">💙</div>
+                <img class="method-logo" src="assets/payment-logo-dana.webp" alt="" width="44" height="44">
                 <div class="method-info">
                   <strong>DANA</strong>
                   <span>Transfer e-wallet</span>
@@ -863,7 +1020,7 @@
 
               <div class="payment-method" id="pm-seabank" onclick="PAYMENT.selectMethod(this,'seabank')">
                 <div class="payment-radio"></div>
-                <div class="method-logo">🏦</div>
+                <img class="method-logo" src="assets/payment-logo-seabank.jpg" alt="" width="44" height="44">
                 <div class="method-info">
                   <strong>SeaBank</strong>
                   <span>Transfer bank</span>
@@ -872,7 +1029,8 @@
 
               <div class="payment-method" id="pm-qris" onclick="PAYMENT.selectMethod(this,'qris')">
                 <div class="payment-radio"></div>
-                <div class="method-logo">■</div>
+                <img class="method-logo method-logo-qris" src="assets/payment-logo-qris.png" alt="" width="56"
+                  height="44">
                 <div class="method-info">
                   <strong>QRIS</strong>
                   <span>Scan semua e-wallet/bank</span>
@@ -884,7 +1042,7 @@
             <div id="payment-detail-info">
               <div class="account-box" id="account-box-dana" style="display:none">
                 <div class="account-box-header">
-                  <span style="font-size:1.4rem">💙</span>
+                  <img class="account-method-logo" src="assets/payment-logo-dana.webp" alt="" width="36" height="36">
                   <div>
                     <div style="font-weight:700;font-size:0.9rem">DANA</div>
                     <div style="font-size:0.78rem;color:var(--text-muted)">Transfer ke nomor DANA berikut</div>
@@ -924,7 +1082,7 @@
 
               <div class="account-box qris-account-box" id="account-box-qris" style="display:none">
                 <div class="account-box-header">
-                  <span style="font-size:1.4rem">■</span>
+                  <img class="account-method-logo" src="assets/payment-logo-qris.png" alt="" width="36" height="36">
                   <div>
                     <div style="font-weight:700;font-size:0.9rem">QRIS JokiLaporan.id</div>
                     <div style="font-size:0.78rem;color:var(--text-muted)">Scan menggunakan DANA, GoPay, OVO, ShopeePay,
@@ -965,7 +1123,7 @@
 
               <div class="account-box" id="account-box-seabank" style="display:none">
                 <div class="account-box-header">
-                  <span style="font-size:1.4rem">🏦</span>
+                  <img class="account-method-logo" src="assets/payment-logo-seabank.jpg" alt="" width="36" height="36">
                   <div>
                     <div style="font-weight:700;font-size:0.9rem">SeaBank</div>
                     <div style="font-size:0.78rem;color:var(--text-muted)">Transfer ke nomor rekening SeaBank berikut

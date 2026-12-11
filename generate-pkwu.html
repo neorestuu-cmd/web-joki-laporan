@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buat Laporan PKWU Wirausaha — JokiLaporan.id</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4f46e5">
   <meta name="mobile-web-app-capable" content="yes">
@@ -110,7 +110,6 @@
       font-weight: 800 !important;
     }
     .logo-icon {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
       color: #ffffff !important;
       border-radius: 10px !important;
       width: 36px !important;
@@ -766,8 +765,8 @@
     </p>
 
     <!-- Switcher between PKL and PKWU -->
-    <div style="display:flex;justify-content:center;margin-top:1.5rem">
-      <div style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
+    <div class="report-type-switch" style="display:flex;justify-content:center;margin-top:1.5rem">
+      <div class="report-type-switch-options" style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
         <a href="generate.html" class="btn btn-sm btn-ghost" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem;color:var(--text-secondary)">
           <i data-lucide="file-text"></i> Laporan PKL (Individu)
         </a>

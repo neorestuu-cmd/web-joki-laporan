@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Konfirmasi Pembayaran — Admin JokiLaporan.id</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="apple-touch-icon" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <!-- Preconnect & Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap">
-  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="../styles/main.css">
   <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
   <style>
     .filter-tabs {
@@ -173,7 +173,7 @@
     .badge-paid     { background: rgba(34,197,94,0.15);  color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
     .badge-rejected { background: rgba(239,68,68,0.15);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
   </style>
-  <link rel="stylesheet" href="/admin/admin-theme.css">
+  <link rel="stylesheet" href="admin-theme.css">
 </head>
 <body>
 
@@ -223,7 +223,7 @@
         <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.25rem">Konfirmasi Pembayaran</h1>
         <p style="color:var(--text-secondary)">Verifikasi transfer manual dari klien — Konfirmasi atau Tolak pesanan</p>
       </div>
-      <div style="display:flex;gap:0.75rem;align-items:center">
+      <div class="admin-payment-actions" style="display:flex;gap:0.75rem;align-items:center">
         <button class="btn btn-outline btn-sm" onclick="loadPayments()">
           <i data-lucide="refresh-cw"></i> Refresh
         </button>

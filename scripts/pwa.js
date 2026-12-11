@@ -10,6 +10,7 @@
 (function () {
   'use strict';
 
+  const pwaIconUrl = new URL('../assets/icon-192.png', document.currentScript.src).href;
   let deferredPrompt = null;
   let isInstalled = false;
 
@@ -135,7 +136,7 @@
       .pwa-banner-title {
         font-size: 0.9rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: #fff !important;
         margin: 0;
         line-height: 1.25;
         white-space: nowrap;
@@ -353,6 +354,13 @@
           padding: 0.65rem 0.75rem;
           gap: 0.6rem;
         }
+        .pwa-banner-title,
+        .pwa-banner-desc {
+          white-space: normal;
+          overflow: visible;
+          overflow-wrap: anywhere;
+          text-overflow: clip;
+        }
         .pwa-banner-btn-install {
           padding: 0.45rem 0.75rem;
           font-size: 0.78rem;
@@ -375,7 +383,7 @@
       <div class="pwa-banner-card">
         <div class="pwa-banner-left">
           <div class="pwa-banner-icon-wrap">
-            <img src="/assets/icon-192.png" alt="Icon JokiLaporan" class="pwa-banner-icon">
+            <img src="${pwaIconUrl}" alt="Icon JokiLaporan" class="pwa-banner-icon">
           </div>
           <div class="pwa-banner-info">
             <h4 class="pwa-banner-title">Pasang JokiLaporan</h4>
@@ -409,7 +417,7 @@
     btn.id = 'pwaFloatingLauncher';
     btn.className = 'pwa-floating-launcher';
     btn.innerHTML = `
-      <img src="/assets/icon-192.png" alt="App">
+      <img src="${pwaIconUrl}" alt="App">
       <span>📲 Pasang Aplikasi</span>
     `;
     btn.onclick = () => {
@@ -479,7 +487,7 @@
     overlay.innerHTML = `
       <div class="pwa-modal-card">
         <div class="pwa-icon-glow">
-          <img src="/assets/icon-192.png" alt="JokiLaporan App Icon">
+          <img src="${pwaIconUrl}" alt="JokiLaporan App Icon">
         </div>
 
         <h3 style="font-size:1.18rem;font-weight:800;color:#ffffff;margin:0 0 0.35rem 0">

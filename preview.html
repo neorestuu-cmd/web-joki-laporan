@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Live Preview Laporan — JokiLaporan.id</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4f46e5">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2438,22 +2438,12 @@ function fitZoom() {
 function applyZoomStyles() {
   const wrapper = document.getElementById('report-page-wrapper');
   const zoomText = document.getElementById('zoom-val-text');
-  const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
   if (wrapper) {
     wrapper.style.transform = `scale(${currentZoom})`;
 
-    if (isMobile) {
-      // Setelah scale, tinggi wrapper menyusut secara visual — kompensasi dengan margin-bottom
-      // supaya halaman di bawahnya tidak overlapping
-      const firstSheet = document.querySelector('.report-sheet');
-      if (firstSheet) {
-        const sheetH = firstSheet.offsetHeight;
-        const scaledH = sheetH * currentZoom;
-        const gap = sheetH - scaledH;
-        // Kurangi ruang kosong yang ditinggalkan akibat scale down
-        wrapper.style.marginBottom = `-${gap * 0.5}px`;
-      }
+    if (currentZoom < 1) {
+      wrapper.style.marginBottom = `-${wrapper.offsetHeight * (1 - currentZoom)}px`;
     } else {
       wrapper.style.marginBottom = '';
     }

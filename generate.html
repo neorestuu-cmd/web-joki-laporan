@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buat Laporan PKL — JokiLaporan.id</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4f46e5">
   <meta name="mobile-web-app-capable" content="yes">
@@ -118,7 +118,6 @@
       font-weight: 800 !important;
     }
     .logo-icon {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
       color: #ffffff !important;
       border-radius: 10px !important;
       width: 36px !important;
@@ -392,6 +391,30 @@
       background: #ffffff !important;
       color: #0f172a !important;
       border-top: 1px solid #e2e8f0 !important;
+    }
+    .date-input-control {
+      position: relative;
+    }
+    .date-input-control .date-display-input {
+      padding-right: 3rem;
+    }
+    .date-input-control .date-picker-icon {
+      position: absolute;
+      top: 50%;
+      right: 0.9rem;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .date-input-control .date-picker-input {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 100%;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
     }
     .bidang-chip {
       background: #ffffff !important;
@@ -901,7 +924,7 @@
         <li><a href="index.html#faq">FAQ</a></li>
       </ul>
       <div class="navbar-actions">
-        <a href="dashboard.html" class="btn btn-outline btn-sm">
+        <a href="dashboard.html" class="btn btn-outline btn-sm" aria-label="Dashboard Saya">
           <i data-lucide="layout-dashboard"></i> Dashboard Saya
         </a>
       </div>
@@ -916,8 +939,8 @@
     <p class="page-header-subtitle">Ikuti 9 langkah mudah untuk menghasilkan laporan PKL profesional yang siap dikumpulkan</p>
 
     <!-- Switcher between PKL and PKWU -->
-    <div style="display:flex;justify-content:center;margin-top:1.5rem">
-      <div style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
+    <div class="report-type-switch" style="display:flex;justify-content:center;margin-top:1.5rem">
+      <div class="report-type-switch-options" style="display:inline-flex;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-full);gap:4px">
         <a href="generate.html" class="btn btn-sm btn-primary" style="border-radius:var(--radius-full);padding:0.4rem 1.25rem;font-size:0.85rem">
           <i data-lucide="file-text"></i> Laporan PKL (Individu)
         </a>
@@ -1023,7 +1046,7 @@
               </div>
               <div class="form-group" style="margin:0">
                 <label class="form-label" for="quickPerusahaan">Tempat PKL / Instansi *</label>
-                <input type="text" id="quickPerusahaan" class="form-input" placeholder="Contoh: PT. Telkom Indonesia"
+                <input type="text" id="quickPerusahaan" class="form-input" placeholder="Contoh: PT Komunikasi Teknologi"
                   oninput="syncQuickField('namaPerusahaan', this.value)">
               </div>
             </div>
@@ -1036,7 +1059,7 @@
                 <span style="font-size:0.75rem;color:var(--text-muted)">Bahasa sehari-hari, AI akan merapikan otomatis</span>
               </div>
               <textarea id="quick-story-input" class="form-textarea" rows="3"
-                placeholder="Contoh: Saya PKL di PT Telkom Solo bagian jaringan, kegiatannya pasang kabel fiber optic, crimping kabel LAN, sama setting router MikroTik. Pembimbing saya Pak Joko."></textarea>
+                placeholder="Contoh: Saya PKL di PT Komunikasi Teknologi bagian jaringan, kegiatannya pasang kabel fiber optic, crimping kabel LAN, sama setting router MikroTik. Pembimbing saya Pak Joko."></textarea>
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.75rem">
                 <button type="button" id="btn-extract-story-ai" class="btn btn-outline" onclick="extractStoryWithAI()"
                   style="border-color:rgba(99,102,241,0.45);color:#a5b4fc;font-size:0.85rem">
@@ -1050,9 +1073,6 @@
         </div>
         <div class="step-nav-btns flow-actions" style="flex-wrap:wrap;gap:0.75rem">
           <button type="button" class="btn btn-outline btn-lg" onclick="goStep(2)">Isi Bertahap (Detail Lengkap) <i data-lucide="arrow-right"></i></button>
-          <button type="button" class="btn btn-primary btn-lg btn-flow-next" onclick="startQuickPreview()">
-            <i data-lucide="zap"></i> Langsung Buat &amp; Lihat Preview
-          </button>
         </div>
       </div>
 
@@ -1190,7 +1210,7 @@
               <select id="workCategorySelect" class="form-select" onchange="onWorkCategorySelectChange()">
                 <option value="">-- Pilih Kategori Bidang PKL --</option>
               </select>
-              <input type="text" id="bidangUsaha" class="form-input" placeholder="Atau tulis spesifik: Contoh: Jaringan Komputer Hotel, CCTV Gedung, Pastry Resto" style="margin-top:0.5rem">
+              <input type="text" id="bidangUsaha" class="form-input" placeholder="Tulis bidang pekerjaan spesifik" aria-label="Bidang pekerjaan spesifik" style="display:none;margin-top:0.5rem">
               <div class="form-error">Bidang usaha wajib diisi</div>
             </div>
             <div class="form-group">
@@ -1235,13 +1255,21 @@
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Tanggal Mulai PKL *</label>
-              <input type="date" id="tanggalMulai" class="form-input">
+              <label class="form-label" for="tanggalMulai-display">Tanggal Mulai PKL *</label>
+              <div class="date-input-control">
+                <input type="text" id="tanggalMulai-display" class="form-input date-display-input" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" autocomplete="off" oninput="syncDateDisplayToIso('tanggalMulai')" onchange="syncDateDisplayToIso('tanggalMulai', true)" aria-label="Tanggal mulai, format tanggal/bulan/tahun">
+                <span class="date-picker-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
+                <input type="date" id="tanggalMulai" class="date-picker-input" lang="id-ID" aria-label="Pilih tanggal mulai dari kalender" onchange="syncIsoDateToDisplay('tanggalMulai')">
+              </div>
               <div class="form-error">Tanggal mulai wajib diisi</div>
             </div>
             <div class="form-group">
-              <label class="form-label">Tanggal Selesai PKL *</label>
-              <input type="date" id="tanggalSelesai" class="form-input">
+              <label class="form-label" for="tanggalSelesai-display">Tanggal Selesai PKL *</label>
+              <div class="date-input-control">
+                <input type="text" id="tanggalSelesai-display" class="form-input date-display-input" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" autocomplete="off" oninput="syncDateDisplayToIso('tanggalSelesai')" onchange="syncDateDisplayToIso('tanggalSelesai', true)" aria-label="Tanggal selesai, format tanggal/bulan/tahun">
+                <span class="date-picker-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
+                <input type="date" id="tanggalSelesai" class="date-picker-input" lang="id-ID" aria-label="Pilih tanggal selesai dari kalender" onchange="syncIsoDateToDisplay('tanggalSelesai')">
+              </div>
               <div class="form-error">Tanggal selesai wajib diisi</div>
             </div>
           </div>
@@ -1605,8 +1633,12 @@
       </div>
 
       <div class="form-group" style="margin-top:0.75rem">
-        <label class="form-label">Tanggal / Periode (Opsional — tidak harus per hari)</label>
-        <input type="date" id="act-tanggal" class="form-input">
+        <label class="form-label" for="act-tanggal-display">Tanggal / Periode (Opsional — tidak harus per hari)</label>
+        <div class="date-input-control">
+          <input type="text" id="act-tanggal-display" class="form-input date-display-input" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" autocomplete="off" oninput="syncDateDisplayToIso('act-tanggal')" onchange="syncDateDisplayToIso('act-tanggal', true)" aria-label="Tanggal kegiatan, format tanggal/bulan/tahun">
+          <span class="date-picker-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
+          <input type="date" id="act-tanggal" class="date-picker-input" lang="id-ID" aria-label="Pilih tanggal kegiatan dari kalender" onchange="syncIsoDateToDisplay('act-tanggal')">
+        </div>
         <div class="form-hint">Kosongkan saja jika kegiatan ini dilakukan rutin selama masa PKL.</div>
       </div>
 
@@ -1786,6 +1818,58 @@ let actLimit = 10;
 let editingActivityIdx = null;
 let coverPhotoData = null;
 
+function dateDisplayToIso(value) {
+  const match = String(value || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return '';
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) return '';
+
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return '';
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function syncDateDisplayToIso(id, normalize = false) {
+  const display = document.getElementById(`${id}-display`);
+  const picker = document.getElementById(id);
+  if (!display || !picker) return false;
+
+  const value = display.value.trim();
+  display.setCustomValidity('');
+  if (!value) {
+    picker.value = '';
+    display.removeAttribute('aria-invalid');
+    return true;
+  }
+
+  const isoDate = dateDisplayToIso(value);
+  if (!isoDate) {
+    picker.value = '';
+    display.setCustomValidity('Gunakan format tanggal/bulan/tahun (DD/MM/YYYY).');
+    display.setAttribute('aria-invalid', 'true');
+    return false;
+  }
+
+  picker.value = isoDate;
+  display.removeAttribute('aria-invalid');
+  if (normalize) syncIsoDateToDisplay(id);
+  return true;
+}
+
+function syncIsoDateToDisplay(id) {
+  const display = document.getElementById(`${id}-display`);
+  const picker = document.getElementById(id);
+  if (!display || !picker) return;
+
+  const match = picker.value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  display.value = match ? `${match[3]}/${match[2]}/${match[1]}` : '';
+  display.setCustomValidity('');
+  display.removeAttribute('aria-invalid');
+}
+
 function getActivePlanConfig() {
   if (typeof APP !== 'undefined' && APP.isAdmin && APP.isAdmin()) {
     return APP.getPlan();
@@ -1860,7 +1944,7 @@ function saveWizardData(isManual = false) {
         coverPhoto: null,
         activities: activities.map(a => ({
           ...a,
-          photos: (a.photos || []).map(p => ({ caption: p.caption, name: p.name }))
+          photos: (a.photos || []).map(p => ({ id: p.id, caption: p.caption, fileName: p.fileName, name: p.name }))
         }))
       };
       APP.storage.set(AUTOSAVE_KEY, lightweightPayload);
@@ -1950,6 +2034,13 @@ function loadWizardData() {
     }
   });
 
+  ['tanggalMulai', 'tanggalSelesai', 'act-tanggal'].forEach(syncIsoDateToDisplay);
+  const categorySelect = document.getElementById('workCategorySelect');
+  const bidangInput = document.getElementById('bidangUsaha');
+  if (bidangInput) {
+    bidangInput.style.display = categorySelect?.value === '_custom' || (!categorySelect?.value && saved.bidangUsaha) ? '' : 'none';
+  }
+
   if (saved.bidangUsaha) {
     document.querySelectorAll('.bidang-chip').forEach(btn => {
       const cleanBtn = btn.textContent.replace(/^[^\w\s]+/, '').trim().toLowerCase();
@@ -2004,6 +2095,39 @@ function loadWizardData() {
 
   updateLivePreview();
   updateSidebarProgress();
+  if (activities.some(activity => (activity.photos || []).some(photo => !photo.data))) {
+    restoreActivityPhotos();
+  }
+}
+
+async function restoreActivityPhotos() {
+  let missingCount = 0;
+
+  for (const activity of activities) {
+    const restoredPhotos = [];
+    for (const photo of activity.photos || []) {
+      if (photo.data) {
+        restoredPhotos.push(photo);
+        continue;
+      }
+
+      let data = null;
+      if (photo.id && APP.photoStorage?.getPhoto) {
+        data = await APP.photoStorage.getPhoto(photo.id);
+      }
+      if (data) restoredPhotos.push({ ...photo, data });
+      else {
+        restoredPhotos.push(photo);
+        missingCount++;
+      }
+    }
+    activity.photos = restoredPhotos;
+  }
+
+  if (missingCount) {
+    APP.notify(`${missingCount} foto draft tidak dapat dipulihkan dari penyimpanan.`, 'warning');
+  }
+  if (currentStep === 7) renderPhotoSection();
 }
 
 // ==================== STEP NAVIGATION ====================
@@ -2326,6 +2450,7 @@ function selectQuickBidang(bidangName) {
       select.value = '_custom';
     }
   }
+  if (input) input.style.display = !select || select.value === '_custom' ? '' : 'none';
 
   updateLivePreview();
   saveWizardData();
@@ -2338,11 +2463,13 @@ function onWorkCategorySelectChange() {
   if (!select || !input) return;
 
   if (select.value === '_custom') {
+    input.style.display = '';
     input.value = '';
     input.focus();
     return;
   }
 
+  input.style.display = 'none';
   const category = select.value ? DB.workCategories.getById(select.value) : null;
   if (category) {
     input.value = category.name;
@@ -2354,6 +2481,8 @@ function onWorkCategorySelectChange() {
         btn.classList.remove('active');
       }
     });
+  } else {
+    input.value = '';
   }
   updateLivePreview();
   saveWizardData();
@@ -2370,7 +2499,7 @@ async function kembangkanBidangDenganAI() {
 
   if (!bidangUsaha && !namaPerusahaan) {
     APP.notify('Silakan pilih sektor/bidang pekerjaan dan isi nama tempat PKL terlebih dahulu!', 'warning');
-    document.getElementById('bidangUsaha')?.focus();
+    document.getElementById('workCategorySelect')?.focus();
     return;
   }
 
@@ -2781,6 +2910,7 @@ function openActivityModal(idx = null) {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
+  syncIsoDateToDisplay('act-tanggal');
 
   const specificBox = document.getElementById('act-specific-questions-box');
   if (specificBox) specificBox.style.display = 'none';
@@ -2794,6 +2924,7 @@ function openActivityModal(idx = null) {
     titleEl.textContent = 'Edit Kegiatan';
     const act = activities[idx];
     document.getElementById('act-tanggal').value = act.tanggal || '';
+    syncIsoDateToDisplay('act-tanggal');
     document.getElementById('act-name').value = act.name || '';
     document.getElementById('act-description').value = act.description || '';
     document.getElementById('act-alat').value = act.alat || '';
@@ -2955,6 +3086,11 @@ async function autoDraftActivityWithAi() {
 function saveActivity() {
   const name = document.getElementById('act-name')?.value?.trim();
   if (!name) { APP.notify('Nama kegiatan wajib diisi!', 'error'); return; }
+  if (!syncDateDisplayToIso('act-tanggal', true)) {
+    APP.notify('Masukkan tanggal kegiatan dengan format DD/MM/YYYY.', 'error');
+    document.getElementById('act-tanggal-display')?.focus();
+    return;
+  }
 
   const activePlan = getActivePlanConfig();
   if (editingActivityIdx === null && activePlan.maxActivities !== -1 && activities.length >= activePlan.maxActivities) {
@@ -3212,7 +3348,7 @@ function renderActivityList() {
         <div style="display:flex;align-items:center;gap:0.75rem;flex:1">
           <div class="activity-number">${idx + 1}</div>
           <div>
-            <div class="activity-title">${APP.escapeHtml(act.name)}</div>
+            <div class="activity-title">${APP.escapeHtml(act.name || 'Kegiatan ' + (idx + 1))}</div>
             <div class="activity-date">${act.tanggal ? APP.formatDate(act.tanggal) : 'Tanggal belum diisi'} · ${act.photos?.length || 0} foto</div>
           </div>
         </div>
@@ -3261,7 +3397,7 @@ function renderPhotoSection() {
       <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:1rem">
         <div class="activity-number" style="flex-shrink:0">${idx + 1}</div>
         <div style="min-width:0;flex:1">
-          <div style="font-weight:600;word-break:break-word;overflow-wrap:anywhere">Lampiran ${idx + 1}: ${APP.escapeHtml(act.name)}</div>
+          <div style="font-weight:600;word-break:break-word;overflow-wrap:anywhere">Lampiran ${idx + 1}: ${APP.escapeHtml(act.name || 'Kegiatan ' + (idx + 1))}</div>
           <div style="font-size:0.8rem;color:var(--text-muted)">${(act.photos || []).length} foto ditambahkan</div>
         </div>
       </div>
@@ -3273,9 +3409,9 @@ function renderPhotoSection() {
         </div>
         <div style="font-weight:600;margin-bottom:0.25rem">Klik atau drag & drop foto</div>
         <div style="font-size:0.8rem;color:var(--text-muted)">JPG, PNG, WEBP • Maks. 5MB per foto</div>
-        <div style="font-size:0.75rem;color:var(--primary);margin-top:0.5rem;font-weight:500">Tampil di BAB III dan Lampiran</div>
+        <div style="font-size:0.75rem;color:var(--primary);margin-top:0.5rem;font-weight:500">Otomatis masuk BAB III dan Lampiran B sesuai urutan kegiatan</div>
       </div>
-      <input type="file" id="file-input-${idx}" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(${idx}, this)">
+      <input type="file" id="file-input-${idx}" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple style="display:none" onchange="handlePhotoUpload(${idx}, this)">
 
       <!-- Photo preview grid -->
       <div class="photo-preview-grid" id="photo-grid-${idx}" style="max-width:100%;overflow:hidden">
@@ -3356,16 +3492,22 @@ function photoThumbHtml(actIdx, photoIdx, photo) {
   const photoNum = photoIdx + 1;
   return `<div class="photo-preview-item" id="photo-item-${actIdx}-${photoIdx}" style="position:relative;display:flex;flex-direction:column;aspect-ratio:unset;height:auto;padding-bottom:0;overflow:visible;border-radius:8px;border:1px solid var(--border);background:var(--bg-card)">
     <div style="position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:8px 8px 0 0">
-      <img src="${photo.data}" alt="foto ${photoNum}" style="width:100%;height:100%;object-fit:cover;display:block">
+      ${photo.data
+        ? `<img src="${photo.data}" alt="foto ${photoNum}" style="width:100%;height:100%;object-fit:cover;display:block">`
+        : `<div role="img" aria-label="Foto ${photoNum} tidak tersedia" style="height:100%;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;color:var(--text-muted);font-size:0.75rem">Foto tidak tersedia. Unggah ulang atau hapus.</div>`
+      }
       <button class="photo-remove-btn" onclick="removePhoto(${actIdx}, ${photoIdx})" title="Hapus foto ini" style="position:absolute;top:4px;right:4px">×</button>
       <div style="position:absolute;top:4px;left:4px;background:rgba(0,0,0,0.55);color:white;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:10px;pointer-events:none">Foto ${photoNum}</div>
     </div>
     <div style="padding:6px 6px 5px;background:var(--bg-card)">
-      <input class="photo-caption-input" type="text"
+      <label for="photo-caption-${actIdx}-${photoIdx}" style="display:block;margin-bottom:3px;font-size:0.68rem;font-weight:600;color:var(--text-secondary)">Keterangan foto (wajib)</label>
+      <input id="photo-caption-${actIdx}-${photoIdx}" class="photo-caption-input" type="text" required aria-required="true"
         placeholder="Tulis keterangan foto ${photoNum}..."
         value="${captionVal}"
         title="Keterangan ini akan menjadi caption di laporan"
+        aria-label="Keterangan foto ${photoNum}, kegiatan ${actIdx + 1} (wajib)"
         style="position:static;width:100%;box-sizing:border-box;background:transparent;border:none;border-top:1px solid var(--border);padding:4px 2px;font-size:0.72rem;color:var(--text-secondary);outline:none"
+        oninput="activities[${actIdx}].photos[${photoIdx}].caption = this.value"
         onchange="activities[${actIdx}].photos[${photoIdx}].caption = this.value; saveWizardData()">
       <button onclick="analyzePhotoWithAI(${actIdx}, ${photoIdx})" title="Analisis foto ini dengan AI untuk mendapatkan caption & narasi otomatis"
         style="display:flex;align-items:center;gap:4px;width:100%;justify-content:center;margin-top:5px;padding:4px 6px;border-radius:5px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.1);color:#a5b4fc;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.15s"
@@ -3377,11 +3519,13 @@ function photoThumbHtml(actIdx, photoIdx, photo) {
 }
 
 async function handlePhotoUpload(actIdx, input) {
-  handlePhotoFiles(actIdx, Array.from(input.files));
+  await handlePhotoFiles(actIdx, Array.from(input.files));
   input.value = '';
 }
 
 async function handlePhotoFiles(actIdx, files) {
+  if (!activities[actIdx] || !files.length) return;
+
   const plan = getActivePlanConfig();
   const totalPhotos = activities.reduce((s, a) => s + (a.photos || []).length, 0);
   const maxPhotos = plan.maxPhotos === -1 ? 9999 : plan.maxPhotos;
@@ -3392,37 +3536,72 @@ async function handlePhotoFiles(actIdx, files) {
     return;
   }
 
-  const toProcess = files.filter(f => f.type.startsWith('image/')).slice(0, remaining);
-  APP.notify(`Mengompres dan memproses ${toProcess.length} foto...`, 'info');
+  const allowedTypes = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+  const allowedExtensions = new Set(['jpg', 'jpeg', 'png', 'webp']);
+  const validFiles = [];
+  let unsupportedCount = 0;
+  let oversizedCount = 0;
+
+  files.forEach(file => {
+    const extension = file.name?.split('.').pop()?.toLowerCase() || '';
+    const fileType = (file.type || '').toLowerCase();
+    const supportedType = allowedTypes.has(fileType)
+      || ((!fileType || fileType === 'application/octet-stream') && allowedExtensions.has(extension));
+
+    if (!supportedType) {
+      unsupportedCount++;
+    } else if (file.size > 5 * 1024 * 1024) {
+      oversizedCount++;
+    } else {
+      validFiles.push(file);
+    }
+  });
+
+  const toProcess = validFiles.slice(0, remaining);
+  const overPlanCount = validFiles.length - toProcess.length;
+  let savedCount = 0;
+  let failedCount = 0;
+  if (toProcess.length) APP.notify(`Mengompres dan memproses ${toProcess.length} foto...`, 'info');
 
   for (const file of toProcess) {
     try {
-      // Auto compress using canvas compressor in APP
+      if (typeof APP.compressImage !== 'function') throw new Error('Kompresor foto tidak tersedia.');
       const compressed = await APP.compressImage(file, 1200, 0.8);
+      if (!compressed?.dataUrl) throw new Error('Foto tidak dapat dikompres.');
+
       const photoId = APP.generateId('pic');
-      const dataUrl = compressed ? compressed.dataUrl : null;
+      const stored = await APP.photoStorage.setPhoto(photoId, compressed.dataUrl);
+      if (!stored) throw new Error('Foto gagal disimpan.');
 
-      if (dataUrl) {
-        // Store binary into IndexedDB to prevent localStorage quota crash!
-        await APP.photoStorage.setPhoto(photoId, dataUrl);
-
-        if (!activities[actIdx].photos) activities[actIdx].photos = [];
-        activities[actIdx].photos.push({
-          id: photoId,
-          data: dataUrl,
-          caption: '',
-          fileName: file.name
-        });
-      }
-    } catch (e) {
-      console.warn('Compress failed, fallback to raw read:', e);
+      if (!activities[actIdx].photos) activities[actIdx].photos = [];
+      activities[actIdx].photos.push({
+        id: photoId,
+        data: compressed.dataUrl,
+        caption: '',
+        fileName: file.name
+      });
+      savedCount++;
+    } catch (error) {
+      console.error(`Gagal memproses foto ${file.name}:`, error);
+      failedCount++;
     }
   }
 
-  rerenderPhotoGrid(actIdx);
-  updateSidebarProgress();
-  saveWizardData();
-  APP.notify('Foto berhasil diunggah & dioptimalkan!', 'success');
+  if (savedCount) {
+    rerenderPhotoGrid(actIdx);
+    updateSidebarProgress();
+    saveWizardData();
+  }
+
+  const messages = [];
+  if (savedCount) messages.push(`${savedCount} foto berhasil dikompres dan disimpan.`);
+  if (unsupportedCount) messages.push(`${unsupportedCount} file ditolak: gunakan JPG, PNG, atau WEBP.`);
+  if (oversizedCount) messages.push(`${oversizedCount} foto melebihi batas 5 MB.`);
+  if (overPlanCount) messages.push(`${overPlanCount} foto tidak diproses karena batas paket.`);
+  if (failedCount) messages.push(`${failedCount} foto gagal diproses.`);
+  if (messages.length) {
+    APP.notify(messages.join(' '), failedCount || unsupportedCount || oversizedCount ? 'warning' : 'success');
+  }
 }
 function removePhoto(actIdx, photoIdx) {
   activities[actIdx].photos.splice(photoIdx, 1);
@@ -3515,7 +3694,8 @@ function renderDynamicQuestions() {
     return;
   }
 
-  const conclusionQs = DB.questions.getByTemplateAndSection(templateId, 'conclusion');
+  const conclusionQs = DB.questions.getByTemplateAndSection(templateId, 'conclusion')
+    .filter(question => templateId === 'tpl_generic' || question.id !== 'q_gen_3');
 
   if (conclusionQs.length === 0) {
     container.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--text-muted)">Tidak ada pertanyaan tambahan untuk jurusan ini</div>`;
@@ -3545,13 +3725,19 @@ function saveDynamicAnswer(qId, value) {
 // ==================== REVIEW STEP (STEP 9) ====================
 function renderReviewStep() {
   const data = collectAllData();
+  const hasActivityPhotos = activities.some(activity => (activity.photos || []).length > 0);
+  const missingPhotoData = activities.some(activity => (activity.photos || []).some(photo => !photo.data));
+  const missingPhotoCaption = activities.some(activity =>
+    (activity.photos || []).some(photo => !(photo.caption || '').trim())
+  );
 
   // Basic check items
   const checks = [
     { label: 'Identitas siswa lengkap', ok: !!(data.namaSiswa && data.nis && data.kelas), type: data.namaSiswa ? 'ok' : 'err' },
     { label: 'Data PKL (perusahaan & periode)', ok: !!(data.namaPerusahaan && data.tanggalMulai && data.tanggalSelesai), type: data.namaPerusahaan ? 'ok' : 'err' },
     { label: 'Kegiatan PKL (minimal 1)', ok: activities.length > 0, type: activities.length > 0 ? 'ok' : 'err' },
-    { label: 'Foto dokumentasi', ok: activities.some(a => a.photos?.length > 0), type: activities.some(a => a.photos?.length > 0) ? 'ok' : 'warn' },
+    { label: 'Foto dokumentasi', ok: hasActivityPhotos && !missingPhotoData, type: missingPhotoData ? 'err' : hasActivityPhotos ? 'ok' : 'warn' },
+    { label: 'Keterangan setiap foto', ok: !missingPhotoCaption, type: missingPhotoCaption ? 'err' : 'ok' },
   ];
 
   // STRICT PLACEHOLDER DETECTION
@@ -3648,6 +3834,10 @@ function collectAllData() {
   const isCustomSchool = schoolId === 'sch_custom';
   const school = (schoolId && !isCustomSchool) ? DB.schools.getById(schoolId) : null;
   const dept = (deptId && !isCustomSchool) ? DB.departments.getById(deptId) : null;
+  const answers = { ...dynamicAnswers };
+  if (dept?.templateId && dept.templateId !== 'tpl_generic') {
+    delete answers.q_gen_3;
+  }
 
   return {
     // Template
@@ -3688,7 +3878,7 @@ function collectAllData() {
     coverPhoto: coverPhotoData || null,
 
     // Dynamic answers
-    answers: dynamicAnswers,
+    answers,
 
     // Cerita bebas & metadata kelengkapan
     freeStory: get('quick-story-input'),
@@ -3728,6 +3918,17 @@ function validateAllDataForGeneration() {
     return false;
   }
 
+  const invalidDateInput = ['tanggalMulai', 'tanggalSelesai'].some(id => {
+    const display = document.getElementById(`${id}-display`);
+    const picker = document.getElementById(id);
+    return !!display?.value.trim() && !picker?.value;
+  });
+  if (invalidDateInput) {
+    APP.notify('Gunakan format tanggal/bulan/tahun (DD/MM/YYYY) untuk tanggal PKL.', 'error');
+    goStep(4);
+    return false;
+  }
+
   // Validasi tanggal hanya jika keduanya diisi
   if (data.tanggalMulai && data.tanggalSelesai) {
     const start = new Date(data.tanggalMulai);
@@ -3737,6 +3938,25 @@ function validateAllDataForGeneration() {
       goStep(4);
       return false;
     }
+  }
+
+  const missingPhotoData = data.activities.some(activity =>
+    (activity.photos || []).some(photo => !photo.data)
+  );
+  if (missingPhotoData) {
+    APP.notify('Foto draft tidak tersedia. Hapus foto yang bermasalah atau unggah ulang sebelum membuat laporan.', 'error');
+    goStep(7);
+    return false;
+  }
+
+  const missingPhotoCaption = data.activities.some(activity =>
+    (activity.photos || []).some(photo => !(photo.caption || '').trim())
+  );
+  if (missingPhotoCaption) {
+    APP.notify('Keterangan wajib diisi untuk setiap foto kegiatan.', 'error');
+    goStep(7);
+    setTimeout(() => document.querySelector('.photo-caption-input:invalid')?.focus(), 0);
+    return false;
   }
 
   const optionalMissing = getIncompleteDataList(data);
