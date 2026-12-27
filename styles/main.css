@@ -2421,8 +2421,14 @@ html, body {
 
   /* 12. Mini preview in result.html: scale to fit on phone */
   #mini-preview-container {
-    padding: 1rem !important;
-    font-size: 8pt !important;
+    padding: 1.25rem 1rem !important;
+    font-size: 8.5pt !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #mini-preview-container table {
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
   /* 13. Card padding on very narrow screens */

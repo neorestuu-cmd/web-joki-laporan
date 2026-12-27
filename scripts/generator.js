@@ -2312,55 +2312,55 @@ function genBab2(data, ctx) {
       </div>
       `;
     }
-    // 2. LEMBAR PENGESAHAN (Format Resmi Lengkap SMKN 1 Pracimantoro)
+    // 2. LEMBAR PENGESAHAN (Format Resmi Lengkap SMKN 1 Pracimantoro — Pas 1 Halaman A4)
     if (sectionKey === 'pengesahan') {
       const p = report.pengesahan;
       return `
-      <div class="report-pengesahan" style="${pageStyle}">
-        <p style="text-align:center;font-size:12pt;margin:0 0 4px;font-weight:bold;line-height:1.35">${p.year}</p>
-        <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 4px;letter-spacing:0.4px;line-height:1.35">${p.title}</p>
-        <p style="text-align:center;font-size:12pt;font-weight:bold;margin:0 0 18px;letter-spacing:0.3px;line-height:1.35">${p.subtitle}</p>
+      <div class="report-pengesahan" style="${pageStyle}line-height:1.38;">
+        <p style="text-align:center;font-size:12pt;margin:0 0 2px;font-weight:bold;line-height:1.3">${p.year}</p>
+        <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 2px;letter-spacing:0.4px;line-height:1.3">${p.title}</p>
+        <p style="text-align:center;font-size:12pt;font-weight:bold;margin:0 0 12px;letter-spacing:0.3px;line-height:1.3">${p.subtitle}</p>
 
-        <table class="pengesahan-identity-table" style="width:100%;border-collapse:collapse;margin:0 0 16px;font-size:12pt;line-height:1.45;border:none">
+        <table class="pengesahan-identity-table" style="width:100%;border-collapse:collapse;margin:0 0 10px;font-size:11.5pt;line-height:1.35;border:none">
           ${(p.studentData || []).map(row => `
             <tr>
-              <td style="width:36%;padding:3px 6px 3px 0;vertical-align:top;font-weight:normal">${row.label}</td>
-              <td style="width:4%;padding:3px 4px;text-align:center;vertical-align:top">:</td>
-              <td style="width:60%;padding:3px 0;border-bottom:1px dotted #94a3b8;vertical-align:top;font-weight:normal">${row.value}</td>
+              <td style="width:36%;padding:2px 6px 2px 0;vertical-align:top;font-weight:normal">${row.label}</td>
+              <td style="width:4%;padding:2px 4px;text-align:center;vertical-align:top">:</td>
+              <td style="width:60%;padding:2px 0;border-bottom:1px dotted #94a3b8;vertical-align:top;font-weight:normal">${row.value}</td>
             </tr>
           `).join('')}
         </table>
 
-        <p style="margin:14px 0 6px;text-align:justify;font-size:12pt;line-height:1.5">${p.statement}</p>
-        <p style="margin:0 0 20px;text-align:left;font-size:12pt;white-space:pre-line;line-height:1.5">${p.dateStatement || ''}</p>
+        <p style="margin:10px 0 4px;text-align:justify;font-size:11.5pt;line-height:1.4">${p.statement}</p>
+        <p style="margin:0 0 12px;text-align:left;font-size:11.5pt;white-space:pre-line;line-height:1.38">${p.dateStatement || ''}</p>
 
         <!-- Signature Grid 1: 2 Columns (Ketua Jurusan & Pembimbing) -->
-        <table class="pengesahan-signature-table" style="width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:12pt;line-height:1.4;border:none">
+        <table class="pengesahan-signature-table" style="width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:11.5pt;line-height:1.35;border:none;table-layout:fixed">
           <tr>
             <td style="width:50%;vertical-align:top;padding-right:16px;text-align:left">
-              <p style="margin:0;line-height:1.4">&nbsp;</p>
-              <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureLeft.role}</p>
-              <div style="height:56px"></div>
+              <p style="margin:0;line-height:1.35">&nbsp;</p>
+              <p style="margin:0;font-weight:bold;line-height:1.35">${p.signatureLeft.role}</p>
+              <div style="height:44px"></div>
               <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureLeft.name || '( .................................... )'}</p>
-              <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureLeft.nip || '................................'}</p>
+              <p style="margin:2px 0 0;line-height:1.3">NIP. ${p.signatureLeft.nip || '................................'}</p>
             </td>
             <td style="width:50%;vertical-align:top;padding-left:16px;text-align:left">
-              <p style="margin:0;line-height:1.4">${p.signatureRight.placeDate}</p>
-              <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureRight.role}</p>
-              <div style="height:56px"></div>
+              <p style="margin:0;line-height:1.35">${p.signatureRight.placeDate}</p>
+              <p style="margin:0;font-weight:bold;line-height:1.35">${p.signatureRight.role}</p>
+              <div style="height:44px"></div>
               <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureRight.name || '( .................................... )'}</p>
-              <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureRight.nip || '................................'}</p>
+              <p style="margin:2px 0 0;line-height:1.3">NIP. ${p.signatureRight.nip || '................................'}</p>
             </td>
           </tr>
         </table>
 
         <!-- Signature Grid 2: Centered Approval (Kepala Sekolah) -->
-        <div style="text-align:center;font-size:12pt;line-height:1.4;margin-top:16px">
-          <p style="margin:0;line-height:1.4">${p.signatureCenter.approvalText}</p>
-          <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureCenter.role}</p>
-          <div style="height:58px"></div>
-          <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureCenter.name || '( .................................... )'}</p>
-          <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureCenter.nip || '................................'}</p>
+        <div style="text-align:center;font-size:11.5pt;line-height:1.35;margin-top:8px;width:100%">
+          <p style="margin:0;text-align:center;line-height:1.35">${p.signatureCenter.approvalText}</p>
+          <p style="margin:0;text-align:center;font-weight:bold;line-height:1.35">${p.signatureCenter.role}</p>
+          <div style="height:46px"></div>
+          <p style="margin:0;text-align:center;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureCenter.name || '( .................................... )'}</p>
+          <p style="margin:2px 0 0;text-align:center;line-height:1.3">NIP. ${p.signatureCenter.nip || '................................'}</p>
         </div>
       </div>
       `;

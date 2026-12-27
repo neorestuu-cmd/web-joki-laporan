@@ -504,23 +504,20 @@
 
       /* Content area takes full remaining height */
       .preview-content-area {
+        display: block;
         flex: 1;
         width: 100%;
         min-width: 0;
         height: auto;
         overflow-x: hidden;
         overflow-y: auto;
-        padding: 0.6rem 0 2rem;
+        padding: 0.6rem 0 3rem;
         box-sizing: border-box;
       }
 
-      .preview-content-area > *,
-      #report-page-wrapper,
-      .sheet-card,
-      .sheet-meta-bar {
-        max-width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
+      /* Sembunyikan banner install PWA agar tidak menutupi dokumen A4 saat dibaca di HP */
+      .pwa-banner-container {
+        display: none !important;
       }
 
       /* Toolbar */
@@ -530,12 +527,13 @@
         z-index: 20;
         width: calc(100% - 1.2rem);
         max-width: 100%;
-        margin: 0 0.6rem 0.8rem;
+        margin: 0 auto 0.8rem;
         padding: 0.4rem 0.5rem;
         border-radius: 10px;
         gap: 0.3rem;
         flex-wrap: wrap;
         justify-content: center;
+        box-sizing: border-box;
       }
       .toolbar-section-label {
         flex: 1 1 100%;
@@ -550,28 +548,60 @@
         margin-right: auto;
       }
 
-      /* ===== KUNCI MOBILE A4: overflow container + scaled wrapper ===== */
-      /* Wrapper untuk A4 sheet — lebar penuh viewport, overflow disembunyikan */
-      .preview-content-area {
-        overflow-x: hidden;
+      /* ===== KUNCI MOBILE A4: viewport exact-size + top-left scale (identik desktop) ===== */
+      #report-scale-viewport {
+        margin: 0 auto;
+        overflow: visible;
+        position: relative;
+        box-sizing: border-box;
       }
 
-      /* report-page-wrapper pakai transform-origin top center,
-         JS akan set scale() otomatis supaya A4 muat layar penuh */
       #report-page-wrapper {
-        width: 210mm; /* lebar asli A4 — JS akan scale ini */
-        transform-origin: top center;
-        /* Margin auto agar selalu center sebelum JS jalan */
-        margin-left: auto;
-        margin-right: auto;
-        /* Pastikan tidak ada overflow horizontal */
-        max-width: none;
+        width: 210mm !important;
+        max-width: none !important;
+        min-width: 210mm !important;
+        transform-origin: top left !important;
+        margin: 0 !important;
+        align-items: stretch !important;
+      }
+
+      #report-page-wrapper .sheet-card {
+        width: 210mm !important;
+        max-width: none !important;
+        min-width: 210mm !important;
+        align-items: stretch !important;
+      }
+
+      /* Pastikan sheet-meta-bar & report-sheet tetap selebar A4 penuh saat di-scale */
+      #report-page-wrapper .sheet-meta-bar {
+        width: 210mm !important;
+        max-width: none !important;
+        min-width: 210mm !important;
+        flex-wrap: nowrap !important;
+        gap: 8px;
+      }
+
+      #report-page-wrapper .sheet-badge-title,
+      #report-page-wrapper .sheet-badge-dim {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      #report-page-wrapper .report-sheet {
+        width: 210mm !important;
+        min-width: 210mm !important;
+        max-width: 210mm !important;
+      }
+
+      /* Jangan biarkan rule mobile global (main.css table min-width: 500px) merusak tabel di dalam A4 */
+      #report-page-wrapper .report-sheet table:not(.report-table):not(.cp-table) {
+        min-width: 0 !important;
       }
 
       /* Unpaid banner */
       .unpaid-banner {
         width: calc(100% - 1.2rem);
-        margin: 0 0.6rem 0.8rem;
+        margin: 0 auto 0.8rem;
         padding: 0.65rem;
         box-sizing: border-box;
       }
@@ -584,11 +614,14 @@
         width: 100%;
         justify-content: center;
       }
+    }
 
-      /* Sheet meta bar menyesuaikan lebar A4 yang sudah di-scale */
-      .sheet-meta-bar {
-        width: 210mm;
-      }
+    /* VIEWPORT PEMBUNGKUS A4 UNTUK SCALING PRESISI */
+    #report-scale-viewport {
+      width: auto;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     /* MULTI-SHEET A4 PREVIEW CONTAINER */
@@ -1040,8 +1073,9 @@
         height: auto !important;
         display: block !important;
       }
-      #report-page-wrapper, .sheet-card {
+      #report-scale-viewport, #report-page-wrapper, .sheet-card {
         display: block !important;
+        width: auto !important;
         height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -1408,8 +1442,10 @@
     </div>
 
     <!-- WRAPPER KERTAS A4 (Menampung multi-halaman A4 otomatis) -->
-    <div id="report-page-wrapper">
-      <div style="text-align:center;padding:5rem;color:#888;">Memuat laporan...</div>
+    <div id="report-scale-viewport">
+      <div id="report-page-wrapper">
+        <div style="text-align:center;padding:5rem;color:#888;">Memuat laporan...</div>
+      </div>
     </div>
   </main>
 </div>
@@ -2707,7 +2743,7 @@ function applyDocumentWatermark(sheetEl) {
 // ZOOM CONTROLLER
 // ====================================================
 function setZoom(val) {
-  currentZoom = Math.max(0.4, Math.min(2.0, Math.round(val * 100) / 100));
+  currentZoom = Math.max(0.32, Math.min(2.0, Math.round(val * 1000) / 1000));
   applyZoomStyles();
 }
 
@@ -2729,8 +2765,9 @@ function fitZoom() {
   // Hitung lebar area yang tersedia
   let availWidth;
   if (isMobile) {
-    // Di mobile: gunakan viewport width dikurangi padding content area
-    availWidth = window.innerWidth - 24; // 12px padding kanan-kiri
+    // Di mobile: gunakan lebar viewport penuh dikurangi margin tipis agar A4 tampil rapi & utuh
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    availWidth = Math.max(280, vw - 20);
   } else {
     availWidth = (scrollArea ? scrollArea.clientWidth : window.innerWidth) - 80;
   }
@@ -2742,16 +2779,37 @@ function fitZoom() {
 }
 
 function applyZoomStyles() {
+  const viewport = document.getElementById('report-scale-viewport');
   const wrapper = document.getElementById('report-page-wrapper');
   const zoomText = document.getElementById('zoom-val-text');
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
   if (wrapper) {
     wrapper.style.transform = `scale(${currentZoom})`;
 
-    if (currentZoom < 1) {
-      wrapper.style.marginBottom = `-${wrapper.offsetHeight * (1 - currentZoom)}px`;
+    if (isMobile && viewport) {
+      // Gunakan exact bounding box untuk mobile agar selalu tepat di tengah & tidak terpotong
+      const baseWidth = wrapper.offsetWidth || 794;
+      const baseHeight = wrapper.scrollHeight || wrapper.offsetHeight || 0;
+      viewport.style.width = `${Math.round(baseWidth * currentZoom)}px`;
+      viewport.style.height = baseHeight ? `${Math.ceil(baseHeight * currentZoom)}px` : 'auto';
+      viewport.style.marginLeft = 'auto';
+      viewport.style.marginRight = 'auto';
+      wrapper.style.transformOrigin = 'top left';
+      wrapper.style.marginBottom = '0';
     } else {
-      wrapper.style.marginBottom = '';
+      if (viewport) {
+        viewport.style.width = '';
+        viewport.style.height = '';
+        viewport.style.marginLeft = '';
+        viewport.style.marginRight = '';
+      }
+      wrapper.style.transformOrigin = 'top center';
+      if (currentZoom < 1) {
+        wrapper.style.marginBottom = `-${wrapper.offsetHeight * (1 - currentZoom)}px`;
+      } else {
+        wrapper.style.marginBottom = '';
+      }
     }
   }
   if (zoomText) {
