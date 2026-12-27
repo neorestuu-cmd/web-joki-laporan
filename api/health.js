@@ -1,4 +1,4 @@
-const { getPoolStatus } = require('./ai/gemini-key-manager.js');
+const { getPoolStatus } = require('./ai/_gemini-key-manager.js');
 
 module.exports = (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

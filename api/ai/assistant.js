@@ -1,7 +1,7 @@
 // api/ai/assistant.js - Vercel Serverless Function for Contextual AI Report Assistant
 // Quota: persisted to Supabase user_storage when user is authenticated; falls back to in-memory per-IP.
 
-const { executeWithFailover } = require('./gemini-key-manager.js');
+const { executeWithFailover } = require('./_gemini-key-manager.js');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_API_KEY_POOL = [

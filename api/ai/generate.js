@@ -6,7 +6,7 @@ const {
   GeminiError,
   executeWithFailover,
   getPoolStatus
-} = require('./gemini-key-manager.js');
+} = require('./_gemini-key-manager.js');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 

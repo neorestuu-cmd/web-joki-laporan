@@ -1,5 +1,5 @@
 // api/ai/status.js - Safe AI Key Pool Status (NEVER returns raw API key values)
-const { getPoolStatus } = require('./gemini-key-manager.js');
+const { getPoolStatus } = require('./_gemini-key-manager.js');
 
 module.exports = (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

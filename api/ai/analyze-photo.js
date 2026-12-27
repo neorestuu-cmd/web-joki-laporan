@@ -1,6 +1,6 @@
 // api/ai/analyze-photo.js - Vercel Serverless Function for AI Photo Analysis (Gemini Vision)
 
-const { executeWithFailover } = require('./gemini-key-manager.js');
+const { executeWithFailover } = require('./_gemini-key-manager.js');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_API_KEY_POOL = [

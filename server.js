@@ -46,7 +46,7 @@ const LEGACY_REDIRECTS = {
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-const { executeWithFailover, getPoolStatus } = require('./api/ai/gemini-key-manager.js');
+const { executeWithFailover, getPoolStatus } = require('./api/ai/_gemini-key-manager.js');
 
 // ==================== MULTI API KEY ROTATION ====================
 // Daftar API key Gemini. Urutan: key 1 dicoba pertama.
