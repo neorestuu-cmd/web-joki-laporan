@@ -876,6 +876,9 @@
       position: fixed !important;
       left: -99999px !important;
       top: 0 !important;
+      width: 210mm !important;
+      min-width: 210mm !important;
+      max-width: none !important;
       height: auto !important;
       min-height: 0 !important;
       max-height: none !important;
@@ -884,6 +887,11 @@
       margin: 0 !important;
       box-shadow: none !important;
       display: block !important;
+      box-sizing: border-box !important;
+    }
+
+    #pagination-measurer table:not(.report-table):not(.cp-table) {
+      min-width: 0 !important;
     }
 
     #pagination-measurer .sheet-body {
@@ -897,10 +905,17 @@
       position: fixed !important;
       left: -99999px !important;
       top: 0 !important;
+      width: 210mm !important;
+      min-width: 210mm !important;
+      max-width: none !important;
+      height: 297mm !important;
+      min-height: 297mm !important;
+      max-height: 297mm !important;
       visibility: hidden !important;
       pointer-events: none !important;
       margin: 0 !important;
       box-shadow: none !important;
+      box-sizing: border-box !important;
     }
 
     .report-sheet:not(.cover-sheet) .sheet-body img {
@@ -1657,7 +1672,7 @@
 <script src="scripts/workspace-core.js"></script>
 <script src="scripts/workspace-ai.js?v=2.0"></script>
 <script src="scripts/workspace-ui.js"></script>
-<script src="scripts/generator.js?v=4.1"></script>
+<script src="scripts/generator.js?v=4.2"></script>
 <script src="scripts/pkwu-generator.js"></script>
 <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
 
@@ -2667,7 +2682,11 @@ function renderSection(section) {
   }
 
   if (typeof lucide !== 'undefined') lucide.createIcons();
-  applyZoomStyles();
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    fitZoom();
+  } else {
+    applyZoomStyles();
+  }
 }
 
 function syncDynamicTocPageNumbers(wrapper) {
@@ -3391,7 +3410,11 @@ async function repaginateSectionInLiveDom(sectionKey) {
   const pageBadge = document.getElementById('page-count-badge');
   if (pageBadge) pageBadge.textContent = `Total: ${totalSheets} Lembar A4`;
   if (typeof lucide !== 'undefined') lucide.createIcons();
-  applyZoomStyles();
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    fitZoom();
+  } else {
+    applyZoomStyles();
+  }
 }
 
 /**
