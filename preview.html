@@ -548,15 +548,19 @@
         margin-right: auto;
       }
 
-      /* ===== KUNCI MOBILE A4: viewport exact-size + top-left scale (identik desktop) ===== */
+      /* ===== KUNCI MOBILE A4: viewport exact-size + absolute top-left scale (identik desktop) ===== */
       #report-scale-viewport {
-        margin: 0 auto;
-        overflow: visible;
-        position: relative;
-        box-sizing: border-box;
+        display: block !important;
+        margin: 0 auto !important;
+        overflow: hidden !important;
+        position: relative !important;
+        box-sizing: border-box !important;
       }
 
       #report-page-wrapper {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
         width: 210mm !important;
         max-width: none !important;
         min-width: 210mm !important;
