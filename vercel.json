@@ -43,6 +43,9 @@
     "api/ai/analyze-photo.js": {
       "maxDuration": 45
     },
+    "api/ai/status.js": {
+      "maxDuration": 10
+    },
     "api/feedback.js": {
       "maxDuration": 10
     },

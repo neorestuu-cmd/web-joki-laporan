@@ -112,6 +112,7 @@ const AI_ENGINE = (() => {
 
   async function callServerOrDirect(prompt, options = {}) {
     const jsonMode = options.jsonMode !== false; // default true
+    const requestId = options.requestId || `req_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     let serverError = null;
     const clientKey = getApiKey();
 
@@ -120,7 +121,7 @@ const AI_ENGINE = (() => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 50000);
       try {
-        const headers = { 'Content-Type': 'application/json' };
+        const headers = { 'Content-Type': 'application/json', 'x-request-id': requestId };
         if (typeof APP !== 'undefined' && APP.authHeaders) {
           Object.assign(headers, APP.authHeaders());
         }
@@ -135,7 +136,8 @@ const AI_ENGINE = (() => {
             prompt,
             plan: typeof APP !== 'undefined' && APP.getUserPlan ? APP.getUserPlan() : 'premium',
             clientKey,
-            jsonMode
+            jsonMode,
+            requestId
           }),
           signal: controller.signal
         });
@@ -148,13 +150,18 @@ const AI_ENGINE = (() => {
           throw new Error(data.error || 'Respon server AI kosong.');
         } else {
           const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.error || `Server AI HTTP ${res.status}`);
+          const err = new Error(errData.error || `Server AI HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
         }
       } finally {
         clearTimeout(timer);
       }
     } catch (serverErr) {
       serverError = serverErr;
+      if (serverErr.status === 400 || serverErr.status === 413) {
+        throw serverErr;
+      }
       console.warn('[AI_ENGINE] Server lokal /api/ai/generate gagal, mencoba cloud proxy:', serverErr.message);
 
       // 1b. Fallback ke production Vercel cloud proxy
@@ -164,8 +171,8 @@ const AI_ENGINE = (() => {
         try {
           const cloudRes = await fetch('https://web-joki-laporan.vercel.app/api/ai/generate', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, jsonMode }),
+            headers: { 'Content-Type': 'application/json', 'x-request-id': requestId },
+            body: JSON.stringify({ prompt, jsonMode, requestId }),
             signal: cloudController.signal
           });
           if (cloudRes.ok) {

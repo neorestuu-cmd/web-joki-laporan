@@ -12,10 +12,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="JokiLaporan">
-  <meta name="description" content="Pratinjau interaktif naskah laporan PKL lengkap, rapi standar format A4 dengan margin 4-4-3-3 cm.">
+  <meta name="description" content="Pratinjau interaktif naskah laporan PKL lengkap, rapi standar format A4 SMKN 1 Pracimantoro (margin kiri 3 cm, atas-kanan-bawah 2 cm, Times New Roman 12pt, spasi 1.5).">
   <meta property="og:site_name" content="JokiLaporan.id">
   <meta property="og:title" content="Pratinjau Laporan PKL — JokiLaporan.id">
-  <meta property="og:description" content="Pratinjau interaktif naskah laporan PKL lengkap, rapi standar format A4 dengan margin 4-4-3-3 cm.">
+  <meta property="og:description" content="Pratinjau interaktif naskah laporan PKL lengkap, rapi standar format A4 SMKN 1 Pracimantoro (margin kiri 3 cm, atas-kanan-bawah 2 cm, Times New Roman 12pt, spasi 1.5).">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jokilaporan-mobile.vercel.app/preview.html">
   <meta property="og:image" content="https://jokilaporan-mobile.vercel.app/assets/LOGO-SMKN-1-PRACI-822x1024.png">
@@ -657,17 +657,43 @@
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
       font-family: 'Times New Roman', Times, serif;
       font-size: 12pt;
-      line-height: 1.6;
+      line-height: 1.5;
       color: #000;
       box-sizing: border-box;
       /* Margin Baku SMKN 1 Pracimantoro: Atas 2cm, Kanan 2cm, Bawah 2cm, Kiri 3cm (Jilid) */
-      /* Tambah 2px ekstra kanan agar border tabel tidak terpenggal oleh overflow */
       padding: 2.0cm 2.0cm 2.0cm 3.0cm;
       position: relative;
-      overflow: visible; /* Di layar: biarkan visible agar border tabel tidak terpotong */
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .report-sheet.cover-sheet {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      background: #ffffff !important;
+    }
+
+    .report-sheet.cover-sheet .sheet-body {
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+    }
+
+    .report-sheet.cover-sheet .report-cover-inner {
+      width: 100% !important;
+      flex: 1 1 auto !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      text-align: center !important;
+      padding: 0 !important;
     }
 
     .sheet-body {
@@ -677,6 +703,107 @@
       box-sizing: border-box;
       overflow: visible;
       text-align: justify;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000;
+    }
+
+    /* TIPOGRAFI DOKUMEN RESMI (Menyerupai Microsoft Word) */
+    /* Pastikan aturan dark-theme di main.css (h1-h5 { color: #ffffff }) tidak pernah membuat judul jadi putih/hilang! */
+    .report-sheet h1,
+    .report-sheet h2,
+    .report-sheet h3,
+    .report-sheet h4,
+    .report-sheet h5,
+    .report-sheet p,
+    .report-sheet li,
+    .report-sheet td,
+    .report-sheet th,
+    .report-sheet strong,
+    .report-sheet em {
+      color: #000000 !important;
+    }
+
+    .report-sheet .chapter-header-box {
+      text-align: center !important;
+      margin: 0 0 18px 0 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    .report-sheet .chapter-header-box p {
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 14pt !important;
+      font-weight: bold !important;
+      line-height: 1.35 !important;
+      text-align: center !important;
+      text-indent: 0 !important;
+      margin: 0 0 2px 0 !important;
+      color: #000 !important;
+    }
+
+    .report-sheet .report-subheading {
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 12pt !important;
+      font-weight: bold !important;
+      line-height: 1.5 !important;
+      text-align: left !important;
+      text-indent: 0 !important;
+      margin: 14px 0 4px 0 !important;
+      color: #000 !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+
+    .report-sheet .report-para {
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 12pt !important;
+      line-height: 1.5 !important;
+      text-align: justify !important;
+      text-indent: 1.25cm !important;
+      margin: 0 0 6px 0 !important;
+      color: #000 !important;
+    }
+
+    .report-sheet .report-list p,
+    .report-sheet .report-bullet-list p,
+    .report-sheet .report-sub-numbered p {
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 12pt !important;
+      line-height: 1.5 !important;
+      text-align: justify !important;
+      margin: 0 0 3px 0 !important;
+      color: #000 !important;
+    }
+
+    .report-sheet .report-activity-item {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .report-sheet .report-activity-title {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .report-sheet .pengesahan-identity-table,
+    .report-sheet .pengesahan-signature-table {
+      border: none !important;
+      width: 100% !important;
+    }
+
+    .report-sheet .pengesahan-identity-table td,
+    .report-sheet .pengesahan-signature-table td {
+      border-left: none !important;
+      border-right: none !important;
+      border-top: none !important;
+    }
+
+    .report-sheet .pengesahan-signature-table td {
+      border-bottom: none !important;
     }
 
     #pagination-measurer.report-sheet {
@@ -795,12 +922,12 @@
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
-      border-collapse: separate !important;
+      border-collapse: collapse !important;
       border-spacing: 0 !important;
-      border-top: 1.5px solid #000 !important;
-      border-left: 1.5px solid #000 !important;
+      border: 1.5px solid #000 !important;
       box-sizing: border-box !important;
-      font-size: 10pt !important;
+      font-size: 10.5pt !important;
+      line-height: 1.35 !important;
       font-family: 'Times New Roman', Times, serif !important;
       table-layout: fixed !important;
       margin: 0 !important;
@@ -808,28 +935,18 @@
 
     .report-sheet .report-table th,
     .report-sheet .report-table td {
-      border-right: 1px solid #000 !important;
-      border-bottom: 1px solid #000 !important;
-      border-top: none !important;
-      border-left: none !important;
+      border: 1px solid #000 !important;
       box-sizing: border-box !important;
       word-break: break-word !important;
     }
 
-    .report-sheet .report-table th:last-child,
-    .report-sheet .report-table td:last-child {
-      border-right: 1.5px solid #000 !important;
-    }
-
     .report-sheet .report-table thead tr th {
-      border-bottom: 1.5px solid #000 !important;
       background: #f1f5f9 !important;
       color: #000 !important;
       font-weight: bold !important;
-    }
-
-    .report-sheet .report-table tbody tr:last-child td {
-      border-bottom: 1.5px solid #000 !important;
+      border: 1px solid #000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
 
     .report-table-box {
@@ -837,7 +954,7 @@
       box-sizing: border-box;
       page-break-inside: avoid;
       break-inside: avoid;
-      margin: 14px 0 18px 0;
+      margin: 10px 0 14px 0;
     }
 
     /* DAFTAR ISI & DAFTAR GAMBAR/TABEL — TITIK-TITIK DINAMIS & RATA KANAN PENUH */
@@ -931,7 +1048,21 @@
         transform: none !important;
       }
       .report-sheet, .report-sheet * {
-        visibility: visible;
+        visibility: visible !important;
+      }
+      .report-sheet h1,
+      .report-sheet h2,
+      .report-sheet h3,
+      .report-sheet h4,
+      .report-sheet h5,
+      .report-sheet p,
+      .report-sheet li,
+      .report-sheet td,
+      .report-sheet th,
+      .report-sheet strong,
+      .report-sheet em {
+        color: #000000 !important;
+        opacity: 1 !important;
       }
       .report-sheet {
         position: relative !important;
@@ -941,6 +1072,9 @@
         min-height: 297mm !important;
         box-sizing: border-box !important;
         padding: 2.0cm 2.0cm 2.0cm 3.0cm !important;
+        font-family: 'Times New Roman', Times, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
         box-shadow: none !important;
         margin: 0 !important;
         transform: none !important;
@@ -952,6 +1086,8 @@
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .report-sheet:last-child {
         page-break-after: auto !important;
@@ -984,6 +1120,14 @@
       .report-sheet table {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+      }
+      .report-sheet .report-table {
+        border-collapse: collapse !important;
+        border: 1.5px solid #000 !important;
+      }
+      .report-sheet .report-table th,
+      .report-sheet .report-table td {
+        border: 1px solid #000 !important;
       }
       .pkwu-document figure {
         page-break-inside: avoid !important;
@@ -1221,6 +1365,9 @@
       </div>
 
       <div class="toolbar-actions-group">
+        <button type="button" id="btn-format-preset" onclick="openFormatPresetModal()" class="toolbar-btn" style="background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.42);color:#6ee7b7" title="Sesuaikan margin, font, & spasi sesuai pedoman sekolah Anda">
+          <i data-lucide="sliders" style="width:13px;height:13px"></i> Format Sekolah
+        </button>
         <button type="button" onclick="WORKSPACE_UI.toggleDrawer()" class="toolbar-btn" title="Buka Workspace (Checklist, Jurnal, Riwayat, Pedoman, Multi-Laporan)">
           <i data-lucide="layers" style="width:13px;height:13px"></i> Workspace
         </button>
@@ -1439,9 +1586,9 @@
 <script src="scripts/jurusan-templates.js"></script>
 <script src="scripts/foto-analyzer.js"></script>
 <script src="scripts/workspace-core.js"></script>
-<script src="scripts/workspace-ai.js"></script>
+<script src="scripts/workspace-ai.js?v=2.0"></script>
 <script src="scripts/workspace-ui.js"></script>
-<script src="scripts/generator.js?v=2.2"></script>
+<script src="scripts/generator.js?v=4.1"></script>
 <script src="scripts/pkwu-generator.js"></script>
 <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
 
@@ -1976,29 +2123,27 @@ function extractBlocksFromHtml(rawHtml, options) {
       });
       if (headerClone.textContent.trim()) blocks.push(headerClone);
 
-      // 2. Telusuri semua foto-card dan group-header secara rekursif
+      // 2. Telusuri semua baris foto (.lampiran-photo-row), foto-card, dan group-header secara rekursif
       function extractLampiranBlocks(el) {
         Array.from(el.children).forEach(c => {
-          if (c.classList && c.classList.contains('lampiran-foto-card')) {
-            // Kartu foto individual → blok tersendiri
+          if (c.classList && (c.classList.contains('lampiran-photo-row') || c.classList.contains('lampiran-foto-card'))) {
+            // Baris foto (1 atau 2 kolom) atau kartu foto tunggal → blok paginasi atomik
             blocks.push(c.cloneNode(true));
           } else if (c.classList && c.classList.contains('lampiran-group-block')) {
-            // Blok grup kegiatan → pisahkan header + foto-card di dalamnya
+            // Blok grup kegiatan → pisahkan header + baris foto di dalamnya
             const grpHeaderClone = c.cloneNode(false);
-            let headerEl = null;
             Array.from(c.children).forEach(gc => {
-              if (!gc.querySelector('img') && !gc.classList.contains('lampiran-foto-card')) {
+              if (!gc.querySelector('img') && !gc.classList.contains('lampiran-photo-row') && !gc.classList.contains('lampiran-foto-card')) {
                 grpHeaderClone.appendChild(gc.cloneNode(true));
-                headerEl = gc;
               }
             });
             if (grpHeaderClone.textContent.trim()) blocks.push(grpHeaderClone);
-            // Foto-card di dalam grup
-            c.querySelectorAll('.lampiran-foto-card').forEach(card => {
-              blocks.push(card.cloneNode(true));
+            Array.from(c.children).forEach(gc => {
+              if (gc.classList && (gc.classList.contains('lampiran-photo-row') || gc.classList.contains('lampiran-foto-card'))) {
+                blocks.push(gc.cloneNode(true));
+              }
             });
-          } else if (c.querySelector && (c.querySelector('.lampiran-foto-card') || c.querySelector('img'))) {
-            // Nested container — telusuri lebih dalam
+          } else if (c.querySelector && (c.querySelector('.lampiran-photo-row') || c.querySelector('.lampiran-foto-card') || c.querySelector('img'))) {
             extractLampiranBlocks(c);
           }
         });
@@ -2096,9 +2241,14 @@ function paginateElementBlocks(blocks) {
   function isHeadingEl(el) {
     if (!el || !el.tagName) return false;
     if (el.tagName.match(/^H[1-6]$/i)) return true;
-    if (el.classList && el.classList.contains('chapter-header-box')) return true;
+    if (el.classList && (
+      el.classList.contains('chapter-header-box') ||
+      el.classList.contains('report-subheading') ||
+      el.classList.contains('report-activity-title') ||
+      el.classList.contains('report-table-caption')
+    )) return true;
     if (el.tagName === 'P') {
-      if (el.style && (el.style.fontWeight === 'bold' || el.style.fontWeight >= 600)) {
+      if (el.style && (el.style.fontWeight === 'bold' || Number(el.style.fontWeight) >= 600)) {
         return el.textContent.trim().length < 120;
       }
       const str = el.querySelector('strong, b');
@@ -2111,6 +2261,11 @@ function paginateElementBlocks(blocks) {
     depth = depth || 0;
     if (!block) return;
 
+    // Abaikan elemen benar-benar kosong (tanpa teks dan tanpa gambar) agar tidak ada halaman kosong
+    if (!block.querySelector('img') && !block.textContent.replace(/\u00a0/g, ' ').trim()) {
+      return;
+    }
+
     // Cek apakah blok ini muat di halaman saat ini
     const testList = [...currentElements, block];
     const height = measureCombined(testList);
@@ -2118,6 +2273,66 @@ function paginateElementBlocks(blocks) {
     if (height <= A4_MAX_CONTENT_PX) {
       currentElements.push(block);
       return;
+    }
+
+    // Untuk .report-table-box: JANGAN pernah pecah tabel di tengah halaman jika tabel utuh muat dalam 1 halaman A4!
+    // Pindahkan seluruh tabel (caption + header + semua baris) ke halaman baru agar tidak terpisah antara No. 1 dan baris berikutnya.
+    if (block.classList && block.classList.contains('report-table-box') && depth < 4) {
+      const wholeFitsSinglePage = measureCombined([block]) <= A4_MAX_CONTENT_PX;
+      if (wholeFitsSinglePage && currentElements.length > 0) {
+        const lastEl = currentElements[currentElements.length - 1];
+        if (isHeadingEl(lastEl) && currentElements.length > 1) {
+          currentElements.pop();
+          pages.push(currentElements);
+          currentElements = [lastEl];
+        } else {
+          pages.push(currentElements);
+          currentElements = [];
+        }
+        processBlock(block, depth + 1);
+        return;
+      }
+
+      // Hanya pecah baris-per-baris jika satu tabel memang LEBIH TINGGI dari 1 halaman A4 penuh
+      const innerTable = !wholeFitsSinglePage ? block.querySelector('table') : null;
+      if (innerTable) {
+        const rows = Array.from(innerTable.tBodies).flatMap(b => Array.from(b.rows));
+        if (rows.length > 2) {
+          const caption = block.querySelector('.report-table-caption, p');
+          const makeBoxChunk = (includeCaption) => {
+            const box = block.cloneNode(false);
+            if (includeCaption && caption) box.appendChild(caption.cloneNode(true));
+            const tbl = innerTable.cloneNode(false);
+            Array.from(innerTable.children)
+              .filter(c => c.tagName === 'CAPTION' || c.tagName === 'COLGROUP' || c.tagName === 'THEAD')
+              .forEach(c => tbl.appendChild(c.cloneNode(true)));
+            tbl.appendChild(document.createElement('tbody'));
+            box.appendChild(tbl);
+            return box;
+          };
+
+          const chunks = [];
+          let boxChunk = makeBoxChunk(true);
+          let curBody = boxChunk.querySelector('tbody');
+          rows.forEach(row => {
+            curBody.appendChild(row.cloneNode(true));
+            const prefix = chunks.length === 0 ? currentElements : [];
+            if (measureCombined([...prefix, boxChunk]) > A4_MAX_CONTENT_PX && curBody.rows.length > 1) {
+              const lastRow = curBody.lastElementChild;
+              lastRow.remove();
+              chunks.push(boxChunk);
+              boxChunk = makeBoxChunk(false);
+              curBody = boxChunk.querySelector('tbody');
+              curBody.appendChild(row.cloneNode(true));
+            }
+          });
+          if (curBody.rows.length) chunks.push(boxChunk);
+          if (chunks.length > 1) {
+            chunks.forEach(ch => processBlock(ch, depth + 1));
+            return;
+          }
+        }
+      }
     }
 
     if (block.tagName === 'TABLE' && depth < 8) {
@@ -2340,13 +2555,24 @@ function renderSection(section) {
     cardEl.className = 'sheet-card';
     cardEl.id = `sheet-${sheetNum}`;
 
+    const coverHint = (sheetData.isCover && !isPkwu)
+      ? (() => {
+          const j = String(reportData?.jurusan || '').toLowerCase();
+          if (j.includes('perhotelan') || j.includes('hotel')) return ' • Kertas Sampul Cetak: Merah Muda';
+          if (j.includes('akuntansi') || j.includes('akl') || j.includes('keuangan')) return ' • Kertas Sampul Cetak: Kuning Muda';
+          if (j.includes('kuliner') || j.includes('boga')) return ' • Kertas Sampul Cetak: Hijau Muda';
+          if (j.includes('komputer') || j.includes('tkj') || j.includes('jaringan') || j.includes('tjkt')) return ' • Kertas Sampul Cetak: Biru Muda';
+          return '';
+        })()
+      : '';
+
     cardEl.innerHTML = `
       <div class="sheet-meta-bar">
         <span class="sheet-badge-title">
           <i data-lucide="file-text" style="width:13px;height:13px;color:#2563eb"></i>
           Lembar ${sheetNum} dari ${totalSheets} &bull; ${sheetData.sectionTitle}
         </span>
-        <span class="sheet-badge-dim">A4 Baku &bull; 210 &times; 297 mm</span>
+        <span class="sheet-badge-dim">A4 Baku &bull; 210 &times; 297 mm${coverHint}</span>
       </div>
       <div class="report-sheet ${sheetData.isCover ? 'cover-sheet' : ''} ${isPkwu ? 'pkwu-document' : ''}" data-sheet-index="${sheetNum}" data-section-key="${sheetData.sectionKey}">
         <div class="sheet-body" data-section-key="${sheetData.sectionKey}" ${sheetData.isCover ? 'style="height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;"' : ''}>
@@ -2362,11 +2588,91 @@ function renderSection(section) {
 
     wrapper.appendChild(cardEl);
     const sheetEl = cardEl.querySelector('.report-sheet');
+    // Halaman sampul tetap kertas putih bersih (warna sampul mengacu pada kertas/map jilid saat cetak fisik)
     applyDocumentWatermark(sheetEl);
   });
 
+  // Sinkronisasi otomatis nomor halaman Daftar Isi / Daftar Gambar / Daftar Tabel saat mode Full Report
+  if (section === 'all' && !isPkwu) {
+    syncDynamicTocPageNumbers(wrapper);
+  }
+
   if (typeof lucide !== 'undefined') lucide.createIcons();
   applyZoomStyles();
+}
+
+function syncDynamicTocPageNumbers(wrapper) {
+  if (!wrapper) return;
+  const sheets = Array.from(wrapper.querySelectorAll('.report-sheet'));
+  if (!sheets.length) return;
+
+  const pageMap = {};
+  const sectionFirstPage = {};
+
+  const normalize = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  sheets.forEach(sheet => {
+    const secKey = sheet.getAttribute('data-section-key') || '';
+    const footerNum = (sheet.querySelector('.sheet-page-footer span')?.textContent || '').trim();
+    const pageVal = secKey === 'cover' ? 'i' : footerNum;
+    if (!pageVal) return;
+
+    if (!sectionFirstPage[secKey]) {
+      sectionFirstPage[secKey] = pageVal;
+    }
+
+    // Petakan sub-judul (A., B., C., ...)
+    sheet.querySelectorAll('.report-subheading, .chapter-header-box, h2, .report-table-caption').forEach(el => {
+      const txt = normalize(el.textContent);
+      if (txt && !pageMap[txt]) {
+        pageMap[txt] = pageVal;
+      }
+    });
+
+    // Petakan judul gambar, foto lampiran & tabel (Gambar 3.x / Foto Lampiran x / Tabel 4.x)
+    sheet.querySelectorAll('strong').forEach(st => {
+      const t = (st.textContent || '').trim();
+      const m = t.match(/^(Gambar\s+\d+\.\d+|Foto\s+Lampiran\s+\d+|Tabel\s+\d+\.\d+)/i);
+      if (m) {
+        const key = normalize(m[0]);
+        if (!pageMap[key]) pageMap[key] = pageVal;
+      }
+    });
+  });
+
+  // Perbarui entri Daftar Isi / Daftar Gambar / Daftar Tabel
+  const sectionFallback = {
+    'halamanjudul': sectionFirstPage['cover'] || 'i',
+    'lembarpengesahan': sectionFirstPage['pengesahan'],
+    'katapengantar': sectionFirstPage['katapengantar'],
+    'daftarisi': sectionFirstPage['daftarisi'],
+    'daftargambar': sectionFirstPage['daftargambar'],
+    'daftartabel': sectionFirstPage['daftargambar'] || sectionFirstPage['daftartabel'],
+    'babipendahuluan': sectionFirstPage['bab1'],
+    'babiigambaranperusahaan': sectionFirstPage['bab2'],
+    'babiiikegiatanpraktikkerjalapangan': sectionFirstPage['bab3'],
+    'babivpembahasan': sectionFirstPage['bab4'],
+    'babvpenutup': sectionFirstPage['bab5'],
+    'lampiranlampiran': sectionFirstPage['lampiran']
+  };
+
+  wrapper.querySelectorAll('.toc-entry[data-toc-label]').forEach(entry => {
+    const rawLabel = entry.getAttribute('data-toc-label') || '';
+    const norm = normalize(rawLabel);
+    let foundPage = sectionFallback[norm] || pageMap[norm];
+
+    if (!foundPage) {
+      // Coba cocokkan prefix (mis. "alatarbelakang", "gambar31", "tabel41")
+      const keys = Object.keys(pageMap);
+      const matchKey = keys.find(k => k === norm || (norm.length >= 6 && (k.includes(norm) || norm.includes(k))));
+      if (matchKey) foundPage = pageMap[matchKey];
+    }
+
+    if (foundPage) {
+      const pageEl = entry.querySelector('.toc-page');
+      if (pageEl) pageEl.textContent = foundPage;
+    }
+  });
 }
 
 function applyDocumentWatermark(sheetEl) {
@@ -3557,6 +3863,253 @@ function applyRevision(sectionKey, btn) {
 
   closeAiRevisionModal();
   APP.notify('✅ Naskah hasil revisi AI berhasil diterapkan pada dokumen!', 'success');
+}
+
+// ====================================================
+// MULTI-SEKOLAH: PRESET & CUSTOM FORMAT PEDOMAN LAPORAN
+// ====================================================
+const SCHOOL_FORMAT_PRESETS = [
+  {
+    id: 'smkn1_pracimantoro',
+    name: 'SMKN 1 Pracimantoro (3-2-2-2)',
+    desc: 'Kiri 3 cm, Atas 2 cm, Kanan 2 cm, Bawah 2 cm • TNR 12pt • Spasi 1.5',
+    format: { font: 'Times New Roman', fontSizePt: 12, lineHeight: 1.5, marginTopCm: 2, marginRightCm: 2, marginBottomCm: 2, marginLeftCm: 3, firstLineIndentCm: 1.25 }
+  },
+  {
+    id: 'nasional_4433',
+    name: 'Standar Nasional Umum (4-4-3-3)',
+    desc: 'Kiri 4 cm, Atas 4 cm, Kanan 3 cm, Bawah 3 cm • TNR 12pt • Spasi 1.5',
+    format: { font: 'Times New Roman', fontSizePt: 12, lineHeight: 1.5, marginTopCm: 4, marginRightCm: 3, marginBottomCm: 3, marginLeftCm: 4, firstLineIndentCm: 1.25 }
+  },
+  {
+    id: 'kampus_4333',
+    name: 'Standar SMK / Kampus (4-3-3-3)',
+    desc: 'Kiri 4 cm, Atas 3 cm, Kanan 3 cm, Bawah 3 cm • TNR 12pt • Spasi 1.5',
+    format: { font: 'Times New Roman', fontSizePt: 12, lineHeight: 1.5, marginTopCm: 3, marginRightCm: 3, marginBottomCm: 3, marginLeftCm: 4, firstLineIndentCm: 1.25 }
+  },
+  {
+    id: 'modern_arial',
+    name: 'Format Modern Arial (3-3-2.5-2.5)',
+    desc: 'Kiri 3 cm, Atas 3 cm, Kanan 2.5 cm, Bawah 2.5 cm • Arial 11pt • Spasi 1.5',
+    format: { font: 'Arial', fontSizePt: 11, lineHeight: 1.5, marginTopCm: 3, marginRightCm: 2.5, marginBottomCm: 2.5, marginLeftCm: 3, firstLineIndentCm: 1.0 }
+  }
+];
+
+function openFormatPresetModal() {
+  const old = document.getElementById('modal-format-preset');
+  if (old) old.remove();
+
+  const cur = (reportData && reportData.guidelines && reportData.guidelines.format) || SCHOOL_FORMAT_PRESETS[0].format;
+  const modal = document.createElement('div');
+  modal.id = 'modal-format-preset';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;';
+
+  const presetCards = SCHOOL_FORMAT_PRESETS.map(p => `
+    <button type="button" onclick="applyPresetById('${p.id}')" style="text-align:left;width:100%;padding:0.7rem 0.9rem;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#161a26;color:#f1f5f9;cursor:pointer;transition:border-color 0.15s;">
+      <div style="font-weight:700;font-size:0.86rem;color:#6ee7b7">${p.name}</div>
+      <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">${p.desc}</div>
+    </button>
+  `).join('');
+
+  modal.innerHTML = `
+    <div style="background:#0f1117;border:1px solid rgba(255,255,255,0.14);border-radius:16px;width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;color:#e2e8f0;box-shadow:0 25px 50px rgba(0,0,0,0.65);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08)">
+        <div>
+          <h3 style="margin:0;font-size:1rem;font-weight:700">📐 Format &amp; Pedoman Sekolah</h3>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:#94a3b8">Pilih standar sekolah Anda atau atur manual. Berlaku di Preview, PDF &amp; DOCX.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-format-preset').remove()" style="background:none;border:none;color:#94a3b8;font-size:1.25rem;cursor:pointer">✕</button>
+      </div>
+      <div style="padding:1rem 1.25rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.9rem">
+        <!-- Upload / Tempel Pedoman Sekolah (Analisis Otomatis) -->
+        <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:0.8rem 0.9rem">
+          <div style="font-size:0.78rem;font-weight:700;color:#6ee7b7;margin-bottom:0.35rem">📄 Upload File / Tempel Pedoman Sekolah (Analisis Otomatis)</div>
+          <p style="margin:0 0 0.55rem;font-size:0.73rem;color:#cbd5e1;line-height:1.4">Unggah file pedoman <strong>.docx / .txt / .md / .pdf</strong> atau tempel teks ketentuannya. Web akan membaca margin, font, ukuran, spasi, dan indentasi secara otomatis.</p>
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-bottom:0.5rem">
+            <input type="file" id="fmt-guideline-file" accept=".txt,.md,.csv,.json,.docx,.pdf" onchange="handleGuidelineFileUpload(this)" style="font-size:0.74rem;color:#e2e8f0;max-width:100%">
+          </div>
+          <textarea id="fmt-guideline-text" rows="3" placeholder="Atau tempel teks pedoman di sini, contoh: Margin kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm. Huruf Times New Roman 12 pt, spasi 1,5, kertas A4, indentasi paragraf 1,25 cm." style="width:100%;box-sizing:border-box;padding:0.5rem 0.65rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#121622;color:#fff;font-size:0.78rem;resize:vertical"></textarea>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap">
+            <button type="button" id="btn-analyze-guideline" onclick="runGuidelineAnalysisFromModal(false)" style="padding:0.42rem 0.85rem;border-radius:7px;border:1px solid rgba(16,185,129,0.5);background:rgba(16,185,129,0.2);color:#6ee7b7;font-weight:700;font-size:0.76rem;cursor:pointer">🔍 Analisis Pedoman</button>
+            <button type="button" id="btn-analyze-apply-guideline" onclick="runGuidelineAnalysisFromModal(true)" style="padding:0.42rem 0.85rem;border-radius:7px;border:none;background:#10b981;color:#052e16;font-weight:700;font-size:0.76rem;cursor:pointer">⚡ Analisis &amp; Langsung Terapkan</button>
+          </div>
+          <div id="fmt-analysis-result" style="display:none;margin-top:0.6rem;padding:0.6rem 0.7rem;border-radius:7px;background:#0b101b;border:1px solid rgba(255,255,255,0.12);font-size:0.74rem;line-height:1.45;color:#e2e8f0"></div>
+        </div>
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.45rem">Preset Cepat</div>
+          <div style="display:grid;gap:0.45rem">${presetCards}</div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.85rem">
+          <div style="font-size:0.76rem;font-weight:700;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.55rem">Hasil / Atur Manual Sesuai Pedoman Sekolah</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;font-size:0.8rem">
+            <label>Margin Kiri (cm)<input id="fmt-left" type="number" step="0.1" min="1" max="6" value="${cur.marginLeftCm ?? 3}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+            <label>Margin Atas (cm)<input id="fmt-top" type="number" step="0.1" min="1" max="6" value="${cur.marginTopCm ?? 2}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+            <label>Margin Kanan (cm)<input id="fmt-right" type="number" step="0.1" min="1" max="6" value="${cur.marginRightCm ?? 2}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+            <label>Margin Bawah (cm)<input id="fmt-bottom" type="number" step="0.1" min="1" max="6" value="${cur.marginBottomCm ?? 2}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+            <label>Jenis Font<select id="fmt-font" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff">
+              <option value="Times New Roman" ${cur.font === 'Times New Roman' ? 'selected' : ''}>Times New Roman</option>
+              <option value="Arial" ${cur.font === 'Arial' ? 'selected' : ''}>Arial</option>
+              <option value="Calibri" ${cur.font === 'Calibri' ? 'selected' : ''}>Calibri</option>
+              <option value="Georgia" ${cur.font === 'Georgia' ? 'selected' : ''}>Georgia</option>
+              <option value="Tahoma" ${cur.font === 'Tahoma' ? 'selected' : ''}>Tahoma</option>
+              <option value="Verdana" ${cur.font === 'Verdana' ? 'selected' : ''}>Verdana</option>
+            </select></label>
+            <label>Ukuran Font (pt)<input id="fmt-size" type="number" step="0.5" min="9" max="14" value="${cur.fontSizePt ?? 12}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+            <label>Spasi Baris<select id="fmt-lh" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff">
+              <option value="1.15" ${Number(cur.lineHeight) === 1.15 ? 'selected' : ''}>1.15</option>
+              <option value="1.5" ${Number(cur.lineHeight) === 1.5 || !cur.lineHeight ? 'selected' : ''}>1.5</option>
+              <option value="2" ${Number(cur.lineHeight) === 2 ? 'selected' : ''}>2.0 (Double)</option>
+            </select></label>
+            <label>Indentasi Paragraf (cm)<input id="fmt-indent" type="number" step="0.05" min="0" max="2.5" value="${cur.firstLineIndentCm ?? 1.25}" style="width:100%;box-sizing:border-box;margin-top:3px;padding:0.42rem 0.6rem;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:#1e2230;color:#fff"></label>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;padding:0.85rem 1.25rem;border-top:1px solid rgba(255,255,255,0.08)">
+        <button type="button" onclick="document.getElementById('modal-format-preset').remove()" style="padding:0.45rem 0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#94a3b8;cursor:pointer;font-size:0.82rem">Batal</button>
+        <button type="button" onclick="applyCustomFormatFromModal()" style="padding:0.45rem 1rem;border-radius:8px;border:none;background:#10b981;color:#052e16;font-weight:700;cursor:pointer;font-size:0.82rem">Terapkan Format</button>
+      </div>
+    </div>
+  `;
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+function applySchoolFormat(formatObj, label) {
+  if (!reportData) return;
+  const guidelines = {
+    ringkasan: label || 'Format Pedoman Sekolah Kustom',
+    format: formatObj,
+    updatedAt: new Date().toISOString()
+  };
+  reportData.guidelines = guidelines;
+  if (typeof APP !== 'undefined' && APP.storage) {
+    APP.storage.set('joki_preview_data', reportData);
+  }
+  if (typeof WORKSPACE_CORE !== 'undefined' && WORKSPACE_CORE.saveGuidelines) {
+    WORKSPACE_CORE.saveGuidelines(guidelines);
+  }
+  if (typeof WORKSPACE_AI !== 'undefined' && WORKSPACE_AI.applyGuidelinesFormatting) {
+    WORKSPACE_AI.applyGuidelinesFormatting(guidelines);
+  }
+  const isPkwu = (reportData.reportType === 'pkwu' || Boolean(reportData.namaKelompok)) || (generatedReport && generatedReport.type === 'pkwu');
+  generatedReport = (isPkwu && typeof PKWU_GENERATOR !== 'undefined') ? PKWU_GENERATOR.generate(reportData) : GENERATOR.generate(reportData);
+  renderSection(currentSection);
+  const fmtBtn = document.getElementById('btn-format-preset');
+  if (fmtBtn && formatObj) {
+    fmtBtn.innerHTML = `<i data-lucide="sliders" style="width:13px;height:13px"></i> Format ${formatObj.marginLeftCm}-${formatObj.marginTopCm}-${formatObj.marginRightCm}-${formatObj.marginBottomCm}`;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+  document.getElementById('modal-format-preset')?.remove();
+  APP.notify(`✅ Format "${label || 'Kustom'}" diterapkan ke Preview, PDF & DOCX!`, 'success');
+}
+
+function applyPresetById(id) {
+  const preset = SCHOOL_FORMAT_PRESETS.find(p => p.id === id);
+  if (!preset) return;
+  applySchoolFormat({ ...preset.format }, preset.name);
+}
+
+function applyCustomFormatFromModal() {
+  const fmt = {
+    marginLeftCm: Number(document.getElementById('fmt-left')?.value) || 3,
+    marginTopCm: Number(document.getElementById('fmt-top')?.value) || 2,
+    marginRightCm: Number(document.getElementById('fmt-right')?.value) || 2,
+    marginBottomCm: Number(document.getElementById('fmt-bottom')?.value) || 2,
+    font: document.getElementById('fmt-font')?.value || 'Times New Roman',
+    fontSizePt: Number(document.getElementById('fmt-size')?.value) || 12,
+    lineHeight: Number(document.getElementById('fmt-lh')?.value) || 1.5,
+    firstLineIndentCm: Number(document.getElementById('fmt-indent')?.value) ?? 1.25
+  };
+  applySchoolFormat(fmt, `Kustom (${fmt.marginLeftCm}-${fmt.marginTopCm}-${fmt.marginRightCm}-${fmt.marginBottomCm} cm, ${fmt.font} ${fmt.fontSizePt}pt)`);
+}
+
+async function handleGuidelineFileUpload(input) {
+  const file = input?.files?.[0];
+  const resEl = document.getElementById('fmt-analysis-result');
+  const txtEl = document.getElementById('fmt-guideline-text');
+  if (!file || !txtEl) return;
+  if (resEl) {
+    resEl.style.display = 'block';
+    resEl.innerHTML = `<span style="color:#93c5fd">⏳ Membaca file <strong>${escapeAiChangeText(file.name)}</strong>...</span>`;
+  }
+  try {
+    const extracted = await WORKSPACE_AI.extractTextFromGuidelineFile(file);
+    txtEl.value = extracted.slice(0, 8000);
+    if (resEl) {
+      resEl.innerHTML = `<span style="color:#6ee7b7">✅ Berhasil membaca <strong>${escapeAiChangeText(file.name)}</strong> (${extracted.length} karakter). Klik <strong>Analisis Pedoman</strong> atau <strong>Analisis &amp; Langsung Terapkan</strong>.</span>`;
+    }
+  } catch (err) {
+    if (resEl) {
+      resEl.innerHTML = `<span style="color:#fca5a5">⚠️ ${escapeAiChangeText(err.message || 'Gagal membaca file.')}</span>`;
+    }
+  }
+}
+
+async function runGuidelineAnalysisFromModal(autoApply) {
+  const txtEl = document.getElementById('fmt-guideline-text');
+  const resEl = document.getElementById('fmt-analysis-result');
+  const btnAnalyze = document.getElementById('btn-analyze-guideline');
+  const btnApply = document.getElementById('btn-analyze-apply-guideline');
+  const rawText = (txtEl?.value || '').trim();
+
+  if (rawText.length < 10) {
+    APP.notify('Unggah file pedoman atau tempel teks ketentuannya terlebih dahulu.', 'warning');
+    return;
+  }
+
+  if (btnAnalyze) btnAnalyze.disabled = true;
+  if (btnApply) btnApply.disabled = true;
+  if (resEl) {
+    resEl.style.display = 'block';
+    resEl.innerHTML = `<span style="color:#93c5fd">⏳ Menganalisis aturan format dari pedoman sekolah...</span>`;
+  }
+
+  try {
+    const analysis = await WORKSPACE_AI.analyzeGuidelinesText(rawText);
+    const fmt = analysis.format || {};
+
+    // Isi otomatis kolom input agar pengguna bisa melihat & mengoreksi hasil analisis
+    if (fmt.marginLeftCm) document.getElementById('fmt-left').value = fmt.marginLeftCm;
+    if (fmt.marginTopCm) document.getElementById('fmt-top').value = fmt.marginTopCm;
+    if (fmt.marginRightCm) document.getElementById('fmt-right').value = fmt.marginRightCm;
+    if (fmt.marginBottomCm) document.getElementById('fmt-bottom').value = fmt.marginBottomCm;
+    if (fmt.font) document.getElementById('fmt-font').value = fmt.font;
+    if (fmt.fontSizePt) document.getElementById('fmt-size').value = fmt.fontSizePt;
+    if (fmt.lineHeight) {
+      const lhEl = document.getElementById('fmt-lh');
+      if (lhEl) lhEl.value = String(fmt.lineHeight);
+    }
+    if (fmt.firstLineIndentCm !== undefined) document.getElementById('fmt-indent').value = fmt.firstLineIndentCm;
+
+    const rulesHtml = (analysis.aturanDitemukan || []).length
+      ? `<ul style="margin:4px 0 0 16px;padding:0;color:#6ee7b7">${analysis.aturanDitemukan.map(r => `<li>${escapeAiChangeText(r)}</li>`).join('')}</ul>`
+      : '<div style="color:#cbd5e1;margin-top:3px">Tidak ada angka margin/spasi eksplisit terdeteksi.</div>';
+    const recHtml = (analysis.rekomendasiAI || []).length
+      ? `<div style="margin-top:5px;color:#fcd34d;font-size:0.72rem"><strong>Catatan:</strong> ${analysis.rekomendasiAI.map(r => escapeAiChangeText(r)).join(' • ')}</div>`
+      : '';
+
+    if (resEl) {
+      resEl.innerHTML = `
+        <div style="font-weight:700;color:#fff">${escapeAiChangeText(analysis.ringkasan || 'Analisis selesai.')} <span style="font-size:0.68rem;color:#93c5fd">(${analysis.source === 'ai+local' ? 'AI + Deteksi Otomatis' : 'Deteksi Otomatis'})</span></div>
+        ${rulesHtml}
+        ${recHtml}
+      `;
+    }
+
+    if (autoApply) {
+      applyCustomFormatFromModal();
+    } else {
+      APP.notify('✅ Pedoman selesai dianalisis! Periksa nilai di bawah lalu klik "Terapkan Format".', 'success');
+    }
+  } catch (err) {
+    if (resEl) {
+      resEl.innerHTML = `<span style="color:#fca5a5">⚠️ ${escapeAiChangeText(err.message || 'Gagal menganalisis pedoman.')}</span>`;
+    }
+    APP.notify('Gagal menganalisis pedoman: ' + (err.message || ''), 'error');
+  } finally {
+    if (btnAnalyze) btnAnalyze.disabled = false;
+    if (btnApply) btnApply.disabled = false;
+  }
 }
 
 function sharePlatform() {

@@ -1,6 +1,8 @@
 // api/ai/assistant.js - Vercel Serverless Function for Contextual AI Report Assistant
 // Quota: persisted to Supabase user_storage when user is authenticated; falls back to in-memory per-IP.
 
+const { executeWithFailover } = require('./gemini-key-manager.js');
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_API_KEY_POOL = [
   process.env.GEMINI_API_KEY_1 || '',
@@ -170,7 +172,7 @@ async function appendAuditEvent(entry) {
 
 // ==================== MAIN HANDLER ====================
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   setCorsHeaders(req, res, 'POST, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ success: false, error: 'Method tidak didukung.' });
@@ -277,17 +279,18 @@ Permintaan: """${message}"""
 Balas HANYA dengan JSON valid (tanpa markdown fence):
 {"answer":"jawaban lengkap untuk pengguna","suggestedText":"teks siap pakai untuk laporan jika relevan, kosong jika tidak perlu","needsClarification":false}`;
 
-    // ── Call Gemini with key+model rotation ──
-    const models = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
-    let lastErr = null;
-
-    for (let ki = 0; ki < activePool.length; ki++) {
-      const keyIndex = (_currentKeyIndex + ki) % activePool.length;
-      const apiKey = activePool[keyIndex];
-      let keyExhausted = false;
-
-      for (const model of models) {
-        try {
+    // ── Call Gemini with centralized failover Key 1 -> Key 2 -> Key 3 -> Key 4 ──
+    const models = [
+      process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      'gemini-2.5-flash',
+      'gemini-1.5-flash',
+      'gemini-3.5-flash-lite'
+    ];
+    let parsed;
+    try {
+      parsed = await executeWithFailover(async (apiKey) => {
+        let modelErr = null;
+        for (const model of models) {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 35000);
@@ -305,48 +308,57 @@ Balas HANYA dengan JSON valid (tanpa markdown fence):
               }),
               signal: controller.signal
             });
-            data = await r.json();
+            data = await r.json().catch(() => ({}));
+          } catch (err) {
+            if (err.name === 'AbortError') { err.isTimeout = true; err.status = 504; }
+            modelErr = err;
+            throw err;
           } finally { clearTimeout(timer); }
 
-          if (!r.ok) throw new Error(data.error?.message || `HTTP ${r.status}`);
+          if (!r.ok) {
+            const e = new Error(data.error?.message || `HTTP ${r.status}`);
+            e.status = r.status;
+            modelErr = e;
+            if ([400, 401, 403, 429, 500, 503].includes(r.status)) throw e;
+            continue;
+          }
 
           const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          let parsed;
           try {
-            parsed = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim());
+            return JSON.parse(raw.replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim());
           } catch {
-            parsed = { answer: raw, suggestedText: '', needsClarification: false };
+            return { answer: raw, suggestedText: '', needsClarification: false };
           }
-
-          // ── Update quota ──
-          _currentKeyIndex = keyIndex;
-          const usedAfter = usedBefore + 1;
-          if (supaUser) {
-            await setSupabaseQuota(supaUser.id, dayKey, usedAfter);
-          } else {
-            const ipDayKey = `${today}_${ip}_${plan}`;
-            inMemoryQuota.set(ipDayKey, usedAfter);
-          }
-
-          return res.status(200).json({
-            success: true,
-            result: parsed,
-            quota: {
-              used: usedAfter,
-              limit: quotaLimit,
-              remaining: Math.max(0, quotaLimit - usedAfter),
-              source: quotaSource
-            }
-          });
-        } catch (err) {
-          lastErr = err;
-          if (isKeyExhaustedError(err.message)) { keyExhausted = true; break; }
         }
-      }
-      if (keyExhausted) continue;
+        throw modelErr || new Error('Semua model AI gagal merespons.');
+      }, { extraKeys: activePool, requestId: String(payload.requestId || req.headers['x-request-id'] || '').trim() });
+    } catch (err) {
+      return res.status(err.status || 503).json({
+        success: false,
+        code: err.code || 'AI_UNAVAILABLE',
+        error: err.message || 'Kuota layanan AI sedang tidak tersedia.'
+      });
     }
 
-    return res.status(500).json({ success: false, error: lastErr?.message || 'AI Asisten gagal dihubungi.' });
+    // ── Update quota ──
+    const usedAfter = usedBefore + 1;
+    if (supaUser) {
+      await setSupabaseQuota(supaUser.id, dayKey, usedAfter);
+    } else {
+      const ipDayKey = `${today}_${ip}_${plan}`;
+      inMemoryQuota.set(ipDayKey, usedAfter);
+    }
+
+    return res.status(200).json({
+      success: true,
+      result: parsed,
+      quota: {
+        used: usedAfter,
+        limit: quotaLimit,
+        remaining: Math.max(0, quotaLimit - usedAfter),
+        source: quotaSource
+      }
+    });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message });
   }

@@ -1325,8 +1325,11 @@ const APP = (() => {
       sessionStorage.setItem('just_logged_in', 'true');
 
       const doRedirect = () => {
-        const redirect = new URLSearchParams(window.location.search).get('redirect');
-        if (redirect) window.location.href = redirect;
+        const rawRedirect = new URLSearchParams(window.location.search).get('redirect') || '';
+        const safeRedirect = (/^[a-zA-Z0-9_\-./?=&#]+$/.test(rawRedirect) && !rawRedirect.startsWith('//') && !rawRedirect.includes(':'))
+          ? rawRedirect
+          : '';
+        if (safeRedirect) window.location.href = safeRedirect;
         else if (result.user.role === 'admin') window.location.href = 'admin/index.html';
         else window.location.href = 'dashboard.html';
       };
@@ -1796,8 +1799,11 @@ async function handleLogin(e) {
       sessionStorage.setItem('just_logged_in', 'true');
 
       const doRedirect = () => {
-        const redirect = new URLSearchParams(window.location.search).get('redirect');
-        if (redirect) window.location.href = redirect;
+        const rawRedirect = new URLSearchParams(window.location.search).get('redirect') || '';
+        const safeRedirect = (/^[a-zA-Z0-9_\-./?=&#]+$/.test(rawRedirect) && !rawRedirect.startsWith('//') && !rawRedirect.includes(':'))
+          ? rawRedirect
+          : '';
+        if (safeRedirect) window.location.href = safeRedirect;
         else if (result.user.role === 'admin') window.location.href = 'admin/index.html';
         else window.location.href = 'dashboard.html';
       };
@@ -1901,7 +1907,11 @@ async function handleRegister(e) {
       APP.setupNavbar();
       if (typeof lucide !== 'undefined') lucide.createIcons();
       sessionStorage.setItem('just_logged_in', 'true');
-      setTimeout(() => window.location.href = 'dashboard.html', 700);
+      const rawRedirect = new URLSearchParams(window.location.search).get('redirect') || '';
+      const safeRedirect = (/^[a-zA-Z0-9_\-./?=&#]+$/.test(rawRedirect) && !rawRedirect.startsWith('//') && !rawRedirect.includes(':'))
+        ? rawRedirect
+        : '';
+      setTimeout(() => window.location.href = safeRedirect || 'dashboard.html', 700);
     } else {
       APP.notify(result.error || 'Pendaftaran gagal!', 'error');
       if (submitBtn) {
@@ -1919,3 +1929,114 @@ async function handleRegister(e) {
     }
   }
 }
+
+// ==================== MANDATORY LOGIN GATE ====================
+// Halaman pembuatan & edit laporan mewajibkan pengguna login terlebih dahulu.
+(function initMandatoryLoginGate() {
+  const PROTECTED_PAGES = new Set([
+    'generate.html',
+    'generate-pkwu.html',
+    'mini-generator.html',
+    'preview.html',
+    'dashboard.html',
+    'payment.html',
+    'result.html',
+    'reward.html',
+    'track.html'
+  ]);
+
+  function getCurrentPageName() {
+    const parts = (window.location.pathname || '').split('/').filter(Boolean);
+    return (parts[parts.length - 1] || 'index.html').toLowerCase();
+  }
+
+  function buildLoginRedirectUrl() {
+    const page = getCurrentPageName() + (window.location.search || '');
+    return `index.html?login=1&redirect=${encodeURIComponent(page)}`;
+  }
+
+  function renderAuthGate() {
+    if (document.getElementById('joki-auth-gate')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'joki-auth-gate';
+    overlay.style.cssText = [
+      'position:fixed', 'inset:0', 'z-index:99990',
+      'background:rgba(10,12,20,0.92)', 'backdrop-filter:blur(10px)',
+      '-webkit-backdrop-filter:blur(10px)',
+      'display:flex', 'align-items:center', 'justify-content:center',
+      'padding:1.25rem', 'font-family:Inter,system-ui,sans-serif'
+    ].join(';');
+
+    const hasInlineLogin = Boolean(document.getElementById('loginModal'));
+    const redirectUrl = buildLoginRedirectUrl();
+
+    overlay.innerHTML = `
+      <div style="max-width:430px;width:100%;background:#111522;border:1px solid rgba(99,102,241,0.35);border-radius:18px;padding:1.75rem 1.5rem;text-align:center;color:#f1f5f9;box-shadow:0 25px 60px rgba(0,0,0,0.65);">
+        <div style="width:54px;height:54px;margin:0 auto 1rem;border-radius:14px;background:rgba(99,102,241,0.18);border:1px solid rgba(99,102,241,0.4);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🔒</div>
+        <h2 style="margin:0 0 0.5rem;font-size:1.2rem;font-weight:800;color:#fff;">Wajib Login Terlebih Dahulu</h2>
+        <p style="margin:0 0 1.35rem;font-size:0.86rem;line-height:1.55;color:#cbd5e1;">
+          Untuk membuat, mengedit, atau melihat pratinjau laporan PKL/PKWU, silakan <strong>masuk ke akun Anda</strong> atau daftar akun baru terlebih dahulu agar progres laporan tersimpan aman.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <button type="button" id="joki-auth-gate-login-btn" style="width:100%;padding:0.75rem 1rem;border-radius:10px;border:none;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;font-weight:700;font-size:0.9rem;cursor:pointer;">
+            Masuk / Daftar Sekarang
+          </button>
+          <a href="index.html" style="width:100%;box-sizing:border-box;display:inline-block;padding:0.68rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#cbd5e1;font-weight:600;font-size:0.84rem;text-decoration:none;">
+            ← Kembali ke Beranda
+          </a>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    const btn = overlay.querySelector('#joki-auth-gate-login-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        if (hasInlineLogin && typeof openModal === 'function') {
+          overlay.style.display = 'none';
+          openModal('loginModal');
+          // Jika modal login ditutup tanpa login, tampilkan kembali layar wajib login (tidak bisa di-bypass)
+          const loginModal = document.getElementById('loginModal');
+          if (loginModal && !loginModal.dataset.gateBound) {
+            loginModal.dataset.gateBound = '1';
+            const restoreGateIfUnauthed = () => {
+              setTimeout(() => {
+                const stillClosed = loginModal.style.display === 'none' || !loginModal.classList.contains('active') && getComputedStyle(loginModal).display === 'none';
+                const u = (typeof APP !== 'undefined' && APP.getUser) ? APP.getUser() : null;
+                if (!u && stillClosed) {
+                  overlay.style.display = 'flex';
+                }
+              }, 200);
+            };
+            loginModal.querySelectorAll('.modal-close, [data-dismiss]').forEach(el => {
+              el.addEventListener('click', restoreGateIfUnauthed);
+            });
+          }
+        } else {
+          window.location.href = redirectUrl;
+        }
+      });
+    }
+  }
+
+  function runGate() {
+    const page = getCurrentPageName();
+    const user = (typeof APP !== 'undefined' && APP.getUser) ? APP.getUser() : null;
+
+    // Jika datang dari redirect dengan ?login=1 di index.html, buka modal login otomatis
+    const params = new URLSearchParams(window.location.search);
+    if (!user && params.get('login') === '1' && document.getElementById('loginModal') && typeof openModal === 'function') {
+      setTimeout(() => openModal('loginModal'), 150);
+    }
+
+    if (PROTECTED_PAGES.has(page) && !user) {
+      renderAuthGate();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runGate);
+  } else {
+    runGate();
+  }
+})();

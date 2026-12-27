@@ -244,11 +244,242 @@ Balas HANYA JSON valid:
   }
 
   // ==================== 3. MODE PEDOMAN SEKOLAH ====================
+  function parseGuidelinesLocal(rawText) {
+    const text = String(rawText || '').replace(/\r/g, '\n');
+    const lower = text.toLowerCase();
+    const toNum = (s) => parseFloat(String(s || '').replace(',', '.'));
+
+    const format = {};
+    const aturanDitemukan = [];
+
+    // 1. Margin spesifik: kiri/atas/kanan/bawah (atau left/top/right/bottom)
+    const marginPairs = [
+      { key: 'marginLeftCm', label: 'Margin kiri', re: /(?:margin|batas|jarak(?:\s+tepi)?|tepi)?\s*(?:kiri|left)\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?/i },
+      { key: 'marginTopCm', label: 'Margin atas', re: /(?:margin|batas|jarak(?:\s+tepi)?|tepi)?\s*(?:atas|top)\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?/i },
+      { key: 'marginRightCm', label: 'Margin kanan', re: /(?:margin|batas|jarak(?:\s+tepi)?|tepi)?\s*(?:kanan|right)\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?/i },
+      { key: 'marginBottomCm', label: 'Margin bawah', re: /(?:margin|batas|jarak(?:\s+tepi)?|tepi)?\s*(?:bawah|bottom)\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?/i }
+    ];
+    marginPairs.forEach(({ key, label, re }) => {
+      const m = text.match(re);
+      if (m) {
+        const val = toNum(m[1]);
+        if (val >= 0.5 && val <= 6) {
+          format[key] = val;
+          aturanDitemukan.push(`${label}: ${val} cm`);
+        }
+      }
+    });
+
+    // Pola singkat 4-4-3-3 atau 3-2-2-2 jika margin individual belum lengkap
+    if (!format.marginLeftCm || !format.marginTopCm || !format.marginRightCm || !format.marginBottomCm) {
+      const shortMatch = text.match(/\b(\d(?:[.,]\d)?)\s*[-–/]\s*(\d(?:[.,]\d)?)\s*[-–/]\s*(\d(?:[.,]\d)?)\s*[-–/]\s*(\d(?:[.,]\d)?)\s*(?:cm)?\b/);
+      if (shortMatch) {
+        const [a, b, c, d] = [shortMatch[1], shortMatch[2], shortMatch[3], shortMatch[4]].map(toNum);
+        if ([a, b, c, d].every(n => n >= 0.5 && n <= 6)) {
+          // Format umum Indonesia: 4-4-3-3 (Atas-Kiri-Bawah-Kanan) atau 3-2-2-2 (Kiri-Atas-Kanan-Bawah)
+          format.marginTopCm = format.marginTopCm ?? a;
+          format.marginLeftCm = format.marginLeftCm ?? b;
+          format.marginBottomCm = format.marginBottomCm ?? c;
+          format.marginRightCm = format.marginRightCm ?? d;
+          if (a === 3 && b === 2 && c === 2 && d === 2) {
+            format.marginLeftCm = 3;
+            format.marginTopCm = 2;
+            format.marginRightCm = 2;
+            format.marginBottomCm = 2;
+          }
+          aturanDitemukan.push(`Pola margin singkat: ${a}-${b}-${c}-${d} cm`);
+        }
+      }
+    }
+
+    // 2. Jenis huruf (termasuk typo umum "Time new roman")
+    const fontList = [
+      { name: 'Times New Roman', re: /times?\s+new\s+roman/i },
+      { name: 'Arial', re: /\barial\b/i },
+      { name: 'Calibri', re: /\bcalibri\b/i },
+      { name: 'Georgia', re: /\bgeorgia\b/i },
+      { name: 'Tahoma', re: /\btahoma\b/i },
+      { name: 'Verdana', re: /\bverdana\b/i }
+    ];
+    for (const f of fontList) {
+      if (f.re.test(text)) {
+        format.font = f.name;
+        aturanDitemukan.push(`Jenis huruf: ${f.name}`);
+        break;
+      }
+    }
+
+    // 3. Ukuran font (9-14 pt)
+    const sizeMatch = text.match(/(?:ukuran(?:\s+huruf|\s+font)?|font\s*size|size|roman|arial|calibri|tnr)\s*[:=\-(]?\s*(\d{1,2}(?:[.,]\d)?)\s*(?:pt|poin|\))?/i)
+      || text.match(/\b(9|10|11|12|13|14)\s*pt\b/i);
+    if (sizeMatch) {
+      const sz = toNum(sizeMatch[1]);
+      if (sz >= 9 && sz <= 14) {
+        format.fontSizePt = sz;
+        aturanDitemukan.push(`Ukuran font: ${sz} pt`);
+      }
+    }
+
+    // 4. Spasi baris (line spacing)
+    if (/(?:spasi\s+ganda|double\s+spac)/i.test(lower)) {
+      format.lineHeight = 2;
+      aturanDitemukan.push('Spasi baris: 2.0 (ganda)');
+    } else if (/(?:spasi\s+tunggal|single\s+spac)/i.test(lower)) {
+      format.lineHeight = 1.15;
+      aturanDitemukan.push('Spasi baris: 1.15 (tunggal)');
+    } else {
+      const lhMatch = text.match(/(?:line[\s-]?height|line[\s-]?spacing|lining\s*spasi|spasi(?:\s+baris)?)\s*[:=\-]?\s*(\d(?:[.,]\d{1,2})?)/i);
+      if (lhMatch) {
+        const lh = toNum(lhMatch[1]);
+        if (lh >= 1 && lh <= 2.5) {
+          format.lineHeight = lh;
+          aturanDitemukan.push(`Spasi baris: ${lh}`);
+        }
+      }
+    }
+
+    // 5. Indentasi awal paragraf
+    const indentMatch = text.match(/(?:indent(?:asi)?|menjorok|alinea)(?:\s+(?:awal|paragraf|baris|pertama)){0,3}\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm)?/i);
+    if (indentMatch) {
+      const ind = toNum(indentMatch[1]);
+      if (ind >= 0 && ind <= 3) {
+        format.firstLineIndentCm = ind;
+        aturanDitemukan.push(`Indentasi awal paragraf: ${ind} cm`);
+      }
+    }
+
+    // 6. Kertas
+    if (/\ba\s*4\b|kuarto|quarto/i.test(text)) {
+      aturanDitemukan.push('Ukuran kertas: A4 (21 × 29,7 cm)');
+    } else if (/\bf\s*4\b|folio/i.test(text)) {
+      aturanDitemukan.push('Ukuran kertas: F4 / Folio');
+    }
+
+    // 7. Struktur BAB yang disebut
+    const strukturBab = [];
+    const babMatches = text.match(/\bBAB\s+[IVX]+[^\n.;]{0,55}/gi) || [];
+    babMatches.forEach(line => {
+      const clean = line.trim();
+      if (clean && !strukturBab.includes(clean)) strukturBab.push(clean);
+    });
+
+    const rekomendasiAI = [];
+    if (!format.font) rekomendasiAI.push('Jenis huruf belum disebutkan — default Times New Roman disarankan.');
+    if (!format.fontSizePt) rekomendasiAI.push('Ukuran huruf belum disebutkan — default 12 pt disarankan.');
+    if (!format.lineHeight) rekomendasiAI.push('Spasi baris belum disebutkan — default 1.5 disarankan.');
+    if (!format.marginLeftCm || !format.marginTopCm || !format.marginRightCm || !format.marginBottomCm) {
+      rekomendasiAI.push('Sebagian margin belum tercantum lengkap — silakan cek dan sesuaikan kolom margin sebelum menerapkan.');
+    }
+
+    return {
+      ringkasan: aturanDitemukan.length
+        ? `Berhasil mengekstrak ${aturanDitemukan.length} aturan format dari pedoman.`
+        : 'Tidak ditemukan angka format baku secara eksplisit. Silakan lengkapi manual atau perjelas teks pedoman.',
+      format,
+      aturanDitemukan,
+      rekomendasiAI,
+      strukturBab,
+      source: 'local'
+    };
+  }
+
+  /**
+   * Ekstrak teks dari file pedoman (.txt, .md, .csv, .json, .docx, .pdf) langsung di browser.
+   */
+  async function extractTextFromGuidelineFile(file) {
+    if (!file) throw new Error('Tidak ada file yang dipilih.');
+    const name = String(file.name || '').toLowerCase();
+
+    if (/\.(txt|md|csv|json|rtf)$/i.test(name) || file.type.startsWith('text/')) {
+      return await file.text();
+    }
+
+    // DOCX: baca word/document.xml langsung dari ZIP tanpa library eksternal
+    if (name.endsWith('.docx')) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Browser ini tidak mendukung pembaca DOCX otomatis. Salin lalu tempel isi pedoman ke kolom teks.');
+      }
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const view = new DataView(buf.buffer);
+      let eocdOffset = -1;
+      for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65558); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
+      }
+      if (eocdOffset < 0) throw new Error('File DOCX tidak valid atau rusak.');
+      const cdOffset = view.getUint32(eocdOffset + 16, true);
+      const totalEntries = view.getUint16(eocdOffset + 10, true);
+      let ptr = cdOffset;
+      const dec = new TextDecoder('utf-8');
+      for (let i = 0; i < totalEntries; i++) {
+        if (view.getUint32(ptr, true) !== 0x02014b50) break;
+        const method = view.getUint16(ptr + 10, true);
+        const compSize = view.getUint32(ptr + 20, true);
+        const nameLen = view.getUint16(ptr + 28, true);
+        const extraLen = view.getUint16(ptr + 30, true);
+        const commentLen = view.getUint16(ptr + 32, true);
+        const localHeaderOffset = view.getUint32(ptr + 42, true);
+        const entryName = dec.decode(buf.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+        if (entryName === 'word/document.xml') {
+          const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+          const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+          const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+          const compData = buf.subarray(dataStart, dataStart + compSize);
+          let xmlText = '';
+          if (method === 0) {
+            xmlText = dec.decode(compData);
+          } else if (method === 8) {
+            const ds = new DecompressionStream('deflate-raw');
+            const writer = ds.writable.getWriter();
+            writer.write(compData);
+            writer.close();
+            const outBuf = await new Response(ds.readable).arrayBuffer();
+            xmlText = dec.decode(outBuf);
+          }
+          const plain = xmlText
+            .replace(/<\/w:p>/g, '\n')
+            .replace(/<w:tab\/>/g, ' ')
+            .replace(/<[^>]+>/g, '')
+            .replace(/&amp;/g, '&')
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          if (!plain) throw new Error('Teks di dalam file DOCX kosong.');
+          return plain;
+        }
+      }
+      throw new Error('Tidak ditemukan isi teks di dalam file DOCX.');
+    }
+
+    // PDF: coba ekstrak literal teks ASCII dasar; jika PDF hasil scan, beri pesan jelas
+    if (name.endsWith('.pdf')) {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const latin = new TextDecoder('latin1').decode(buf);
+      const chunks = [];
+      const re = /\(([^()\\]{3,160})\)\s*Tj/g;
+      let m;
+      while ((m = re.exec(latin)) !== null) {
+        const clean = m[1].replace(/[^\x20-\x7E]/g, ' ').trim();
+        if (clean.length > 1) chunks.push(clean);
+      }
+      const combined = chunks.join(' ').replace(/\s+/g, ' ').trim();
+      if (combined.length >= 25) return combined;
+      throw new Error('PDF ini kemungkinan terkompresi atau hasil scan gambar. Silakan salin teks pedoman dari PDF lalu tempel ke kolom teks di bawah.');
+    }
+
+    throw new Error('Format file belum didukung. Gunakan .txt, .md, .docx, atau tempel teks pedoman langsung.');
+  }
+
   async function analyzeGuidelinesText(rawText) {
     const cleanText = String(rawText || '').trim().slice(0, 8000);
-    if (cleanText.length < 20) {
+    if (cleanText.length < 10) {
       throw new Error('Teks pedoman terlalu pendek. Tempel atau unggah isi pedoman sekolah.');
     }
+
+    // Selalu jalankan parser lokal deterministik lebih dulu (cepat & akurat untuk angka/satuan)
+    const localResult = parseGuidelinesLocal(cleanText);
 
     const prompt = `Kamu adalah analis pedoman penulisan laporan PKL sekolah.
 Ekstrak aturan format & struktur dari teks pedoman berikut.
@@ -274,8 +505,29 @@ Balas HANYA JSON valid:
   "strukturBab": ["BAB I ...", "BAB II ..."]
 }`;
 
-    const raw = await callAI(prompt, true);
-    return parseJsonSafe(raw);
+    try {
+      const raw = await callAI(prompt, true);
+      const aiResult = parseJsonSafe(raw);
+      const mergedFmt = {
+        ...(aiResult?.format || {}),
+        ...(localResult.format || {})
+      };
+      return {
+        ringkasan: aiResult?.ringkasan || localResult.ringkasan,
+        format: mergedFmt,
+        aturanDitemukan: Array.from(new Set([...(localResult.aturanDitemukan || []), ...(Array.isArray(aiResult?.aturanDitemukan) ? aiResult.aturanDitemukan : [])])),
+        rekomendasiAI: Array.isArray(aiResult?.rekomendasiAI) && aiResult.rekomendasiAI.length ? aiResult.rekomendasiAI : localResult.rekomendasiAI,
+        strukturBab: Array.isArray(aiResult?.strukturBab) && aiResult.strukturBab.length ? aiResult.strukturBab : localResult.strukturBab,
+        source: 'ai+local'
+      };
+    } catch (err) {
+      // Fallback mulus ke hasil parser lokal jika AI sedang offline / kena limit
+      console.warn('[analyzeGuidelinesText] AI gagal, menggunakan parser lokal:', err.message);
+      return {
+        ...localResult,
+        rekomendasiAI: [...localResult.rekomendasiAI, 'Analisis memakai deteksi otomatis lokal (AI sedang tidak tersedia).']
+      };
+    }
   }
 
   function applyGuidelinesFormatting(guidelines) {
@@ -289,20 +541,35 @@ Balas HANYA JSON valid:
     }
     const font = fmt.font || 'Times New Roman';
     const sizePt = Number(fmt.fontSizePt) || 12;
-    const lh = Number(fmt.lineHeight) || 1.6;
+    const lh = Number(fmt.lineHeight) || 1.5;
     const mTop = Number(fmt.marginTopCm) || 2.0;
     const mRight = Number(fmt.marginRightCm) || 2.0;
     const mBottom = Number(fmt.marginBottomCm) || 2.0;
     const mLeft = Number(fmt.marginLeftCm) || 3.0;
+    const indentCm = Number(fmt.firstLineIndentCm) || 1.25;
 
     styleEl.textContent = `
-      .report-sheet:not(.cover-sheet) {
+      .report-sheet:not(.cover-sheet),
+      #pagination-measurer.report-sheet,
+      #pagination-height-probe.report-sheet {
         padding: ${mTop}cm ${mRight}cm ${mBottom}cm ${mLeft}cm !important;
       }
-      .report-sheet:not(.cover-sheet) .sheet-body {
+      .report-sheet:not(.cover-sheet) .sheet-body,
+      .report-sheet:not(.cover-sheet) .report-para,
+      .report-sheet:not(.cover-sheet) .report-list p,
+      .report-sheet:not(.cover-sheet) .report-bullet-list p,
+      .report-sheet:not(.cover-sheet) .report-sub-numbered p {
         font-family: '${font}', serif !important;
         font-size: ${sizePt}pt !important;
         line-height: ${lh} !important;
+      }
+      .report-sheet:not(.cover-sheet) .report-para {
+        text-indent: ${indentCm}cm !important;
+      }
+      @media print {
+        .report-sheet:not(.cover-sheet) {
+          padding: ${mTop}cm ${mRight}cm ${mBottom}cm ${mLeft}cm !important;
+        }
       }
     `;
   }
@@ -452,6 +719,8 @@ Balas HANYA JSON valid:
     runTechnicalPreExportCheck,
     runConsistencyCheckAI,
     analyzeGuidelinesText,
+    parseGuidelinesLocal,
+    extractTextFromGuidelineFile,
     applyGuidelinesFormatting,
     isSpeechSupported,
     startVoiceCapture,

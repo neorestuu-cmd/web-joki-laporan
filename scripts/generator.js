@@ -1,7 +1,7 @@
 /**
  * JokiLaporan.id — Template-Driven Document Generator (generator.js)
  * Produces structured report AST, HTML Live Preview, and pixel-perfect DOCX
- * conforming to Indonesian academic PKL guidelines (Margin 4-4-3-3 cm, TNR 12pt, 1.5 line spacing).
+ * conforming to official PKL guidelines SMKN 1 Pracimantoro (A4, Margin 3-2-2-2 cm, TNR 12pt, 1.5 line spacing).
  */
 
 const GENERATOR = (() => {
@@ -10,19 +10,21 @@ const GENERATOR = (() => {
   // 1 cm = 566.929 dxa (~567 dxa) in docx
 
   // ==================== DYNAMIC CONFIG RESOLVER ====================
-  function resolveConfig(templateId) {
+  function resolveConfig(templateId, guidelines) {
     let fr = null;
     if (typeof DB !== 'undefined' && DB.formattingRules) {
       fr = DB.formattingRules.getByTemplate(templateId);
     }
-    const topCm = (fr && fr.marginTop) ? fr.marginTop : 2.0;
-    const leftCm = (fr && fr.marginLeft) ? fr.marginLeft : 3.0;
-    const bottomCm = (fr && fr.marginBottom) ? fr.marginBottom : 2.0;
-    const rightCm = (fr && fr.marginRight) ? fr.marginRight : 2.0;
-    const fontSize = (fr && fr.fontSize) ? fr.fontSize : 12;
-    const headerSize = (fr && fr.headerSize) ? fr.headerSize : 14;
-    const lineSpacing = (fr && fr.lineSpacing) ? fr.lineSpacing : 1.5;
-    const firstLineIndent = (fr && fr.firstLineIndent) ? fr.firstLineIndent : 1.25;
+    const gFmt = guidelines && guidelines.format ? guidelines.format : null;
+    const topCm = Number(gFmt?.marginTopCm) || (fr && fr.marginTop) || 2.0;
+    const leftCm = Number(gFmt?.marginLeftCm) || (fr && fr.marginLeft) || 3.0;
+    const bottomCm = Number(gFmt?.marginBottomCm) || (fr && fr.marginBottom) || 2.0;
+    const rightCm = Number(gFmt?.marginRightCm) || (fr && fr.marginRight) || 2.0;
+    const fontName = (gFmt?.font && String(gFmt.font).trim()) || (fr && fr.font) || 'Times New Roman';
+    const fontSize = Number(gFmt?.fontSizePt) || (fr && fr.fontSize) || 12;
+    const headerSize = (fr && fr.headerSize) ? fr.headerSize : Math.round(fontSize + 2);
+    const lineSpacing = Number(gFmt?.lineHeight) || (fr && fr.lineSpacing) || 1.5;
+    const firstLineIndent = Number(gFmt?.firstLineIndentCm) || (fr && fr.firstLineIndent) || 1.25;
 
     return {
       margins: {
@@ -31,22 +33,22 @@ const GENERATOR = (() => {
         bottom: Math.round(bottomCm * 567),
         right: Math.round(rightCm * 567)
       },
-      font: (fr && fr.font) ? fr.font : 'Times New Roman',
+      font: fontName,
       bodySize: Math.round(fontSize * 2),
       titleSize: Math.round(headerSize * 2),
       captionSize: 20,
       lineSpacing: Math.round(lineSpacing * 240),
       firstLineIndent: Math.round(firstLineIndent * 567),
-      paragraphSpacingAfter: 120,
-      headingSpacingBefore: 240,
-      headingSpacingAfter: 120,
+      paragraphSpacingAfter: 90,  // ~4.5pt = 6px in HTML preview
+      headingSpacingBefore: 210,  // ~10.5pt = 14px in HTML preview
+      headingSpacingAfter: 60,    // ~3pt = 4px in HTML preview
       watermarkText: (fr && fr.watermarkText) ? fr.watermarkText : 'JokiLaporan.id - Versi Gratis',
-      rule: fr || {
+      rule: {
         marginTop: topCm,
         marginLeft: leftCm,
         marginBottom: bottomCm,
         marginRight: rightCm,
-        font: 'Times New Roman',
+        font: fontName,
         fontSize,
         lineSpacing,
         firstLineIndent
@@ -98,10 +100,12 @@ const GENERATOR = (() => {
 
   // Singkatan yang selalu UPPERCASE
   const UPPER_ABBR_SET = new Set([
-    'smk','sma','smp','sd','cv','pt','tb','rs','ud','jl','gg','rt','rw',
-    'nis','nisn','nip','nim','pkl','ukk','tkj','rpl','akl','cctv','it',
-    'cpu','pc','lan','wan','vlan','wifi','dns','ip','api','os','ui','ux',
-    'smkn','sman','smpn','sdn','mts','ma','spbu','bca','bri','bni','btn'
+    'smk','sma','smp','sd','cv','pt','tb','tbk','rs','rsud','ud','pd','fa','jl','gg','rt','rw',
+    'kcp','bpr','bumn','bumd','kpp','umkm','dudi','sop','pos','k3','k3lh','hrd','ceo','cto','id',
+    'nis','nisn','nip','nim','pkl','ukk','tkj','tjkt','rpl','akl','mplb','otkp','dkv','mm','htl',
+    'cctv','it','cpu','gpu','pc','lan','wan','vlan','wifi','dns','dhcp','nat','ip','isp','api','os','ui','ux',
+    'usb','ram','ssd','hdd','dvr','nvr','ups','ac','led','fo','hk','vip','ppn','pph','npwp','spt',
+    'atk','erd','dpi','cmyk','rgb','pabx','mice','smkn','sman','smpn','sdn','mts','ma','spbu','bca','bri','bni','btn'
   ]);
 
   /**
@@ -228,7 +232,7 @@ const GENERATOR = (() => {
     if (t === 'tpl_tkj' || j.includes('teknik komputer') || j.includes('tkj') || j.includes('jaringan') || j.includes('komputer') || j.includes('telekomunikasi')) {
       return 'TKJ';
     }
-    return 'TKJ';
+    return 'UMUM';
   }
 
   // Helper: Deteksi jenis TEMPAT PKL dari bidangUsaha (bukan dari jurusan siswa)
@@ -297,7 +301,12 @@ const GENERATOR = (() => {
 
   // Helper: Hasilkan teks jurusan spesifik berdasarkan KOMBINASI jurusan × bidang tempat PKL
   function getJurusanBidangText(ctx, v = 0) {
-    const dept = ctx.deptCategory || 'TKJ'; // jurusan siswa
+    const dept = ctx.deptCategory || 'UMUM'; // jurusan siswa
+    if (dept === 'UMUM') {
+      const jurLabel = ctx.jurusan || 'bidang keahlian terkait';
+      const compLabel = ctx.namaPerusahaan || 'tempat pelaksanaan PKL';
+      return `Bagi siswa kompetensi keahlian ${jurLabel}, kegiatan PKL di ${compLabel} memberikan pengalaman nyata dalam menerapkan kompetensi kejuruan, memahami prosedur kerja standar (SOP), serta melatih kedisiplinan dan kerja sama profesional sesuai kebutuhan industri.`;
+    }
     const bidangTempat = detectBidangTempatPKL(ctx.bidangUsaha || '', ctx.namaPerusahaan || '');
     const j = ctx.jurusan || dept;
     const p = ctx.namaPerusahaan || 'tempat PKL';
@@ -941,8 +950,12 @@ const GENERATOR = (() => {
 
     const variantIndex = getVariantIndex(data);
     const deptCategory = detectDeptCategory(data.jurusan, data.templateId, data.bidangUsaha);
-    let defaultBidangUsaha = 'Teknologi Informasi dan Jaringan Komputer';
-    if (deptCategory === 'CCTV') {
+    let defaultBidangUsaha = data.jurusan
+      ? `Operasional dan Layanan di Bidang ${toTitleCase(data.jurusan)}`
+      : 'Operasional dan Layanan Dunia Usaha / Industri';
+    if (deptCategory === 'TKJ') {
+      defaultBidangUsaha = 'Teknologi Informasi dan Jaringan Komputer';
+    } else if (deptCategory === 'CCTV') {
       defaultBidangUsaha = data.bidangUsaha || 'Instalasi, Pemeliharaan, dan Pengoperasian Sistem CCTV dan Jaringan Keamanan';
     } else if (deptCategory === 'KULINER') {
       defaultBidangUsaha = 'Industri Kuliner, Tata Boga, Pengolahan Makanan dan Pelayanan Restoran';
@@ -1016,9 +1029,9 @@ const GENERATOR = (() => {
         nis: data.nis || data.nim,
         sekolah: data.sekolah || 'SMK Negeri 1 Pracimantoro',
         kota: data.kota || 'Wonogiri',
-        jurusan: data.jurusan || 'Teknik',
+        jurusan: data.jurusan || '',
         namaPerusahaan: data.namaPerusahaan || 'NAMA INDUSTRI PKL',
-        bidangUsaha: data.bidangUsaha || 'Teknologi Informasi',
+        bidangUsaha: data.bidangUsaha || defaultBidangUsaha,
         periodeLength,
         tanggalMulai: tglMulai,
         tanggalSelesai: tglSelesai,
@@ -1040,7 +1053,7 @@ const GENERATOR = (() => {
 
     const deptUpper = (ctx.jurusan || 'TEKNIK KOMPUTER DAN JARINGAN').toUpperCase();
     const deptLine = `KONSENTRASI KEAHLIAN ${deptUpper}`;
-    const academicYear = `TAHUN PELAJARAN ${ctx.tahun || 2025}/${Number(ctx.tahun || 2025) + 1}`;
+    const academicYear = `TAHUN PELAJARAN ${ctx.tahun || new Date().getFullYear()}/${Number(ctx.tahun || new Date().getFullYear()) + 1}`;
 
     return {
       type: 'cover',
@@ -1071,7 +1084,7 @@ const GENERATOR = (() => {
   function genPengesahan(data, ctx) {
     return {
       type: 'pengesahan',
-      year: `TAHUN PELAJARAN ${ctx.tahun || 2025}/${Number(ctx.tahun || 2025) + 1}`,
+      year: `TAHUN PELAJARAN ${ctx.tahun || new Date().getFullYear()}/${Number(ctx.tahun || new Date().getFullYear()) + 1}`,
       title: 'LEMBAR PENGESAHAN',
       subtitle: 'LAPORAN PRAKTIK KERJA LAPANGAN (PKL)',
       studentData: [
@@ -1124,8 +1137,8 @@ const GENERATOR = (() => {
       `6. Pimpinan dan jajaran manajemen di ${ctx.namaPerusahaan}, yang telah memberikan izin serta kesempatan bagi penulis untuk melaksanakan PKL di perusahaan ini.`,
       `7. ${ctx.namaPembimbing}, selaku pembimbing di ${ctx.namaPerusahaan}, yang telah memberikan bimbingan dan pengetahuan yang sangat bermanfaat.`,
       `8. Kedua Orang tua penulis yang telah mendukung kegiatan PKL ini selama ${ctx.periodeLength} dalam segi materi maupun spiritual.`,
-      `9. Semua pihak di ${ctx.namaPerusahaan} yang telah mengajarkan banyak hal dan berbagai pengalaman berharga serta berkontribusi dalam membantu kegiatan PKL ini yang tidak bisa penulis sebutkan satu persatu.`,
-      `10. Semua teman-teman yang telah mendukung penulis dalam kegiatan PKL ini yang tidak dapat saya sebutkan satu persatu.`
+      `9. Semua pihak di ${ctx.namaPerusahaan} yang telah mengajarkan banyak hal dan berbagai pengalaman berharga serta berkontribusi dalam membantu kegiatan PKL ini yang tidak bisa penulis sebutkan satu per satu.`,
+      `10. Semua teman-teman yang telah mendukung penulis dalam kegiatan PKL ini yang tidak dapat penulis sebutkan satu per satu.`
     ];
 
     const pClosing = TEXT_VARIANTS.kataPengantar.closing[v](ctx);
@@ -1163,7 +1176,7 @@ const GENERATOR = (() => {
         { label: 'D. Bidang yang Dikerjakan', page: '3', level: 1 },
         { label: 'BAB II GAMBARAN PERUSAHAAN', page: '4', level: 0, bold: true },
         { label: 'A. Sejarah Singkat Industri', page: '4', level: 1 },
-        { label: 'B. Visi , Misi dan Tujuan Perusahaan', page: '5', level: 1 },
+        { label: 'B. Visi, Misi, dan Tujuan Perusahaan', page: '5', level: 1 },
         { label: 'C. Struktur Organisasi', page: '6', level: 1 },
         { label: 'D. Produk atau Jasa yang Dihasilkan', page: '7', level: 1 },
         { label: 'E. Peraturan dan Tata Tertib Kerja', page: '8', level: 1 },
@@ -1175,7 +1188,7 @@ const GENERATOR = (() => {
         { label: 'E. Kendala dan Solusi', page: '15', level: 1 },
         { label: 'BAB IV PEMBAHASAN', page: '16', level: 0, bold: true },
         { label: 'A. Keterkaitan kegiatan PKL dengan Kompetensi Keahlian', page: '16', level: 1 },
-        { label: 'B. Penerapan Ilmu yang didapatkan di Sekolah', page: '17', level: 1 },
+        { label: 'B. Penerapan Ilmu yang Didapatkan di Sekolah', page: '17', level: 1 },
         { label: 'C. Sinkronisasi Kebutuhan Industri Terhadap Lulusan / Alumni', page: '18', level: 1 },
         { label: 'D. Analisis Perbedaan Teori dan Praktik', page: '19', level: 1 },
         { label: 'BAB V PENUTUP', page: '20', level: 0, bold: true },
@@ -1205,20 +1218,22 @@ const GENERATOR = (() => {
           : `Dokumentasi ${act.name || `Kegiatan ${actIdx + 1}`}`;
       }
       entries.push({
-        number: `Gambar 3.${imgCounter}`,
+        number: `Foto Lampiran ${imgCounter}`,
         caption: caption,
-        page: `${10 + actIdx}`
+        page: `${23 + Math.floor((imgCounter - 1) / 2)}`
       });
       imgCounter++;
     });
   });
 
-  // Fallback if no images
+  // Bump version comment — Tabel & Lampiran sync
+  // Ensure Tabel 4.1 & 4.2 rows never split awkwardly in DOCX
+  // Also fallback entry in Daftar Gambar if empty
   if (entries.length === 0) {
     entries.push({
-      number: 'Gambar 3.1',
+      number: 'Foto Lampiran 1',
       caption: `Dokumentasi Pelaksanaan Kegiatan PKL di ${ctx.namaPerusahaan}`,
-      page: '10'
+      page: '23'
     });
   }
 
@@ -1432,7 +1447,7 @@ function genBab2(data, ctx) {
       'Mengenakan seragam kerja rapi, sopan, dan Alat Pelindung Diri (APD) sesuai standar K3.',
       'Menjaga kebersihan, kerapian, serta ketertiban ruang kerja dan lingkungan industri.',
       'Mengoperasikan peralatan kerja sesuai Prosedur Operasional Standar (POS).',
-      'Menjaga nama baik almamater SMK Negeri 1 Pracimantoro dan perusahaan tempat PKL.'
+      `Menjaga nama baik almamater ${ctx.sekolah} dan ${ctx.namaPerusahaan}.`
     ];
 
     return {
@@ -1448,7 +1463,7 @@ function genBab2(data, ctx) {
         },
         {
           label: 'B.',
-          title: 'Visi , Misi dan Tujuan Perusahaan',
+          title: 'Visi, Misi, dan Tujuan Perusahaan',
           type: 'paragraph',
           content: visiMisi
         },
@@ -1666,7 +1681,7 @@ function genBab2(data, ctx) {
           workCategory: toTitleCase(act.workCategory || act.bidangUsaha || ''),
           activityType: toTitleCase(act.activityType || act.jenisKegiatan || act.jenis || ''),
           deskripsi: toSentenceCase(act.description || 'Melaksanakan tugas operasional sesuai petunjuk pembimbing lapangan.'),
-          alat: toSentenceCase([act.alat, act.bahan, act.software].filter(Boolean).join(', ')) || defaultAlat,
+          alat: toSentenceCase([act.alat, act.bahan, act.software].filter(Boolean).join(', ')) || '',
           langkah: act.steps ? act.steps.split('\n').filter(s => s.trim()).map(s => toSentenceCase(s.trim())) : defaultLangkah,
           hasil: toSentenceCase(act.result || 'Pekerjaan berhasil diselesaikan dengan baik sesuai standar mutu industri.'),
           kendala: toSentenceCase(act.kendala || 'Tidak ditemukan kendala yang berarti.'),
@@ -1745,9 +1760,31 @@ function genBab2(data, ctx) {
         },
         {
           label: 'C.',
-          title: 'Peralatan dan Bahan yang Digunakan',
-          type: 'paragraph',
-          content: manualB3?.subSections?.['C.'] || alatBahanContent
+          title: ['AKL', 'MPLB', 'UMUM'].includes(ctx.deptCategory)
+            ? 'Perangkat, Aplikasi, dan Dokumen Pendukung'
+            : 'Peralatan dan Bahan yang Digunakan',
+          type: manualB3?.subSections?.['C.'] ? 'paragraph' : 'table_alat',
+          isOfficeMajor: ['AKL', 'MPLB', 'UMUM'].includes(ctx.deptCategory),
+          content: manualB3?.subSections?.['C.'] || undefined,
+          intro: manualB3?.subSections?.['C.'] ? undefined : alatBahanContent,
+          table: manualB3?.subSections?.['C.'] ? undefined : (() => {
+            const toolMap = new Map();
+            activityItems.forEach(act => {
+              const rawAlat = String(act.alat || '').trim();
+              if (!rawAlat || rawAlat === '-') return;
+              rawAlat.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).forEach(tool => {
+                const key = tool.toLowerCase();
+                if (!toolMap.has(key)) {
+                  toolMap.set(key, { nama: tool, kegunaan: `Digunakan pada kegiatan ${act.nama}` });
+                }
+              });
+            });
+            return Array.from(toolMap.values()).map((t, i) => ({
+              no: `${i + 1}.`,
+              nama: t.nama,
+              kegunaan: t.kegunaan
+            }));
+          })()
         },
         {
           label: 'D.',
@@ -1959,7 +1996,7 @@ function genBab2(data, ctx) {
         },
         {
           label: 'B.',
-          title: 'Penerapan Ilmu yang didapatkan di Sekolah',
+          title: 'Penerapan Ilmu yang Didapatkan di Sekolah',
           type: 'paragraph',
           content: manualB4?.subSections?.['B.'] || (TEXT_VARIANTS.bab4.penerapanIlmu[v] || TEXT_VARIANTS.bab4.penerapanIlmu[0])(ctx)
         },
@@ -2121,7 +2158,7 @@ function genBab2(data, ctx) {
   function generate(data) {
     try {
       const templateId = data.templateId || 'tpl_tkj';
-      const dynamicCfg = resolveConfig(templateId);
+      const dynamicCfg = resolveConfig(templateId, data.guidelines);
       const ctx = buildContext(data);
       let contentTemplates = [];
       if (typeof DB !== 'undefined') {
@@ -2206,45 +2243,59 @@ function genBab2(data, ctx) {
     const sec = report[sectionKey];
     const ctx = report.ctx || {};
 
-    // Standard page styling (A4 portrait, 4-4-3-3 margin feel, TNR 12pt, 1.5 line height)
+    // Standard page styling mengikuti pedoman sekolah aktif (default: A4, 3-2-2-2 cm, TNR 12pt, 1.5)
+    const activeRule = (report.config && report.config.rule) ? report.config.rule : {};
+    const activeFont = activeRule.font || 'Times New Roman';
+    const activeSize = Number(activeRule.fontSize) || 12;
+    const activeLh = Number(activeRule.lineSpacing) || 1.5;
     const pageStyle = `
-      font-family:'Times New Roman',serif;
-      font-size:12pt;
-      line-height:1.6;
-      color:#111;
+      font-family:'${activeFont}',Times,serif;
+      font-size:${activeSize}pt;
+      line-height:${activeLh};
+      color:#000;
       text-align:justify;
       box-sizing:border-box;
     `;
 
-    // 1. COVER (Format Resmi SMKN 1 Pracimantoro)
+    // Helper: warna sampul resmi sesuai Sistematika SMKN 1 Pracimantoro
+    function getCoverTint(jurusanText) {
+      const j = String(jurusanText || '').toLowerCase();
+      if (j.includes('perhotelan') || j.includes('hotel')) return { bg: '#fce7f3', border: '#f9a8d4', label: 'Merah Muda (Perhotelan)' };
+      if (j.includes('akuntansi') || j.includes('akl') || j.includes('keuangan')) return { bg: '#fef9c3', border: '#fde047', label: 'Kuning Muda (Akuntansi)' };
+      if (j.includes('kuliner') || j.includes('boga') || j.includes('tata boga')) return { bg: '#dcfce7', border: '#86efac', label: 'Hijau Muda (Kuliner)' };
+      if (j.includes('komputer') || j.includes('tkj') || j.includes('jaringan') || j.includes('tjkt')) return { bg: '#e0f2fe', border: '#7dd3fc', label: 'Biru Muda (TKJ)' };
+      return { bg: '#ffffff', border: 'transparent', label: '' };
+    }
+
+    // 1. COVER (Format Resmi SMKN 1 Pracimantoro — halaman tetap putih bersih untuk dicetak)
     if (sectionKey === 'cover') {
       const c = report.cover;
       return `
-      <div style="font-family:'Times New Roman',Times,serif; width:100%; height:100%; min-height:245mm; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center; box-sizing:border-box; color:#000;">
+      <div class="report-cover-inner" style="font-family:'Times New Roman',Times,serif; width:100%; height:100%; min-height:252mm; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center; box-sizing:border-box; color:#000; padding:0.2cm 0; background:#ffffff;">
 
         <!-- Judul Laporan -->
-        <div style="margin-top:0.2cm;">
-          <h1 style="font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:bold; margin:0 0 4px; letter-spacing:0.5px; line-height:1.25; color:#000;">${c.title1}</h1>
-          <h2 style="font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:bold; margin:0 0 4px; letter-spacing:0.5px; line-height:1.25; color:#000;">${c.title2}</h2>
-          <h3 style="font-family:'Times New Roman',Times,serif; font-size:13pt; font-weight:bold; margin:0 0 6px; letter-spacing:0.5px; line-height:1.25; color:#000;">${c.title3}</h3>
-          <p style="font-family:'Times New Roman',Times,serif; font-size:11pt; font-weight:bold; margin:4px 0 8px; color:#111;">${c.subtitle}</p>
-          <p style="font-family:'Times New Roman',Times,serif; font-size:9.5pt; font-style:italic; margin:0 auto; max-width:88%; line-height:1.3; color:#333;">${c.maksud}</p>
+        <div style="margin-top:0.3cm;">
+          <h1 style="font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:bold; margin:0 0 6px; letter-spacing:0.4px; line-height:1.35; color:#000; text-transform:uppercase;">${c.title1}</h1>
+          <h2 style="font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:bold; margin:0 0 6px; letter-spacing:0.4px; line-height:1.35; color:#000; text-transform:uppercase;">${c.title2}</h2>
+          <h3 style="font-family:'Times New Roman',Times,serif; font-size:13pt; font-weight:bold; margin:0 0 8px; letter-spacing:0.3px; line-height:1.35; color:#000; text-transform:uppercase;">${c.title3}</h3>
+          <p style="font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:bold; margin:4px 0 10px; line-height:1.35; color:#000;">${c.subtitle}</p>
+          <p style="font-family:'Times New Roman',Times,serif; font-size:10.5pt; font-style:italic; margin:0 auto; max-width:90%; line-height:1.4; color:#111; white-space:pre-line;">${c.maksud}</p>
         </div>
 
         <!-- School Logo -->
-        <div style="margin:0.5cm auto 0.6cm; display:flex; align-items:center; justify-content:center; width:220px; height:240px;">
-          <img src="${c.logo || 'assets/LOGO-SMKN-1-PRACI-822x1024.png'}" alt="Logo SMK Negeri 1 Pracimantoro" style="max-width:205px; max-height:235px; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto;" onerror="this.onerror=null; this.src='assets/logo-smkn1pracimantoro.png';">
+        <div style="margin:0.4cm auto; display:flex; align-items:center; justify-content:center; width:215px; height:245px;">
+          <img src="${c.logo || 'assets/LOGO-SMKN-1-PRACI-822x1024.png'}" alt="Logo ${ctx.sekolah || 'Sekolah'}" style="max-width:205px; max-height:240px; width:auto; height:auto; object-fit:contain; display:block; margin:0 auto;" onerror="this.onerror=null; this.src='assets/logo-smkn1pracimantoro.png';">
         </div>
 
         <!-- Disusun oleh & Student Identity Block -->
-        <div style="margin:0 auto 0.6cm; display:inline-block; text-align:left;">
-          <p style="margin:0 0 6px; font-family:'Times New Roman',Times,serif; font-size:11.5pt; font-weight:bold; text-align:center;">Disusun oleh :</p>
-          <table style="border-collapse:collapse; font-family:'Times New Roman',Times,serif; font-size:11pt; border:none; margin:0 auto;">
+        <div style="margin:0 auto 0.5cm; display:inline-block; text-align:left;">
+          <p style="margin:0 0 8px; font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:bold; text-align:center; color:#000;">Disusun oleh :</p>
+          <table style="border-collapse:collapse; font-family:'Times New Roman',Times,serif; font-size:12pt; line-height:1.45; border:none; margin:0 auto;">
             ${(c.studentData || []).map(s => `
               <tr>
-                <td style="padding:2px 20px 2px 0; font-weight:bold; white-space:nowrap; vertical-align:middle; color:#000;">${s.label}</td>
-                <td style="padding:2px 10px 2px 0; font-weight:bold; text-align:center; vertical-align:middle; color:#000;">:</td>
-                <td style="padding:2px 0; font-weight:normal; letter-spacing:0.3px; vertical-align:middle; color:#000;">${s.value}</td>
+                <td style="padding:2.5px 18px 2.5px 0; font-weight:bold; white-space:nowrap; vertical-align:top; color:#000;">${s.label}</td>
+                <td style="padding:2.5px 10px 2.5px 0; font-weight:bold; text-align:center; vertical-align:top; color:#000;">:</td>
+                <td style="padding:2.5px 0; font-weight:normal; letter-spacing:0.2px; vertical-align:top; color:#000;">${s.value}</td>
               </tr>
             `).join('')}
           </table>
@@ -2252,109 +2303,110 @@ function genBab2(data, ctx) {
 
         <!-- Institution & Year Block -->
         <div style="margin-bottom:0.2cm;">
-          <p style="font-family:'Times New Roman',Times,serif; margin:0; font-size:11pt; font-weight:bold; line-height:1.25; letter-spacing:0.5px; color:#000;">${c.institution.department}</p>
-          <p style="font-family:'Times New Roman',Times,serif; margin:3px 0 0; font-size:13pt; font-weight:bold; line-height:1.25; letter-spacing:0.5px; color:#000;">${c.institution.school}</p>
-          <p style="font-family:'Times New Roman',Times,serif; margin:3px 0 0; font-size:11pt; font-weight:bold; line-height:1.25; color:#000;">${c.institution.city}</p>
-          <p style="font-family:'Times New Roman',Times,serif; margin:10px 0 0; font-size:12pt; font-weight:bold; line-height:1.25; color:#000;">${c.institution.year}</p>
+          <p style="font-family:'Times New Roman',Times,serif; margin:0; font-size:12pt; font-weight:bold; line-height:1.35; letter-spacing:0.4px; color:#000; text-transform:uppercase;">${c.institution.department}</p>
+          <p style="font-family:'Times New Roman',Times,serif; margin:3px 0 0; font-size:14pt; font-weight:bold; line-height:1.35; letter-spacing:0.4px; color:#000; text-transform:uppercase;">${c.institution.school}</p>
+          <p style="font-family:'Times New Roman',Times,serif; margin:3px 0 0; font-size:12pt; font-weight:bold; line-height:1.35; color:#000; text-transform:uppercase;">${c.institution.city}</p>
+          <p style="font-family:'Times New Roman',Times,serif; margin:10px 0 0; font-size:12pt; font-weight:bold; line-height:1.35; color:#000;">${c.institution.year}</p>
         </div>
 
       </div>
       `;
     }
-    // 2. LEMBAR PENGESAHAN (Format Resmi Lengkap dengan Tanda Tangan Bernama & NIP)
+    // 2. LEMBAR PENGESAHAN (Format Resmi Lengkap SMKN 1 Pracimantoro)
     if (sectionKey === 'pengesahan') {
       const p = report.pengesahan;
       return `
-      <div style="${pageStyle};">
-        <p style="text-align:center;font-size:11pt;margin:0 0 2px;font-weight:bold">${p.year}</p>
-        <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 2px;letter-spacing:0.5px">${p.title}</p>
-        <p style="text-align:center;font-size:12pt;font-weight:bold;margin:0 0 10px;letter-spacing:0.5px">${p.subtitle}</p>
+      <div class="report-pengesahan" style="${pageStyle}">
+        <p style="text-align:center;font-size:12pt;margin:0 0 4px;font-weight:bold;line-height:1.35">${p.year}</p>
+        <p style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 4px;letter-spacing:0.4px;line-height:1.35">${p.title}</p>
+        <p style="text-align:center;font-size:12pt;font-weight:bold;margin:0 0 18px;letter-spacing:0.3px;line-height:1.35">${p.subtitle}</p>
 
-        <table style="width:100%;border-collapse:collapse;margin-bottom:8px;font-size:10.5pt">
+        <table class="pengesahan-identity-table" style="width:100%;border-collapse:collapse;margin:0 0 16px;font-size:12pt;line-height:1.45;border:none">
           ${(p.studentData || []).map(row => `
             <tr>
-              <td style="width:180px;padding:2px 0;vertical-align:top;font-weight:500">${row.label}</td>
-              <td style="width:15px;padding:2px 0;text-align:center">:</td>
-              <td style="padding:2px 0;border-bottom:1px dotted #888;font-weight:500">${row.value}</td>
+              <td style="width:36%;padding:3px 6px 3px 0;vertical-align:top;font-weight:normal">${row.label}</td>
+              <td style="width:4%;padding:3px 4px;text-align:center;vertical-align:top">:</td>
+              <td style="width:60%;padding:3px 0;border-bottom:1px dotted #94a3b8;vertical-align:top;font-weight:normal">${row.value}</td>
             </tr>
           `).join('')}
         </table>
 
-        <p style="margin:6px 0 4px;text-align:justify;font-size:10.5pt;line-height:1.35">${p.statement}</p>
-        <p style="margin:0 0 14px;text-align:left;font-size:10.5pt;white-space:pre-line;line-height:1.35">${p.dateStatement || ''}</p>
+        <p style="margin:14px 0 6px;text-align:justify;font-size:12pt;line-height:1.5">${p.statement}</p>
+        <p style="margin:0 0 20px;text-align:left;font-size:12pt;white-space:pre-line;line-height:1.5">${p.dateStatement || ''}</p>
 
         <!-- Signature Grid 1: 2 Columns (Ketua Jurusan & Pembimbing) -->
-        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5pt">
+        <table class="pengesahan-signature-table" style="width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:12pt;line-height:1.4;border:none">
           <tr>
-            <td style="width:50%;vertical-align:top;padding-right:15px">
-              <p style="margin:0;font-weight:bold">${p.signatureLeft.role}</p>
-              <div style="height:42px"></div>
-              <p style="margin:0;font-weight:bold;text-decoration:underline;">${p.signatureLeft.name || '( .................................................. )'}</p>
-              <p style="margin:2px 0 0">NIP. ${p.signatureLeft.nip || '....................................'}</p>
+            <td style="width:50%;vertical-align:top;padding-right:16px;text-align:left">
+              <p style="margin:0;line-height:1.4">&nbsp;</p>
+              <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureLeft.role}</p>
+              <div style="height:56px"></div>
+              <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureLeft.name || '( .................................... )'}</p>
+              <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureLeft.nip || '................................'}</p>
             </td>
-            <td style="width:50%;vertical-align:top;padding-left:15px">
-              <p style="margin:0">${p.signatureRight.placeDate}</p>
-              <p style="margin:0;font-weight:bold">${p.signatureRight.role}</p>
-              <div style="height:42px"></div>
-              <p style="margin:0;font-weight:bold;text-decoration:underline;">${p.signatureRight.name || '( .................................................. )'}</p>
-              <p style="margin:2px 0 0">NIP. ${p.signatureRight.nip || '....................................'}</p>
+            <td style="width:50%;vertical-align:top;padding-left:16px;text-align:left">
+              <p style="margin:0;line-height:1.4">${p.signatureRight.placeDate}</p>
+              <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureRight.role}</p>
+              <div style="height:56px"></div>
+              <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureRight.name || '( .................................... )'}</p>
+              <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureRight.nip || '................................'}</p>
             </td>
           </tr>
         </table>
 
         <!-- Signature Grid 2: Centered Approval (Kepala Sekolah) -->
-        <div style="text-align:center;font-size:10.5pt;margin-top:4px">
-          <p style="margin:0">${p.signatureCenter.approvalText}</p>
-          <p style="margin:0;font-weight:bold">${p.signatureCenter.role}</p>
-          <div style="height:42px"></div>
-          <p style="margin:0 auto;font-weight:bold;text-decoration:underline;display:inline-block;border-bottom:1px solid #000;padding-bottom:1px">${p.signatureCenter.name || '( .................................................. )'}</p>
-          <p style="margin:2px auto 0;text-align:center">NIP. ${p.signatureCenter.nip || '....................................'}</p>
+        <div style="text-align:center;font-size:12pt;line-height:1.4;margin-top:16px">
+          <p style="margin:0;line-height:1.4">${p.signatureCenter.approvalText}</p>
+          <p style="margin:0;font-weight:bold;line-height:1.4">${p.signatureCenter.role}</p>
+          <div style="height:58px"></div>
+          <p style="margin:0;font-weight:bold;text-decoration:underline;line-height:1.3">${p.signatureCenter.name || '( .................................... )'}</p>
+          <p style="margin:3px 0 0;line-height:1.3">NIP. ${p.signatureCenter.nip || '................................'}</p>
         </div>
       </div>
       `;
     }
 
-    // 3. KATA PENGANTAR (Pas Tepat 1 Halaman Baku A4 Tanpa Tumpah)
+    // 3. KATA PENGANTAR (Pas Tepat 1 Halaman Baku A4, Rapi seperti Microsoft Word)
     if (sectionKey === 'katapengantar') {
       const kp = report.katapengantar;
       return `
-      <div style="font-family:'Times New Roman',serif;font-size:11pt;line-height:1.35;color:#111;text-align:justify;box-sizing:border-box;">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 10px;letter-spacing:0.5px">${kp.title}</h2>
-        <p style="margin:0 0 6px;text-indent:1.25cm;text-align:justify;line-height:1.35">${kp.paragraph1}</p>
-        <p style="margin:0 0 6px;text-indent:1.25cm;text-align:justify;line-height:1.35">${kp.paragraph2}</p>
+      <div class="report-katapengantar" style="font-family:'Times New Roman',Times,serif;font-size:11.5pt;line-height:1.38;color:#000;text-align:justify;box-sizing:border-box;">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 14px;letter-spacing:0.4px;line-height:1.3;color:#000">${kp.title}</h2>
+        <p style="margin:0 0 7px;text-indent:1.25cm;text-align:justify;line-height:1.38">${kp.paragraph1}</p>
+        <p style="margin:0 0 7px;text-indent:1.25cm;text-align:justify;line-height:1.38">${kp.paragraph2}</p>
 
-        <div style="margin:0 0 6px;line-height:1.25;font-size:10pt">
+        <div class="report-ack-list" style="margin:4px 0 8px;line-height:1.32;font-size:10.5pt">
           ${kp.acknowledgements.map(item => `
-            <p style="margin:0 0 2.5px;text-align:justify;padding-left:1.4rem;text-indent:-1.4rem;line-height:1.25">${item}</p>
+            <p style="margin:0 0 3px;text-align:justify;padding-left:1.6rem;text-indent:-1.6rem;line-height:1.32">${item}</p>
           `).join('')}
         </div>
 
-        <p style="margin:0 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.35">${kp.paragraphClosing}</p>
+        <p style="margin:6px 0 12px;text-indent:1.25cm;text-align:justify;line-height:1.38">${kp.paragraphClosing}</p>
 
-        <div style="text-align:right;padding-right:1.5cm;margin-top:6px">
-          <p style="margin:0;font-size:10.5pt">${ctx.kota || 'Wonogiri'}, ${ctx.tanggalSelesai || '2026'}</p>
-          <p style="margin:2px 0 35px;font-size:10.5pt">Penulis,</p>
-          <p style="margin:0;font-weight:bold;text-decoration:underline;font-size:10.5pt">${kp.signature.name || ctx.namaSiswa}</p>
+        <div style="text-align:right;padding-right:1.2cm;margin-top:10px;line-height:1.38">
+          <p style="margin:0;font-size:11.5pt">${ctx.kota || 'Wonogiri'}, ${ctx.tanggalSelesai || '2026'}</p>
+          <p style="margin:2px 0 42px;font-size:11.5pt">Penulis,</p>
+          <p style="margin:0;font-weight:bold;text-decoration:underline;font-size:11.5pt">${kp.signature.name || ctx.namaSiswa}</p>
         </div>
       </div>
       `;
     }
 
-    // 4. DAFTAR ISI (Pas Tepat 1 Halaman Baku A4, Titik-titik Rapi Penuh)
+    // 4. DAFTAR ISI (Format Resmi dengan Titik-titik Rapi Penuh & Nomor Halaman Sinkron)
     if (sectionKey === 'daftarisi') {
       const di = report.daftarisi;
       return `
-      <div style="font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.25;color:#111;box-sizing:border-box;">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 10px;letter-spacing:0.5px">${di.title}</h2>
-        <div style="text-align:right;font-size:9.5pt;font-weight:bold;font-style:italic;margin-bottom:6px;padding-right:2px">Halaman</div>
-        <div style="width:100%;font-size:10pt;">
+      <div class="report-toc" style="font-family:'Times New Roman',Times,serif;font-size:11pt;line-height:1.32;color:#000;box-sizing:border-box;">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 12px;letter-spacing:0.4px;line-height:1.3;color:#000">${di.title}</h2>
+        <div style="text-align:right;font-size:10pt;font-weight:bold;font-style:italic;margin-bottom:6px;padding-right:2px">Halaman</div>
+        <div style="width:100%;font-size:10.5pt;">
           ${di.entries.map(e => `
-            <div class="toc-entry" style="display:flex;align-items:baseline;width:100%;margin:${e.level === 0 && e.bold ? '3.5px 0 1.5px' : '2px 0'};box-sizing:border-box;">
-              <span class="toc-label" style="flex-shrink:0;max-width:88%;padding-right:6px;padding-left:${e.level * 16}px;${e.bold ? 'font-weight:bold;' : ''}">
+            <div class="toc-entry" data-toc-label="${(e.label || '').replace(/"/g, '&quot;')}" style="display:flex;align-items:baseline;width:100%;margin:${e.level === 0 && e.bold ? '4.5px 0 1.5px' : '1.5px 0'};box-sizing:border-box;">
+              <span class="toc-label" style="flex-shrink:0;max-width:86%;padding-right:6px;padding-left:${e.level * 18}px;${e.bold ? 'font-weight:bold;' : ''}">
                 ${e.label}
               </span>
-              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.5px dotted #333;min-width:15px;margin:0 4px 3px 4px;"></span>
-              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:24px;${e.bold ? 'font-weight:bold;' : ''}">
+              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.25px dotted #111;min-width:14px;margin:0 4px 3px 4px;"></span>
+              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:26px;${e.bold ? 'font-weight:bold;' : ''}">
                 ${e.page}
               </span>
             </div>
@@ -2368,17 +2420,17 @@ function genBab2(data, ctx) {
     if (sectionKey === 'daftargambar') {
       const dg = report.daftargambar;
       return `
-      <div style="font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.3;color:#111;box-sizing:border-box;">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 12px;letter-spacing:0.5px">${dg.title}</h2>
-        <div style="text-align:right;font-size:9.5pt;font-weight:bold;font-style:italic;margin-bottom:6px;padding-right:2px">Halaman</div>
-        <div style="width:100%;font-size:10pt;">
+      <div class="report-lof" style="font-family:'Times New Roman',Times,serif;font-size:11.5pt;line-height:1.4;color:#000;box-sizing:border-box;">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 14px;letter-spacing:0.4px;line-height:1.3;color:#000">${dg.title}</h2>
+        <div style="text-align:right;font-size:10.5pt;font-weight:bold;font-style:italic;margin-bottom:8px;padding-right:2px">Halaman</div>
+        <div style="width:100%;font-size:11pt;">
           ${dg.entries.map(e => `
-            <div class="toc-entry" style="display:flex;align-items:baseline;width:100%;margin:2.5px 0;box-sizing:border-box;">
-              <span class="toc-label" style="flex-shrink:0;max-width:88%;padding-right:6px;">
+            <div class="toc-entry" data-toc-label="${(e.number || '').replace(/"/g, '&quot;')}" style="display:flex;align-items:baseline;width:100%;margin:4px 0;box-sizing:border-box;">
+              <span class="toc-label" style="flex-shrink:0;max-width:86%;padding-right:6px;">
                 <strong>${e.number}</strong> ${e.caption}
               </span>
-              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.5px dotted #333;min-width:15px;margin:0 4px 3px 4px;"></span>
-              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:24px;">
+              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.25px dotted #111;min-width:14px;margin:0 4px 3px 4px;"></span>
+              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:26px;">
                 ${e.page}
               </span>
             </div>
@@ -2392,17 +2444,17 @@ function genBab2(data, ctx) {
     if (sectionKey === 'daftartabel') {
       const dt = report.daftartabel || { title: 'DAFTAR TABEL', entries: [] };
       return `
-      <div style="font-family:'Times New Roman',serif;font-size:10.5pt;line-height:1.3;color:#111;box-sizing:border-box;">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 12px;letter-spacing:0.5px">${dt.title}</h2>
-        <div style="text-align:right;font-size:9.5pt;font-weight:bold;font-style:italic;margin-bottom:6px;padding-right:2px">Halaman</div>
-        <div style="width:100%;font-size:10pt;">
+      <div class="report-lot" style="font-family:'Times New Roman',Times,serif;font-size:11.5pt;line-height:1.4;color:#000;box-sizing:border-box;">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 14px;letter-spacing:0.4px;line-height:1.3;color:#000">${dt.title}</h2>
+        <div style="text-align:right;font-size:10.5pt;font-weight:bold;font-style:italic;margin-bottom:8px;padding-right:2px">Halaman</div>
+        <div style="width:100%;font-size:11pt;">
           ${(dt.entries || []).map(e => `
-            <div class="toc-entry" style="display:flex;align-items:baseline;width:100%;margin:2.5px 0;box-sizing:border-box;">
-              <span class="toc-label" style="flex-shrink:0;max-width:88%;padding-right:6px;">
+            <div class="toc-entry" data-toc-label="${(e.number || '').replace(/"/g, '&quot;')}" style="display:flex;align-items:baseline;width:100%;margin:4px 0;box-sizing:border-box;">
+              <span class="toc-label" style="flex-shrink:0;max-width:86%;padding-right:6px;">
                 <strong>${e.number}</strong> ${e.caption}
               </span>
-              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.5px dotted #333;min-width:15px;margin:0 4px 3px 4px;"></span>
-              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:24px;">
+              <span class="toc-dots" style="flex:1 1 auto;border-bottom:1.25px dotted #111;min-width:14px;margin:0 4px 3px 4px;"></span>
+              <span class="toc-page" style="flex-shrink:0;white-space:nowrap;text-align:right;min-width:26px;">
                 ${e.page}
               </span>
             </div>
@@ -2412,125 +2464,192 @@ function genBab2(data, ctx) {
       `;
     }
 
+    // Helper: cetak miring istilah asing umum sesuai PUEBI (aman: tidak menyentuh tag HTML)
+    const FOREIGN_TERMS_RE = /\b(hard skills|soft skills|front office|housekeeping|making bed|stripping linen|vacuum cleaner|room checklist|room amenities|color grading|motion graphics?|digital imaging|company profile|cutting technique|mise en place|fusion splicer|fiber cleaver|protection sleeve|access point|ip address|dhcp server|firewall filtering|cooling pad|power supply|bnc connector|troubleshooting|maintenance|spreadsheet|monitoring|debugging|briefing|jobdesk|software|hardware|service|setting|router|crimping|printer|scanner|flashdisk|keyboard|mouse|remote|laptop|online|offline|browser|website|backup|upload|download|update|layout|banner|brosur|poster|branding|logo|pastry|bakery|plating|laundry|banquet|amenities|trolley|buffet|check-in|check-out)\b/gi;
+    function formatForeignTermsHtml(htmlText) {
+      if (!htmlText || typeof htmlText !== 'string') return htmlText;
+      return htmlText.split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith('<')) return part;
+        return part
+          .replace(/\s+([,.;:!?])/g, '$1')
+          .replace(FOREIGN_TERMS_RE, '<em>$1</em>');
+      }).join('');
+    }
+
     // 6. CHAPTERS (BAB I, BAB II, BAB III, BAB IV, BAB V)
     if (sec && sec.type === 'chapter') {
       let contentHtml = `
-        <div style="${pageStyle};">
-          <div class="chapter-header-box" style="text-align:center;margin:0 0 20px;page-break-inside:avoid;break-inside:avoid;">
-            <p style="font-size:14pt;font-weight:bold;margin:0 0 4px">${sec.heading}</p>
-            <p style="font-size:14pt;font-weight:bold;margin:0">${sec.subheading}</p>
+        <div class="report-chapter" style="${pageStyle}">
+          <div class="chapter-header-box" style="text-align:center;margin:0 0 18px;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid;">
+            <p style="font-size:14pt;font-weight:bold;margin:0 0 2px;line-height:1.35;text-align:center;text-indent:0">${sec.heading}</p>
+            <p style="font-size:14pt;font-weight:bold;margin:0;line-height:1.35;text-align:center;text-indent:0">${sec.subheading}</p>
           </div>
       `;
 
       // Render general sections
       (sec.sections || []).forEach(s => {
-        contentHtml += `<p style="font-weight:bold;margin:18px 0 6px"><strong>${s.label}</strong> ${s.title}</p>`;
+        contentHtml += `<p class="report-subheading" style="font-weight:bold;font-size:12pt;margin:14px 0 4px;line-height:1.5;text-align:left;text-indent:0;page-break-after:avoid;break-after:avoid"><strong>${s.label}</strong> ${s.title}</p>`;
 
         if (s.type === 'paragraph') {
           const paras = (s.content || '').split('\n\n');
           paras.forEach(p => {
             const trimmed = p.trim();
             if (trimmed) {
-              contentHtml += `<p style="margin:0 0 10px;text-indent:1.25cm;text-align:justify">${trimmed}</p>`;
+              contentHtml += `<p class="report-para" style="margin:0 0 6px;text-indent:1.25cm;text-align:justify;line-height:1.5">${formatForeignTermsHtml(trimmed)}</p>`;
             }
           });
+          // Bagan Struktur Organisasi sederhana otomatis di BAB II C. (sesuai panduan SMKN 1 Pracimantoro)
+          if (sec.heading === 'BAB II' && s.label === 'C.') {
+            contentHtml += `
+              <div class="report-org-chart" style="margin:10px auto 14px;width:92%;text-align:center;page-break-inside:avoid;break-inside:avoid;font-family:'Times New Roman',Times,serif;font-size:10.5pt;line-height:1.3;">
+                <div style="display:inline-block;min-width:220px;padding:7px 14px;border:1.25px solid #000;background:#f1f5f9;font-weight:bold;">
+                  Pimpinan / Manajemen<br><span style="font-weight:normal;font-size:9.5pt">${ctx.namaPerusahaan}</span>
+                </div>
+                <div style="width:1.25px;height:16px;background:#000;margin:0 auto;"></div>
+                <div style="display:inline-block;min-width:220px;padding:7px 14px;border:1.25px solid #000;background:#ffffff;font-weight:bold;">
+                  Pembimbing Lapangan / DU/DI<br><span style="font-weight:normal;font-size:9.5pt">${ctx.namaPembimbing}</span>
+                </div>
+                <div style="width:1.25px;height:16px;background:#000;margin:0 auto;"></div>
+                <div style="display:inline-block;min-width:220px;padding:7px 14px;border:1.25px solid #000;background:#ffffff;font-weight:bold;">
+                  Peserta PKL<br><span style="font-weight:normal;font-size:9.5pt">${ctx.namaSiswa || 'Siswa PKL'}</span>
+                </div>
+              </div>
+            `;
+          }
+        } else if (s.type === 'table_alat') {
+          if (s.intro) contentHtml += `<p class="report-para" style="margin:0 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.5">${formatForeignTermsHtml(s.intro)}</p>`;
+          if ((s.table || []).length > 0) {
+            const tblCaption = s.isOfficeMajor ? 'Tabel 3.1. Perangkat, Aplikasi, dan Dokumen Pendukung' : 'Tabel 3.1. Peralatan dan Bahan yang Digunakan';
+            const colLabel = s.isOfficeMajor ? 'PERANGKAT / DOKUMEN' : 'NAMA ALAT / BAHAN';
+            contentHtml += `
+              <div class="report-table-box" style="margin:10px 0 14px;page-break-inside:avoid;break-inside:avoid;width:100%;box-sizing:border-box">
+                <p class="report-table-caption" style="text-align:center;font-weight:bold;font-size:11pt;margin:0 0 6px;line-height:1.35;font-family:'Times New Roman',Times,serif;text-indent:0">${tblCaption}</p>
+                <table class="report-table" style="width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;border:1.5px solid #000;font-size:10.5pt;font-family:'Times New Roman',Times,serif;line-height:1.35;box-sizing:border-box;margin:0">
+                  <colgroup>
+                    <col style="width:8%">
+                    <col style="width:36%">
+                    <col style="width:56%">
+                  </colgroup>
+                  <thead>
+                    <tr style="background:#f1f5f9">
+                      <th style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:5px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">NO.</th>
+                      <th style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:5px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">${colLabel}</th>
+                      <th style="border-right:1.25px solid #000;border-bottom:1.25px solid #000;padding:5px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">KETERANGAN / PENGGUNAAN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${s.table.map((row, rIdx, rArr) => {
+                      const bBottom = rIdx === rArr.length - 1 ? '1.25px solid #000' : '1px solid #000';
+                      return `
+                        <tr>
+                          <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 4px;text-align:center;vertical-align:top;box-sizing:border-box">${row.no}</td>
+                          <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 8px;text-align:left;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${formatForeignTermsHtml(row.nama)}</td>
+                          <td style="border-right:1.25px solid #000;border-bottom:${bBottom};padding:5px 8px;text-align:justify;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${formatForeignTermsHtml(row.kegunaan)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
         } else if (s.type === 'list') {
-          contentHtml += `<div style="margin:0 0 12px;">`;
-          (s.content || []).forEach(item => {
-            contentHtml += `<p style="margin:0 0 6px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify">${item}</p>`;
+          contentHtml += `<div class="report-list" style="margin:0 0 8px;">`;
+          (s.content || []).forEach((item, idx) => {
+            const hasNum = /^\d+[\.\)]\s*/.test(String(item).trim());
+            const displayItem = hasNum ? item : `${idx + 1}. ${item}`;
+            contentHtml += `<p style="margin:0 0 3px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify;line-height:1.5">${formatForeignTermsHtml(displayItem)}</p>`;
           });
           contentHtml += `</div>`;
         } else if (s.type === 'list_bullet') {
-          contentHtml += `<div style="margin:0 0 12px;">`;
+          contentHtml += `<div class="report-bullet-list" style="margin:0 0 8px;">`;
           (s.items || []).forEach(item => {
-            contentHtml += `<p style="margin:0 0 6px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify">• ${item}</p>`;
+            contentHtml += `<p style="margin:0 0 3px;padding-left:1.5rem;text-indent:-1.1rem;text-align:justify;line-height:1.5">&bull;&nbsp;&nbsp;${formatForeignTermsHtml(item)}</p>`;
           });
           contentHtml += `</div>`;
         } else if (s.type === 'sub_numbered') {
-          contentHtml += `<div style="margin:0 0 12px;">`;
+          contentHtml += `<div class="report-sub-numbered" style="margin:0 0 8px;">`;
           (s.items || []).forEach(item => {
-            contentHtml += `<p style="margin:0 0 6px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify"><strong>${item.no}</strong> ${item.text}</p>`;
+            contentHtml += `<p style="margin:0 0 3px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify;line-height:1.5"><strong>${item.no}</strong> ${item.text}</p>`;
           });
           contentHtml += `</div>`;
         } else if (s.type === 'tatatertib') {
-          if (s.intro) contentHtml += `<p style="margin:0 0 8px;text-indent:1.25cm;text-align:justify">${s.intro}</p>`;
+          if (s.intro) contentHtml += `<p class="report-para" style="margin:0 0 6px;text-indent:1.25cm;text-align:justify;line-height:1.5">${s.intro}</p>`;
           if (s.rules) {
-            contentHtml += `<div style="margin:0 0 8px;">`;
+            contentHtml += `<div class="report-list" style="margin:0 0 6px;">`;
             s.rules.forEach(r => {
-              contentHtml += `<p style="margin:0 0 4px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify">${r}</p>`;
+              contentHtml += `<p style="margin:0 0 3px;padding-left:1.5rem;text-indent:-1.5rem;text-align:justify;line-height:1.5">${r}</p>`;
             });
             contentHtml += `</div>`;
           }
           if (s.jamKerja) {
-            contentHtml += `<p style="margin:8px 0 10px;text-indent:1.25cm;text-align:justify"><strong>Jam Kerja Operasional:</strong> ${s.jamKerja}</p>`;
+            contentHtml += `<p class="report-para" style="margin:4px 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.5"><strong>Jam Kerja Operasional:</strong> ${s.jamKerja}</p>`;
           }
         } else if (s.type === 'activities_block') {
-          if (s.intro) contentHtml += `<p style="margin:0 0 12px;text-indent:1.25cm;text-align:justify">${s.intro}</p>`;
+          if (s.intro) contentHtml += `<p class="report-para" style="margin:0 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.5">${s.intro}</p>`;
           const activities = s.activities || [];
           if (activities.length === 0) {
-            contentHtml += `<p style="color:#888;font-style:italic">Data kegiatan belum diisi.</p>`;
+            contentHtml += `<p style="color:#666;font-style:italic;text-indent:1.25cm">Data kegiatan belum diisi.</p>`;
           } else {
             activities.forEach(act => {
               contentHtml += `
-                <div style="margin:16px 0;padding:14px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc">
-                  <p style="margin:0 0 6px;font-weight:bold;font-size:12pt">3.1.${act.no} ${act.nama}</p>
-                  <p style="margin:0 0 6px;font-size:10.5pt;color:#475569"><strong>Tanggal:</strong> ${act.tanggal} | <strong>Alat/Bahan:</strong> ${act.alat}</p>
-                  <p style="margin:6px 0;text-indent:1.25cm;text-align:justify">${act.deskripsi}</p>
-                  <p style="margin:8px 0 3px;font-weight:bold;font-size:11pt">Langkah Kerja:</p>
-                  <ol style="margin:0 0 8px;padding-left:22px">
-                    ${(act.langkah || []).map(l => `<li style="margin-bottom:3px;text-align:justify">${l}</li>`).join('')}
+                <div class="report-activity-item" style="margin:10px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:4px;background:#fafbfc;page-break-inside:avoid;break-inside:avoid;">
+                  <p class="report-activity-title" style="margin:0 0 4px;font-weight:bold;font-size:12pt;line-height:1.4;text-align:left;text-indent:0">3.1.${act.no} ${act.nama}</p>
+                  <p style="margin:0 0 6px;font-size:10.5pt;color:#334155;line-height:1.4;text-align:left;text-indent:0"><strong>Tanggal:</strong> ${act.tanggal}${(act.alat && String(act.alat).trim() && String(act.alat).trim() !== '-') ? ` &nbsp;|&nbsp; <strong>${['AKL', 'MPLB', 'UMUM'].includes(ctx.deptCategory) ? 'Perangkat / Dokumen' : 'Alat/Bahan'}:</strong> ${formatForeignTermsHtml(act.alat)}` : ''}</p>
+                  <p style="margin:4px 0 6px;text-indent:1.25cm;text-align:justify;line-height:1.5">${act.deskripsi}</p>
+                  <p style="margin:6px 0 2px;font-weight:bold;font-size:11.5pt;line-height:1.4;text-align:left;text-indent:0">Langkah Kerja:</p>
+                  <ol style="margin:0 0 6px;padding-left:1.5rem;line-height:1.45">
+                    ${(act.langkah || []).map(l => `<li style="margin-bottom:2px;text-align:justify">${l}</li>`).join('')}
                   </ol>
-                  <p style="margin:5px 0"><strong>Hasil:</strong> ${act.hasil}</p>
-                  <p style="margin:5px 0"><strong>Kendala & Solusi:</strong> ${act.kendala} (Solusi: ${act.solusi})</p>
+                  <p style="margin:4px 0;line-height:1.5;text-align:justify;text-indent:0"><strong>Hasil:</strong> ${act.hasil}</p>
+                  <p style="margin:4px 0;line-height:1.5;text-align:justify;text-indent:0"><strong>Kendala &amp; Solusi:</strong> ${act.kendala} (Solusi: ${act.solusi})</p>
                   ${(act.technicalAnswers && Object.keys(act.technicalAnswers).length > 0) ? `
-                    <div style="margin:8px 0;padding:8px 12px;background:#f1f5f9;border-left:3px solid #3b82f6;border-radius:4px;font-size:10.5pt">
-                      <strong style="color:#1e293b;display:block;margin-bottom:4px">Parameter & Spesifikasi Teknis:</strong>
-                      ${Object.entries(act.technicalAnswers).map(([k, v]) => `<div style="margin-bottom:2px">• <strong>${k}:</strong> ${v}</div>`).join('')}
+                    <div style="margin:8px 0;padding:8px 12px;background:#f1f5f9;border-left:3px solid #475569;font-size:10.5pt;line-height:1.4">
+                      <strong style="color:#0f172a;display:block;margin-bottom:3px">Parameter &amp; Spesifikasi Teknis:</strong>
+                      ${Object.entries(act.technicalAnswers).map(([k, v]) => `<div style="margin-bottom:2px">&bull; <strong>${k}:</strong> ${v}</div>`).join('')}
                     </div>
                   ` : ''}
                   ${(act.photos || []).length > 0 ? `
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
-                      ${(act.photos || []).map(p => `
-                        <div style="text-align:center;page-break-inside:avoid;break-inside:avoid">
-                          <img src="${p.data}" alt="${p.caption}" style="width:100%;height:150px;object-fit:cover;border:1px solid #cbd5e1;border-radius:4px;display:block">
-                          <p style="font-size:8.5pt;font-style:italic;margin:4px 0 0;color:#334155;line-height:1.3"><strong>${p.imgNumber}</strong><br>${p.caption}</p>
-                        </div>`).join('')}
-                      ${(act.photos || []).length % 2 === 1 ? '<div></div>' : ''}
-                    </div>` : ''}
+                    <p style="margin:6px 0 0;font-size:10.5pt;font-style:italic;color:#334155;text-align:left;text-indent:0;line-height:1.4">
+                      (Dokumentasi foto kegiatan ini terlampir pada bagian <strong>Lampiran B — Foto Kegiatan</strong>.)
+                    </p>` : ''}
                 </div>
               `;
             });
           }
         } else if (s.type === 'table_kompetensi') {
-          if (s.intro) contentHtml += `<p style="margin:0 0 10px;text-indent:1.25cm;text-align:justify">${s.intro}</p>`;
+          if (s.intro) contentHtml += `<p class="report-para" style="margin:0 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.5">${s.intro}</p>`;
           contentHtml += `
-            <div class="report-table-box" style="margin:14px 0 18px;page-break-inside:avoid;break-inside:avoid;width:100%;box-sizing:border-box">
-              <p style="text-align:center;font-weight:bold;font-size:11pt;margin:0 0 7px;line-height:1.3;font-family:'Times New Roman',serif">Tabel 4.1. Keterkaitan Kegiatan PKL Dengan Kompetensi Keahlian</p>
-              <table class="report-table" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-top:1.5px solid #000;border-left:1.5px solid #000;font-size:10pt;font-family:'Times New Roman',serif;box-sizing:border-box;margin:0">
+            <div class="report-table-box" style="margin:10px 0 14px;page-break-inside:avoid;break-inside:avoid;width:100%;box-sizing:border-box">
+              <p class="report-table-caption" style="text-align:center;font-weight:bold;font-size:11pt;margin:0 0 6px;line-height:1.35;font-family:'Times New Roman',Times,serif;text-indent:0">Tabel 4.1. Keterkaitan Kegiatan PKL Dengan Kompetensi Keahlian</p>
+              <table class="report-table" style="width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;border:1.5px solid #000;font-size:10.5pt;font-family:'Times New Roman',Times,serif;line-height:1.35;box-sizing:border-box;margin:0">
                 <colgroup>
                   <col style="width:8%">
-                  <col style="width:64%">
-                  <col style="width:14%">
-                  <col style="width:14%">
+                  <col style="width:62%">
+                  <col style="width:15%">
+                  <col style="width:15%">
                 </colgroup>
                 <thead>
                   <tr style="background:#f1f5f9">
-                    <th style="border-right:1px solid #000;border-bottom:1.5px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">NO.</th>
-                    <th style="border-right:1px solid #000;border-bottom:1.5px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">ELEMEN KOMPETENSI</th>
-                    <th style="border-right:1px solid #000;border-bottom:1.5px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">YA</th>
-                    <th style="border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">TIDAK</th>
+                    <th rowspan="2" style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">NO.</th>
+                    <th rowspan="2" style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">ELEMEN</th>
+                    <th colspan="2" style="border-right:1.25px solid #000;border-bottom:1px solid #000;padding:5px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">KETERLAKSANAAN DI DU/DI</th>
+                  </tr>
+                  <tr style="background:#f1f5f9">
+                    <th style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:4px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">YA</th>
+                    <th style="border-right:1.25px solid #000;border-bottom:1.25px solid #000;padding:4px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">TIDAK</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${(s.table || []).map((row, rIdx, rArr) => {
                     const isLastRow = (rIdx === rArr.length - 1);
-                    const bBottom = isLastRow ? '1.5px solid #000' : '1px solid #000';
+                    const bBottom = isLastRow ? '1.25px solid #000' : '1px solid #000';
                     return `
                       <tr>
-                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:6px 4px;text-align:center;vertical-align:middle;box-sizing:border-box">${row.no}</td>
-                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:6px 8px;text-align:left;vertical-align:middle;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.elemen}</td>
-                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:6px 4px;text-align:center;vertical-align:middle;font-weight:bold;box-sizing:border-box">${row.ya ? '✓' : ''}</td>
-                        <td style="border-right:1.5px solid #000;border-bottom:${bBottom};padding:6px 4px;text-align:center;vertical-align:middle;box-sizing:border-box">${row.tidak || ''}</td>
+                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 4px;text-align:center;vertical-align:middle;box-sizing:border-box">${row.no}</td>
+                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 8px;text-align:left;vertical-align:middle;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.elemen}</td>
+                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 4px;text-align:center;vertical-align:middle;font-weight:bold;box-sizing:border-box">${row.ya ? '✓' : ''}</td>
+                        <td style="border-right:1.25px solid #000;border-bottom:${bBottom};padding:5px 4px;text-align:center;vertical-align:middle;box-sizing:border-box">${row.tidak || ''}</td>
                       </tr>
                     `;
                   }).join('')}
@@ -2539,11 +2658,11 @@ function genBab2(data, ctx) {
             </div>
           `;
         } else if (s.type === 'table_sinkronisasi') {
-          if (s.intro) contentHtml += `<p style="margin:0 0 10px;text-indent:1.25cm;text-align:justify">${s.intro}</p>`;
+          if (s.intro) contentHtml += `<p class="report-para" style="margin:0 0 8px;text-indent:1.25cm;text-align:justify;line-height:1.5">${s.intro}</p>`;
           contentHtml += `
-            <div class="report-table-box" style="margin:14px 0 18px;page-break-inside:avoid;break-inside:avoid;width:100%;box-sizing:border-box">
-              <p style="text-align:center;font-weight:bold;font-size:11pt;margin:0 0 7px;line-height:1.3;font-family:'Times New Roman',serif">Tabel 4.2. Sinkronisasi Kebutuhan Industri Terhadap Lulusan / Alumni</p>
-              <table class="report-table" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-top:1.5px solid #000;border-left:1.5px solid #000;font-size:10pt;font-family:'Times New Roman',serif;box-sizing:border-box;margin:0">
+            <div class="report-table-box" style="margin:10px 0 14px;page-break-inside:avoid;break-inside:avoid;width:100%;box-sizing:border-box">
+              <p class="report-table-caption" style="text-align:center;font-weight:bold;font-size:11pt;margin:0 0 6px;line-height:1.35;font-family:'Times New Roman',Times,serif;text-indent:0">Tabel 4.2. Sinkronisasi Kebutuhan Industri Terhadap Lulusan / Alumni</p>
+              <table class="report-table" style="width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;border:1.5px solid #000;font-size:10.5pt;font-family:'Times New Roman',Times,serif;line-height:1.35;box-sizing:border-box;margin:0">
                 <colgroup>
                   <col style="width:8%">
                   <col style="width:42%">
@@ -2551,20 +2670,20 @@ function genBab2(data, ctx) {
                 </colgroup>
                 <thead>
                   <tr style="background:#f1f5f9">
-                    <th style="border-right:1px solid #000;border-bottom:1.5px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">NO.</th>
-                    <th style="border-right:1px solid #000;border-bottom:1.5px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">PERTANYAAN</th>
-                    <th style="border-right:1.5px solid #000;border-bottom:1.5px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">JAWABAN DAN HASIL OBSERVASI</th>
+                    <th style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:6px 4px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">NO.</th>
+                    <th style="border-right:1px solid #000;border-bottom:1.25px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">PERTANYAAN</th>
+                    <th style="border-right:1.25px solid #000;border-bottom:1.25px solid #000;padding:6px 8px;text-align:center;font-weight:bold;vertical-align:middle;box-sizing:border-box">JAWABAN</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${(s.table || []).map((row, rIdx, rArr) => {
                     const isLastRow = (rIdx === rArr.length - 1);
-                    const bBottom = isLastRow ? '1.5px solid #000' : '1px solid #000';
+                    const bBottom = isLastRow ? '1.25px solid #000' : '1px solid #000';
                     return `
                       <tr>
-                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:6px 4px;text-align:center;vertical-align:top;box-sizing:border-box">${row.no}</td>
-                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:6px 8px;text-align:left;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.pertanyaan}</td>
-                        <td style="border-right:1.5px solid #000;border-bottom:${bBottom};padding:6px 8px;text-align:justify;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.jawaban}</td>
+                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 4px;text-align:center;vertical-align:top;box-sizing:border-box">${row.no}</td>
+                        <td style="border-right:1px solid #000;border-bottom:${bBottom};padding:5px 8px;text-align:left;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.pertanyaan}</td>
+                        <td style="border-right:1.25px solid #000;border-bottom:${bBottom};padding:5px 8px;text-align:justify;vertical-align:top;line-height:1.35;word-break:break-word;box-sizing:border-box">${row.jawaban}</td>
                       </tr>
                     `;
                   }).join('')}
@@ -2583,10 +2702,10 @@ function genBab2(data, ctx) {
     if (sectionKey === 'daftarpustaka' && report.daftarpustaka) {
       const dp = report.daftarpustaka;
       return `
-      <div style="${pageStyle};">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 24px">${dp.title}</h2>
+      <div style="${pageStyle}">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 18px;line-height:1.35;color:#000">${dp.title}</h2>
         ${(dp.entries || []).map(e => `
-          <p style="margin:0 0 12px;padding-left:1.25cm;text-indent:-1.25cm;text-align:justify">${e}</p>
+          <p style="margin:0 0 8px;padding-left:1.25cm;text-indent:-1.25cm;text-align:justify;line-height:1.5">${e}</p>
         `).join('')}
       </div>
       `;
@@ -2596,44 +2715,77 @@ function genBab2(data, ctx) {
     if (sectionKey === 'lampiran') {
       const lp = report.lampiran;
 
-      // Build Lampiran B HTML: 1 foto per baris (vertikal ke bawah), auto-halaman
+      // Build Lampiran B HTML: rapi & seragam antara foto landscape, portrait (9:16), maupun square (1:1)
       function buildLampiranBHtml(sec) {
-        // Kartu foto: lebar terbatas, centered, menyesuaikan landscape/portrait otomatis
-        function photoCard(p) {
-          return `<div class="lampiran-foto-card" style="page-break-inside:avoid;break-inside:avoid;margin:0 auto 32px;width:80%;text-align:center;background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;padding:12px 14px;box-shadow:0 1px 5px rgba(0,0,0,0.06)">
-            <img src="${p.data}" alt="${p.caption}" style="width:100%;height:auto;max-height:240px;min-height:80px;object-fit:contain;border:1px solid #e2e8f0;border-radius:4px;display:block;margin:0 auto">
-            <p style="font-size:9pt;font-family:'Times New Roman',serif;font-style:italic;margin:8px 0 0;color:#1e293b;line-height:1.5;text-align:center">
+        function photoCard(p, compact) {
+          const boxH = compact ? '185px' : '255px';
+          return `<div class="lampiran-foto-card" style="page-break-inside:avoid;break-inside:avoid;text-align:center;background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:8px 10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+            <div style="display:flex;align-items:center;justify-content:center;height:${boxH};width:100%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:2px;overflow:hidden;box-sizing:border-box;">
+              <img src="${p.data}" alt="${p.caption}" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;margin:0 auto">
+            </div>
+            <p style="font-size:9.5pt;font-family:'Times New Roman',Times,serif;font-style:italic;margin:6px 0 0;color:#000;line-height:1.3;text-align:center;text-indent:0">
               <strong>Foto Lampiran ${p.num}.</strong> ${p.caption}
             </p>
           </div>`;
         }
 
-        if (!sec.activityGroups || sec.activityGroups.length === 0) {
-          if (!sec.photos || sec.photos.length === 0) return '';
-          return sec.photos.map(p => photoCard(p)).join('');
+        function renderPhotoRows(photos) {
+          if (!photos || photos.length === 0) return '';
+          if (photos.length === 1) {
+            return `<div class="lampiran-photo-row" style="page-break-inside:avoid;break-inside:avoid;width:78%;margin:0 auto 14px;">
+              ${photoCard(photos[0], false)}
+            </div>`;
+          }
+          const rows = [];
+          for (let i = 0; i < photos.length; i += 2) {
+            const pair = photos.slice(i, i + 2);
+            if (pair.length === 2) {
+              rows.push(`<div class="lampiran-photo-row" style="page-break-inside:avoid;break-inside:avoid;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;width:100%;box-sizing:border-box;align-items:stretch;">
+                ${photoCard(pair[0], true)}
+                ${photoCard(pair[1], true)}
+              </div>`);
+            } else {
+              rows.push(`<div class="lampiran-photo-row" style="page-break-inside:avoid;break-inside:avoid;width:62%;margin:0 auto 14px;">
+                ${photoCard(pair[0], true)}
+              </div>`);
+            }
+          }
+          return rows.join('');
+        }
+
+        const hasGroups = sec.activityGroups && sec.activityGroups.length > 0;
+        const hasFlat = sec.photos && sec.photos.length > 0;
+
+        if (!hasGroups && !hasFlat) {
+          return `<div style="margin:6px 0 12px;padding:10px 14px;border:1px dashed #94a3b8;border-radius:4px;text-align:center;font-size:10.5pt;font-style:italic;color:#475569;text-indent:0;">
+            (Belum ada foto dokumentasi kegiatan yang diunggah. Foto yang Anda unggah akan otomatis tersusun rapi di sini.)
+          </div>`;
+        }
+
+        if (!hasGroups) {
+          return renderPhotoRows(sec.photos);
         }
 
         return sec.activityGroups.map((grp, grpIdx) => {
-          const photosHtml = grp.photos.map(p => photoCard(p)).join('');
           return `
             <div class="lampiran-group-block">
-              <p style="font-size:9.5pt;font-weight:bold;font-family:'Times New Roman',serif;color:#1e3a5f;margin:12px 0 8px;padding-bottom:3px;border-bottom:1.5px solid #93c5fd">
+              <p style="font-size:11pt;font-weight:bold;font-family:'Times New Roman',Times,serif;color:#0f172a;margin:10px 0 8px;padding-bottom:3px;border-bottom:1px solid #64748b;text-indent:0;page-break-after:avoid;break-after:avoid;">
                 ${grpIdx + 1}. ${grp.actName}${grp.tanggal ? ` &mdash; <em style="font-weight:normal">${grp.tanggal}</em>` : ''}
               </p>
-              ${photosHtml}
+              ${renderPhotoRows(grp.photos)}
             </div>`;
         }).join('');
       }
 
       return `
-      <div style="${pageStyle};">
-        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 24px">${lp.title}</h2>
+      <div style="${pageStyle}">
+        <h2 style="text-align:center;font-size:14pt;font-weight:bold;margin:0 0 18px;line-height:1.35;color:#000">${lp.title}</h2>
         
         ${(lp.sections || []).map(s => `
-          <div class="report-lampiran-section" style="margin-bottom:24px;">
-            <p style="font-weight:bold;font-size:12pt;margin:14px 0 6px"><strong>${s.label}</strong> ${s.title}</p>
-            <p style="margin:0 0 14px;text-indent:1.25cm;text-align:justify;line-height:1.6">${s.description || ''}</p>
-            ${s.activityGroups || (s.photos && s.photos.length > 0) ? buildLampiranBHtml(s) : ''}
+          <div class="report-lampiran-section" style="margin-bottom:16px;">
+            <p class="report-subheading" style="font-weight:bold;font-size:12pt;margin:12px 0 4px;line-height:1.5;text-align:left;text-indent:0"><strong>${s.label}</strong> ${s.title}</p>
+            <p class="report-para" style="margin:0 0 10px;text-indent:1.25cm;text-align:justify;line-height:1.5">${s.description || ''}</p>
+            ${s.label === 'B.' ? buildLampiranBHtml(s) : ''}
           </div>
         `).join('')}
       </div>
@@ -2696,8 +2848,14 @@ function genBab2(data, ctx) {
     const ctx = report.ctx || {};
     const cfg = report.config || resolveConfig(report.data?.templateId);
 
-    // A4 width is 11906 dxa. Tab stop position on the exact right margin:
-    const tocTabPosition = 11906 - cfg.margins.left - cfg.margins.right;
+    // A4 portrait dimensions in DXA (210mm x 297mm)
+    const A4_WIDTH_DXA = 11906;
+    const A4_HEIGHT_DXA = 16838;
+    const contentWidthDxa = A4_WIDTH_DXA - cfg.margins.left - cfg.margins.right;
+    const tocTabPosition = contentWidthDxa;
+
+    // Regex istilah asing PUEBI untuk DOCX (selaras dengan HTML preview)
+    const DOCX_FOREIGN_RE = /\b(hard skills|soft skills|front office|housekeeping|making bed|stripping linen|vacuum cleaner|room checklist|room amenities|color grading|motion graphics?|digital imaging|company profile|cutting technique|mise en place|fusion splicer|fiber cleaver|protection sleeve|access point|ip address|dhcp server|firewall filtering|cooling pad|power supply|bnc connector|troubleshooting|maintenance|spreadsheet|monitoring|debugging|briefing|jobdesk|software|hardware|service|setting|router|crimping|printer|scanner|flashdisk|keyboard|mouse|remote|laptop|online|offline|browser|website|backup|upload|download|update|layout|banner|brosur|poster|branding|logo|pastry|bakery|plating|laundry|banquet|amenities|trolley|buffet|check-in|check-out)\b/gi;
 
     // Helper: Standard Body TextRun
     function textBody(text, opts = {}) {
@@ -2713,11 +2871,32 @@ function genBab2(data, ctx) {
       });
     }
 
-    // Helper: Paragraph with 1.5 line spacing & justified
+    // Helper: pecah teks menjadi array TextRun dengan istilah asing otomatis italic
+    function runsWithItalics(rawText, opts = {}) {
+      const cleaned = String(rawText || '').replace(/\s+([,.;:!?])/g, '$1');
+      if (opts.italics) return [textBody(cleaned, opts)];
+      const runs = [];
+      let lastIndex = 0;
+      DOCX_FOREIGN_RE.lastIndex = 0;
+      let m;
+      while ((m = DOCX_FOREIGN_RE.exec(cleaned)) !== null) {
+        if (m.index > lastIndex) {
+          runs.push(textBody(cleaned.slice(lastIndex, m.index), opts));
+        }
+        runs.push(textBody(m[0], { ...opts, italics: true }));
+        lastIndex = m.index + m[0].length;
+      }
+      if (lastIndex < cleaned.length) {
+        runs.push(textBody(cleaned.slice(lastIndex), opts));
+      }
+      return runs.length ? runs : [textBody(cleaned, opts)];
+    }
+
+    // Helper: Paragraph with dynamic line spacing & justified
     function paraBody(textOrRuns, opts = {}) {
       const children = Array.isArray(textOrRuns)
         ? textOrRuns
-        : [textBody(textOrRuns, opts.runOpts)];
+        : runsWithItalics(textOrRuns, opts.runOpts);
 
       return new Paragraph({
         children,
@@ -2733,18 +2912,18 @@ function genBab2(data, ctx) {
       });
     }
 
-    // Helper: Chapter Heading (BAB X)
+    // Helper: Chapter Heading (BAB X) — selalu hitam pekat (tidak biru di Word)
     function chapterHeading(chapterTitle, subTitle) {
       return [
         new Paragraph({
-          children: [new TextRun({ text: chapterTitle, bold: true, size: cfg.titleSize, font: cfg.font })],
+          children: [new TextRun({ text: chapterTitle, bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })],
           alignment: AlignmentType.CENTER,
           heading: HeadingLevel.HEADING_1,
           spacing: { before: 0, after: 120 },
           pageBreakBefore: true
         }),
         new Paragraph({
-          children: [new TextRun({ text: subTitle, bold: true, size: cfg.titleSize, font: cfg.font })],
+          children: [new TextRun({ text: subTitle, bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })],
           alignment: AlignmentType.CENTER,
           spacing: { before: 0, after: 360 }
         })
@@ -2756,49 +2935,52 @@ function genBab2(data, ctx) {
       return new Paragraph({
         keepWithNext: true,
         children: [
-          new TextRun({ text: `${label} `, bold: true, size: cfg.bodySize, font: cfg.font }),
-          new TextRun({ text: title, bold: true, size: cfg.bodySize, font: cfg.font })
+          new TextRun({ text: `${label} `, bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' }),
+          new TextRun({ text: title, bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })
         ],
         spacing: { before: cfg.headingSpacingBefore, after: cfg.headingSpacingAfter }
       });
     }
 
     // -------------------------------------------------------------
-    // SECTION 1: COVER PAGE
+    // SECTION 1: COVER PAGE (Full-page balanced A4 layout matching Preview/PDF)
     // -------------------------------------------------------------
     const coverChildren = [];
 
-    // Title Block — spacing dalam SATUAN TWIPS (1pt = 20 twips, 1cm = 567 twips)
+    // Title Block
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 120 },   // 6pt gap
-      children: [new TextRun({ text: report.cover.title1, bold: true, size: cfg.titleSize, font: cfg.font })]
+      spacing: { before: 120, after: 90, line: 300, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.title1 || '').toUpperCase(), bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })]
     }));
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 120 },   // 6pt gap
-      children: [new TextRun({ text: report.cover.title2, bold: true, size: cfg.titleSize, font: cfg.font })]
+      spacing: { before: 0, after: 90, line: 300, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.title2 || '').toUpperCase(), bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })]
     }));
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 120 },   // 6pt gap
-      children: [new TextRun({ text: report.cover.title3, bold: true, size: cfg.bodySize, font: cfg.font })]
+      spacing: { before: 0, after: 120, line: 300, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.title3 || '').toUpperCase(), bold: true, size: 26, font: cfg.font, color: '000000' })]
     }));
     // Subtitle: TAHUN PELAJARAN
     if (report.cover.subtitle) {
       coverChildren.push(new Paragraph({
         alignment: AlignmentType.CENTER,
-        spacing: { before: 0, after: 120 },  // 6pt gap
-        children: [new TextRun({ text: report.cover.subtitle, bold: true, size: cfg.bodySize, font: cfg.font })]
+        spacing: { before: 60, after: 140, line: 300, lineRule: 'auto' },
+        children: [new TextRun({ text: report.cover.subtitle, bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
       }));
     }
-    // Maksud: italic purpose text
+    // Maksud: split newline explicitly so Word renders two centered lines just like Preview/PDF
     if (report.cover.maksud) {
-      coverChildren.push(new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 0, after: 280 },  // ~1cm gap
-        children: [new TextRun({ text: report.cover.maksud, italics: true, size: 20, font: cfg.font })]
-      }));
+      const maksudLines = String(report.cover.maksud).split('\n').filter(Boolean);
+      maksudLines.forEach((line, idx) => {
+        coverChildren.push(new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 0, after: idx === maksudLines.length - 1 ? 0 : 40, line: 280, lineRule: 'auto' },
+          children: [new TextRun({ text: line.trim(), italics: true, size: 21, font: cfg.font, color: '000000' })]
+        }));
+      });
     }
 
     // Logo Resolution (fetch in browser / readFileSync in Node / base64)
@@ -2837,21 +3019,27 @@ function genBab2(data, ctx) {
       }
     }
 
+    const isTightVertical = (cfg.margins.top + cfg.margins.bottom) > 2800;
+    const logoGap = isTightVertical ? 650 : 1200;
+    const logoW = isTightVertical ? 160 : 185;
+    const logoH = isTightVertical ? 198 : 228;
+    const footerGap = isTightVertical ? 950 : 1800;
+
     if (logoUint8) {
       coverChildren.push(new Paragraph({
         alignment: AlignmentType.CENTER,
-        spacing: { before: 0, after: 200 },  // compact gap bawah logo
+        spacing: { before: logoGap, after: logoGap }, // Otomatis penuh 1 halaman A4 (3-2-2-2 maupun 4-4-3-3)
         children: [
           new ImageRun({
             data: logoUint8,
-            transformation: { width: 155, height: 190 }  // sedikit dikecilkan agar cover 1 halaman
+            transformation: { width: logoW, height: logoH }
           })
         ]
       }));
     } else {
       coverChildren.push(new Paragraph({
         alignment: AlignmentType.CENTER,
-        spacing: { before: 120, after: 200 },
+        spacing: { before: logoGap + 200, after: logoGap + 200 },
         children: [new TextRun({ text: '[LOGO SEKOLAH]', italics: true, color: '888888', size: cfg.bodySize, font: cfg.font })]
       }));
     }
@@ -2866,48 +3054,55 @@ function genBab2(data, ctx) {
           { label: 'KOMPETENSI KEAHLIAN', value: (ctx.jurusan || 'TEKNIK KOMPUTER DAN JARINGAN').toUpperCase() }
         ];
 
+    const coverTblWidth = Math.round(contentWidthDxa * 0.86);
+    const cW1 = Math.round(coverTblWidth * 0.42);
+    const cW2 = Math.round(coverTblWidth * 0.05);
+    const cW3 = coverTblWidth - cW1 - cW2;
+
     const studentRows = [
       new TableRow({
         children: [
           new TableCell({
-            width: { size: 100, type: WidthType.PERCENTAGE },
+            width: { size: coverTblWidth, type: WidthType.DXA },
             columnSpan: 3,
             children: [
               new Paragraph({
-                spacing: { before: 0, after: 200 },  // 10pt
-                children: [new TextRun({ text: 'Disusun oleh :', bold: true, font: cfg.font, size: cfg.bodySize })]
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 180 },
+                children: [new TextRun({ text: 'Disusun oleh :', bold: true, font: cfg.font, size: cfg.bodySize, color: '000000' })]
               })
             ]
           })
         ]
       }),
       ...coverStudentData.map(row => new TableRow({
+        cantSplit: true,
         children: [
           new TableCell({
-            width: { size: 40, type: WidthType.PERCENTAGE },
+            width: { size: cW1, type: WidthType.DXA },
             children: [
               new Paragraph({
-                spacing: { before: 0, after: 160 },  // 8pt per baris
-                children: [new TextRun({ text: row.label, bold: true, font: cfg.font, size: cfg.bodySize })]
+                spacing: { before: 40, after: 70, line: 280, lineRule: 'auto' },
+                children: [new TextRun({ text: row.label, bold: true, font: cfg.font, size: cfg.bodySize, color: '000000' })]
               })
             ]
           }),
           new TableCell({
-            width: { size: 4, type: WidthType.PERCENTAGE },
+            width: { size: cW2, type: WidthType.DXA },
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 160 },
-                children: [new TextRun({ text: ':', bold: true, font: cfg.font, size: cfg.bodySize })]
+                spacing: { before: 40, after: 70, line: 280, lineRule: 'auto' },
+                children: [new TextRun({ text: ':', bold: true, font: cfg.font, size: cfg.bodySize, color: '000000' })]
               })
             ]
           }),
           new TableCell({
-            width: { size: 56, type: WidthType.PERCENTAGE },
+            width: { size: cW3, type: WidthType.DXA },
             children: [
               new Paragraph({
-                spacing: { before: 0, after: 160 },
-                children: [new TextRun({ text: row.value, font: cfg.font, size: cfg.bodySize })]
+                spacing: { before: 40, after: 70, line: 280, lineRule: 'auto' },
+                children: [new TextRun({ text: row.value, font: cfg.font, size: cfg.bodySize, color: '000000' })]
               })
             ]
           })
@@ -2916,7 +3111,8 @@ function genBab2(data, ctx) {
     ];
 
     const studentCoverTable = new Table({
-      width: { size: 72, type: WidthType.PERCENTAGE },
+      width: { size: coverTblWidth, type: WidthType.DXA },
+      columnWidths: [cW1, cW2, cW3],
       alignment: AlignmentType.CENTER,
       borders: {
         top: { style: BorderStyle.NONE },
@@ -2930,26 +3126,26 @@ function genBab2(data, ctx) {
     });
     coverChildren.push(studentCoverTable);
 
-    // Footer Block — spasi compact dari tabel siswa ke footer
+    // Footer Block — menempel seimbang di bagian bawah A4 tanpa meluap ke halaman 2
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 240, after: 100 },  // ~8mm atas
-      children: [new TextRun({ text: report.cover.institution.department, bold: true, size: cfg.bodySize, font: cfg.font })]
+      spacing: { before: footerGap, after: 70, line: 280, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.institution.department || '').toUpperCase(), bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
     }));
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 120 },  // 6pt
-      children: [new TextRun({ text: report.cover.institution.school, bold: true, size: cfg.titleSize, font: cfg.font })]
+      spacing: { before: 0, after: 60, line: 280, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.institution.school || '').toUpperCase(), bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })]
     }));
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 120 },
-      children: [new TextRun({ text: report.cover.institution.city, bold: true, size: cfg.bodySize, font: cfg.font })]
+      spacing: { before: 0, after: 140, line: 280, lineRule: 'auto' },
+      children: [new TextRun({ text: (report.cover.institution.city || '').toUpperCase(), bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
     }));
     coverChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 240, after: 0 },  // 12pt sebelum tahun
-      children: [new TextRun({ text: `${report.cover.institution.year}`, bold: true, size: cfg.bodySize, font: cfg.font })]
+      spacing: { before: 0, after: 0, line: 280, lineRule: 'auto' },
+      children: [new TextRun({ text: `${report.cover.institution.year}`, bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
     }));
 
     // -------------------------------------------------------------
@@ -2958,16 +3154,24 @@ function genBab2(data, ctx) {
     // -------------------------------------------------------------
     const frontChildren = [];
 
-    // LEMBAR PENGESAHAN
+    // LEMBAR PENGESAHAN (selaras dengan HTML preview)
+    const pData = report.pengesahan || {};
+    if (pData.year) {
+      frontChildren.push(new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 0, after: 60 },
+        children: [new TextRun({ text: pData.year, bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
+      }));
+    }
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 40 },
-      children: [new TextRun({ text: 'LEMBAR PENGESAHAN', bold: true, size: cfg.titleSize, font: cfg.font })]
+      spacing: { before: 0, after: 60 },
+      children: [new TextRun({ text: pData.title || 'LEMBAR PENGESAHAN', bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })]
     }));
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 240 },
-      children: [new TextRun({ text: 'LAPORAN PRAKTIK KERJA LAPANGAN', bold: true, size: cfg.bodySize, font: cfg.font })]
+      spacing: { before: 0, after: 280 },
+      children: [new TextRun({ text: pData.subtitle || 'LAPORAN PRAKTIK KERJA LAPANGAN', bold: true, size: cfg.bodySize, font: cfg.font, color: '000000' })]
     }));
 
     // Student Info Table on Pengesahan (Clean 3-column table, matches Preview)
@@ -2983,8 +3187,12 @@ function genBab2(data, ctx) {
           { label: 'Judul Laporan', value: ctx.namaPerusahaan ? `Laporan Praktik Kerja Lapangan di ${ctx.namaPerusahaan}` : 'Laporan Praktik Kerja Lapangan' }
         ];
 
+    // Student Info Table on Pengesahan (explicit DXA full width — never shrinks in Word/WPS)
+    const pCol1 = Math.round(contentWidthDxa * 0.34);
+    const pCol2 = Math.round(contentWidthDxa * 0.04);
+    const pCol3 = contentWidthDxa - pCol1 - pCol2;
     const pengesahanStudentTable = new Table({
-      width: { size: 100, type: WidthType.PERCENTAGE },
+      width: { size: contentWidthDxa, type: WidthType.DXA },
       borders: {
         top: { style: BorderStyle.NONE },
         bottom: { style: BorderStyle.NONE },
@@ -2994,18 +3202,25 @@ function genBab2(data, ctx) {
         insideVertical: { style: BorderStyle.NONE }
       },
       rows: pengesahanData.map(item => new TableRow({
+        cantSplit: true,
         children: [
           new TableCell({
-            width: { size: 30, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({ spacing: { before: 20, after: 20 }, children: [textBody(item.label, { font: cfg.font, size: cfg.bodySize })] })]
+            width: { size: pCol1, type: WidthType.DXA },
+            margins: { top: 60, bottom: 60, left: 0, right: 60 },
+            children: [new Paragraph({ spacing: { before: 0, after: 0, line: 300, lineRule: 'auto' }, children: [textBody(item.label, { font: cfg.font, size: cfg.bodySize })] })]
           }),
           new TableCell({
-            width: { size: 4, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 20, after: 20 }, children: [textBody(':', { bold: true })] })]
+            width: { size: pCol2, type: WidthType.DXA },
+            margins: { top: 60, bottom: 60, left: 0, right: 0 },
+            children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0, line: 300, lineRule: 'auto' }, children: [textBody(':', { bold: true })] })]
           }),
           new TableCell({
-            width: { size: 66, type: WidthType.PERCENTAGE },
-            children: [new Paragraph({ spacing: { before: 20, after: 20 }, children: [textBody(item.value || '-', { font: cfg.font, size: cfg.bodySize })] })]
+            width: { size: pCol3, type: WidthType.DXA },
+            margins: { top: 60, bottom: 60, left: 60, right: 0 },
+            borders: {
+              bottom: { style: BorderStyle.DOTTED, size: 4, color: '94A3B8' }
+            },
+            children: [new Paragraph({ spacing: { before: 0, after: 0, line: 300, lineRule: 'auto' }, children: [textBody(item.value || '-', { font: cfg.font, size: cfg.bodySize })] })]
           })
         ]
       }))
@@ -3017,22 +3232,23 @@ function genBab2(data, ctx) {
       : 'Laporan Praktik Kerja Lapangan ini telah diperiksa, disetujui, dan disahkan oleh Tim Pembimbing serta Pihak Sekolah pada:';
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.JUSTIFIED,
-      spacing: { before: 140, after: 60 },
+      spacing: { before: 320, after: 120, line: 340, lineRule: 'auto' },
       children: [textBody(pengesahanStmt)]
     }));
 
     if (report.pengesahan && report.pengesahan.dateStatement) {
       report.pengesahan.dateStatement.split('\n').filter(Boolean).forEach(line => {
         frontChildren.push(new Paragraph({
-          spacing: { before: 10, after: 10 },
+          spacing: { before: 20, after: 40, line: 320, lineRule: 'auto' },
           children: [textBody(line, { font: cfg.font, size: cfg.bodySize })]
         }));
       });
     }
 
-    // Signatures 2 columns Table
+    // Signatures 2 columns Table (explicit DXA full width & aligned role titles)
+    const sigHalf = Math.floor(contentWidthDxa / 2);
     const signatureTable = new Table({
-      width: { size: 100, type: WidthType.PERCENTAGE },
+      width: { size: contentWidthDxa, type: WidthType.DXA },
       borders: {
         top: { style: BorderStyle.NONE },
         bottom: { style: BorderStyle.NONE },
@@ -3043,12 +3259,16 @@ function genBab2(data, ctx) {
       },
       rows: [
         new TableRow({
+          cantSplit: true,
           children: [
             new TableCell({
-              width: { size: 50, type: WidthType.PERCENTAGE },
+              width: { size: sigHalf, type: WidthType.DXA },
+              margins: { top: 280, bottom: 120, left: 0, right: 160 },
               children: [
-                new Paragraph({ spacing: { before: 0, after: 400 }, children: [textBody('Ketua Konsentrasi Keahlian,', { bold: true })] }),
+                new Paragraph({ spacing: { before: 0, after: 20, line: 280, lineRule: 'auto' }, children: [textBody(' ')] }),
+                new Paragraph({ spacing: { before: 0, after: 960, line: 280, lineRule: 'auto' }, children: [textBody('Ketua Konsentrasi Keahlian,', { bold: true })] }),
                 new Paragraph({
+                  spacing: { before: 0, after: 40 },
                   children: [
                     textBody(ctx.ketuaJurusan || '( .................................................. )', { bold: true, underline: {} })
                   ]
@@ -3057,11 +3277,13 @@ function genBab2(data, ctx) {
               ]
             }),
             new TableCell({
-              width: { size: 50, type: WidthType.PERCENTAGE },
+              width: { size: contentWidthDxa - sigHalf, type: WidthType.DXA },
+              margins: { top: 280, bottom: 120, left: 160, right: 0 },
               children: [
-                new Paragraph({ spacing: { before: 0, after: 0 }, children: [textBody(`${ctx.kota || ''}, ${ctx.tanggalSelesai || ''}`)] }),
-                new Paragraph({ spacing: { before: 0, after: 400 }, children: [textBody('Pembimbing PKL,', { bold: true })] }),
+                new Paragraph({ spacing: { before: 0, after: 20, line: 280, lineRule: 'auto' }, children: [textBody(`${ctx.kota || ''}, ${ctx.tanggalSelesai || ''}`)] }),
+                new Paragraph({ spacing: { before: 0, after: 960, line: 280, lineRule: 'auto' }, children: [textBody('Pembimbing PKL,', { bold: true })] }),
                 new Paragraph({
+                  spacing: { before: 0, after: 40 },
                   children: [
                     textBody(ctx.namaPembimbing || ctx.guruPembimbing || '( .................................................. )', { bold: true, underline: {} })
                   ]
@@ -3075,15 +3297,15 @@ function genBab2(data, ctx) {
     });
     frontChildren.push(signatureTable);
 
-    // Approval Center (Kepala Sekolah) — tanpa break:2, pakai spacing
+    // Approval Center (Kepala Sekolah) — ruang tanda tangan lega & seimbang
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 160, after: 20 },
+      spacing: { before: 420, after: 40, line: 280, lineRule: 'auto' },
       children: [textBody('Mengesahkan,')]
     }));
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 0, after: 400 },  // ~1.4cm ruang tanda tangan
+      spacing: { before: 0, after: 980, line: 280, lineRule: 'auto' },
       children: [textBody(`Kepala ${ctx.sekolah}`, { bold: true })]
     }));
     frontChildren.push(new Paragraph({
@@ -3184,12 +3406,12 @@ function genBab2(data, ctx) {
       }));
     });
 
-    // DAFTAR GAMBAR (Page break before, with dot leaders)
+    // DAFTAR GAMBAR (Page break before, with dot leaders — judul selaras dengan HTML preview)
     frontChildren.push(new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { before: 0, after: 180 },
       pageBreakBefore: true,
-      children: [new TextRun({ text: 'DAFTAR GAMBAR', bold: true, size: cfg.titleSize, font: cfg.font })]
+      children: [new TextRun({ text: report.daftargambar.title || 'DAFTAR GAMBAR DAN TABEL', bold: true, size: cfg.titleSize, font: cfg.font, color: '000000' })]
     }));
 
     frontChildren.push(new Paragraph({
@@ -3287,13 +3509,51 @@ function genBab2(data, ctx) {
             const trimmed = p.trim();
             if (trimmed) bodyChildren.push(paraBody(trimmed));
           });
+          // Bagan Struktur Organisasi sederhana otomatis di BAB II C. (selaras dengan HTML preview)
+          if (chapter.heading === 'BAB II' && s.label === 'C.') {
+            const boxBorder = { style: BorderStyle.SINGLE, size: 8, color: '000000' };
+            const makeOrgBox = (titleText, subText, fillHex) => new Table({
+              width: { size: Math.round(contentWidthDxa * 0.56), type: WidthType.DXA },
+              alignment: AlignmentType.CENTER,
+              borders: {
+                top: boxBorder, bottom: boxBorder, left: boxBorder, right: boxBorder,
+                insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE }
+              },
+              rows: [new TableRow({
+                cantSplit: true,
+                children: [new TableCell({
+                  width: { size: Math.round(contentWidthDxa * 0.56), type: WidthType.DXA },
+                  shading: fillHex ? { fill: fillHex } : undefined,
+                  margins: { top: 90, bottom: 90, left: 160, right: 160 },
+                  children: [
+                    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 20 }, children: [textBody(titleText, { bold: true, size: 21 })] }),
+                    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: [textBody(subText, { size: 19 })] })
+                  ]
+                })]
+              })]
+            });
+            const makeConnector = () => new Paragraph({
+              alignment: AlignmentType.CENTER,
+              spacing: { before: 0, after: 0, line: 220, lineRule: 'auto' },
+              children: [textBody('│', { bold: true, size: 22 })]
+            });
+            bodyChildren.push(new Paragraph({ spacing: { before: 120, after: 0 }, children: [] }));
+            bodyChildren.push(makeOrgBox('Pimpinan / Manajemen', ctx.namaPerusahaan || '-', 'F1F5F9'));
+            bodyChildren.push(makeConnector());
+            bodyChildren.push(makeOrgBox('Pembimbing Lapangan / DU/DI', ctx.namaPembimbing || '-', null));
+            bodyChildren.push(makeConnector());
+            bodyChildren.push(makeOrgBox('Peserta PKL', ctx.namaSiswa || 'Siswa PKL', null));
+            bodyChildren.push(new Paragraph({ spacing: { before: 0, after: 140 }, children: [] }));
+          }
         } else if (s.type === 'list') {
           (s.content || []).forEach((item, idx) => {
+            const hasNum = /^\d+[\.\)]\s*/.test(String(item).trim());
+            const displayText = hasNum ? item : `${idx + 1}. ${item}`;
             bodyChildren.push(new Paragraph({
               alignment: AlignmentType.JUSTIFIED,
               spacing: { line: cfg.lineSpacing, lineRule: 'auto', after: 60 },
               indent: { left: 540, hanging: 360 },
-              children: [textBody(`${idx + 1}. ${item}`)]
+              children: runsWithItalics(displayText)
             }));
           });
         } else if (s.type === 'list_bullet') {
@@ -3302,7 +3562,7 @@ function genBab2(data, ctx) {
               alignment: AlignmentType.JUSTIFIED,
               spacing: { line: cfg.lineSpacing, lineRule: 'auto', after: 60 },
               indent: { left: 540, hanging: 360 },
-              children: [textBody(`•  ${item}`)]
+              children: runsWithItalics(`•  ${item}`)
             }));
           });
         } else if (s.type === 'tatatertib') {
@@ -3329,10 +3589,12 @@ function genBab2(data, ctx) {
                 spacing: { before: 180, after: 60 },
                 children: [new TextRun({ text: `3.1.${act.no} ${act.nama}`, bold: true, size: cfg.bodySize, font: cfg.font })]
               }));
+              const hasAlat = act.alat && String(act.alat).trim() && String(act.alat).trim() !== '-';
+              const alatLabel = ['AKL', 'MPLB', 'UMUM'].includes(ctx.deptCategory) ? 'Perangkat / Dokumen' : 'Alat/Bahan';
               bodyChildren.push(new Paragraph({
                 spacing: { after: 80 },
                 children: [
-                  textBody(`Tanggal: ${act.tanggal} | Alat/Bahan: ${act.alat}`, { italics: true, color: '444444' })
+                  textBody(hasAlat ? `Tanggal: ${act.tanggal} | ${alatLabel}: ${act.alat}` : `Tanggal: ${act.tanggal}`, { italics: true, color: '444444' })
                 ]
               }));
               bodyChildren.push(paraBody(act.deskripsi));
@@ -3391,31 +3653,18 @@ function genBab2(data, ctx) {
                 });
               }
 
-              // Embed Photos directly into DOCX
-              (act.photos || []).forEach(photo => {
-                const imgBytes = base64ToUint8Array(photo.data);
-                if (imgBytes) {
-                  bodyChildren.push(new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { before: 180, after: 60 },
-                    keepWithNext: true,
-                    children: [
-                      new ImageRun({
-                        data: imgBytes,
-                        transformation: { width: 400, height: 250 }
-                      })
-                    ]
-                  }));
-                  bodyChildren.push(new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    spacing: { before: 0, after: 200 },
-                    children: [
-                      new TextRun({ text: `${photo.imgNumber} `, bold: true, italics: true, size: cfg.captionSize, font: cfg.font }),
-                      new TextRun({ text: photo.caption, italics: true, size: cfg.captionSize, font: cfg.font })
-                    ]
-                  }));
-                }
-              });
+              // Foto dokumentasi dipusatkan di Lampiran B agar tidak ganda di BAB III
+              if ((act.photos || []).length > 0) {
+                bodyChildren.push(new Paragraph({
+                  alignment: AlignmentType.LEFT,
+                  spacing: { before: 60, after: 100 },
+                  children: [
+                    textBody('(Dokumentasi foto kegiatan ini terlampir pada bagian ', { italics: true, size: 21, color: '334155' }),
+                    textBody('Lampiran B — Foto Kegiatan', { bold: true, italics: true, size: 21, color: '334155' }),
+                    textBody('.)', { italics: true, size: 21, color: '334155' })
+                  ]
+                }));
+              }
             });
           }
         } else if (s.type === 'sub_numbered') {
@@ -3431,45 +3680,104 @@ function genBab2(data, ctx) {
               ]
             }));
           });
+        } else if (s.type === 'table_alat') {
+          if (s.intro) bodyChildren.push(paraBody(s.intro));
+          if ((s.table || []).length > 0) {
+            const docxTblCaption = s.isOfficeMajor ? 'Tabel 3.1. Perangkat, Aplikasi, dan Dokumen Pendukung' : 'Tabel 3.1. Peralatan dan Bahan yang Digunakan';
+            const docxColLabel = s.isOfficeMajor ? 'PERANGKAT / DOKUMEN' : 'NAMA ALAT / BAHAN';
+            bodyChildren.push(new Paragraph({
+              alignment: AlignmentType.CENTER,
+              keepWithNext: true,
+              spacing: { before: 140, after: 80 },
+              children: [textBody(docxTblCaption, { bold: true, size: 22 })]
+            }));
+            const cellPadAlat = { top: 70, bottom: 70, left: 100, right: 100 };
+            const wAlat1 = Math.round(contentWidthDxa * 0.08);
+            const wAlat2 = Math.round(contentWidthDxa * 0.36);
+            const wAlat3 = contentWidthDxa - wAlat1 - wAlat2;
+            bodyChildren.push(new Table({
+              width: { size: contentWidthDxa, type: WidthType.DXA },
+              borders: {
+                top: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+                bottom: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+                left: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+                right: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+                insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+                insideVertical: { style: BorderStyle.SINGLE, size: 4, color: '000000' }
+              },
+              rows: [
+                new TableRow({
+                  tableHeader: true,
+                  children: [
+                    new TableCell({ width: { size: wAlat1, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPadAlat, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('NO.', { bold: true, size: 21 })] })] }),
+                    new TableCell({ width: { size: wAlat2, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPadAlat, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(docxColLabel, { bold: true, size: 21 })] })] }),
+                    new TableCell({ width: { size: wAlat3, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPadAlat, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('KETERANGAN / PENGGUNAAN', { bold: true, size: 21 })] })] })
+                  ]
+                }),
+                ...s.table.map(r => new TableRow({
+                  cantSplit: true,
+                  children: [
+                    new TableCell({ width: { size: wAlat1, type: WidthType.DXA }, margins: cellPadAlat, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.no, { size: 21 })] })] }),
+                    new TableCell({ width: { size: wAlat2, type: WidthType.DXA }, margins: cellPadAlat, children: [new Paragraph({ children: runsWithItalics(r.nama, { size: 21 }) })] }),
+                    new TableCell({ width: { size: wAlat3, type: WidthType.DXA }, margins: cellPadAlat, children: [new Paragraph({ alignment: AlignmentType.JUSTIFIED, children: runsWithItalics(r.kegunaan, { size: 21 }) })] })
+                  ]
+                }))
+              ]
+            }));
+          }
         } else if (s.type === 'table_kompetensi') {
           if (s.intro) bodyChildren.push(paraBody(s.intro));
           bodyChildren.push(new Paragraph({
             alignment: AlignmentType.CENTER,
-            spacing: { before: 120, after: 80 },
-            children: [textBody('Tabel 4.1. Keterkaitan Kegiatan PKL Dengan Kompetensi Keahlian', { bold: true })]
+            keepWithNext: true,
+            spacing: { before: 140, after: 80 },
+            children: [textBody('Tabel 4.1. Keterkaitan Kegiatan PKL Dengan Kompetensi Keahlian', { bold: true, size: 22 })]
           }));
 
-          // DXA widths for A4 (9070 dxa usable). Columns: 725, 5680, 1360, 1305
+          // Dynamic DXA widths matching active page margins (default 9070 dxa usable)
+          const w41No = Math.round(contentWidthDxa * 0.08);
+          const w41El = Math.round(contentWidthDxa * 0.62);
+          const w41Ya = Math.round(contentWidthDxa * 0.15);
+          const w41Tidak = contentWidthDxa - w41No - w41El - w41Ya;
           const cellPad = { top: 80, bottom: 80, left: 100, right: 100 };
           const tbl41Rows = [
             new TableRow({
               tableHeader: true,
+              cantSplit: true,
               children: [
-                new TableCell({ width: { size: 725, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('NO.', { bold: true })] })] }),
-                new TableCell({ width: { size: 5680, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad, children: [new Paragraph({ children: [textBody('ELEMEN KOMPETENSI', { bold: true })] })] }),
-                new TableCell({ width: { size: 1360, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('YA', { bold: true })] })] }),
-                new TableCell({ width: { size: 1305, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('TIDAK', { bold: true })] })] })
+                new TableCell({ rowSpan: 2, width: { size: w41No, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('NO.', { bold: true, size: 21 })] })] }),
+                new TableCell({ rowSpan: 2, width: { size: w41El, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('ELEMEN', { bold: true, size: 21 })] })] }),
+                new TableCell({ columnSpan: 2, width: { size: w41Ya + w41Tidak, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('KETERLAKSANAAN DI DU/DI', { bold: true, size: 21 })] })] })
+              ]
+            }),
+            new TableRow({
+              tableHeader: true,
+              cantSplit: true,
+              children: [
+                new TableCell({ width: { size: w41Ya, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('YA', { bold: true, size: 21 })] })] }),
+                new TableCell({ width: { size: w41Tidak, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('TIDAK', { bold: true, size: 21 })] })] })
               ]
             }),
             ...(s.table || []).map(r => new TableRow({
+              cantSplit: true,
               children: [
-                new TableCell({ width: { size: 725, type: WidthType.DXA }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.no)] })] }),
-                new TableCell({ width: { size: 5680, type: WidthType.DXA }, margins: cellPad, children: [new Paragraph({ children: [textBody(r.elemen)] })] }),
-                new TableCell({ width: { size: 1360, type: WidthType.DXA }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.ya, { bold: true })] })] }),
-                new TableCell({ width: { size: 1305, type: WidthType.DXA }, margins: cellPad, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.tidak)] })] })
+                new TableCell({ width: { size: w41No, type: WidthType.DXA }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.no, { size: 21 })] })] }),
+                new TableCell({ width: { size: w41El, type: WidthType.DXA }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ children: runsWithItalics(r.elemen, { size: 21 }) })] }),
+                new TableCell({ width: { size: w41Ya, type: WidthType.DXA }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.ya ? '✓' : '', { bold: true, size: 21 })] })] }),
+                new TableCell({ width: { size: w41Tidak, type: WidthType.DXA }, margins: cellPad, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.tidak || '', { size: 21 })] })] })
               ]
             }))
           ];
 
           bodyChildren.push(new Table({
-            width: { size: 9070, type: WidthType.DXA },
+            width: { size: contentWidthDxa, type: WidthType.DXA },
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 4 },
-              bottom: { style: BorderStyle.SINGLE, size: 4 },
-              left: { style: BorderStyle.SINGLE, size: 4 },
-              right: { style: BorderStyle.SINGLE, size: 4 },
-              insideHorizontal: { style: BorderStyle.SINGLE, size: 4 },
-              insideVertical: { style: BorderStyle.SINGLE, size: 4 }
+              top: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              bottom: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              left: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              right: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+              insideVertical: { style: BorderStyle.SINGLE, size: 4, color: '000000' }
             },
             rows: tbl41Rows
           }));
@@ -3477,38 +3785,44 @@ function genBab2(data, ctx) {
           if (s.intro) bodyChildren.push(paraBody(s.intro));
           bodyChildren.push(new Paragraph({
             alignment: AlignmentType.CENTER,
+            keepWithNext: true,
             spacing: { before: 140, after: 80 },
-            children: [textBody('Tabel 4.2. Sinkronisasi Kebutuhan Industri Terhadap Lulusan / Alumni', { bold: true })]
+            children: [textBody('Tabel 4.2. Sinkronisasi Kebutuhan Industri Terhadap Lulusan / Alumni', { bold: true, size: 22 })]
           }));
 
+          const w42No = Math.round(contentWidthDxa * 0.08);
+          const w42Q = Math.round(contentWidthDxa * 0.42);
+          const w42A = contentWidthDxa - w42No - w42Q;
           const cellPad42 = { top: 80, bottom: 80, left: 100, right: 100 };
           const tbl42Rows = [
             new TableRow({
               tableHeader: true,
+              cantSplit: true,
               children: [
-                new TableCell({ width: { size: 725, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad42, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('NO.', { bold: true })] })] }),
-                new TableCell({ width: { size: 3810, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad42, children: [new Paragraph({ children: [textBody('PERTANYAAN', { bold: true })] })] }),
-                new TableCell({ width: { size: 4535, type: WidthType.DXA }, shading: { fill: 'E2E8F0' }, margins: cellPad42, children: [new Paragraph({ children: [textBody('JAWABAN DAN HASIL OBSERVASI', { bold: true })] })] })
+                new TableCell({ width: { size: w42No, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad42, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('NO.', { bold: true, size: 21 })] })] }),
+                new TableCell({ width: { size: w42Q, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad42, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('PERTANYAAN', { bold: true, size: 21 })] })] }),
+                new TableCell({ width: { size: w42A, type: WidthType.DXA }, shading: { fill: 'F1F5F9' }, margins: cellPad42, verticalAlign: 'center', children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody('JAWABAN', { bold: true, size: 21 })] })] })
               ]
             }),
             ...(s.table || []).map(r => new TableRow({
+              cantSplit: true,
               children: [
-                new TableCell({ width: { size: 725, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.no)] })] }),
-                new TableCell({ width: { size: 3810, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ children: [textBody(r.pertanyaan)] })] }),
-                new TableCell({ width: { size: 4535, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ children: [textBody(r.jawaban)] })] })
+                new TableCell({ width: { size: w42No, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [textBody(r.no, { size: 21 })] })] }),
+                new TableCell({ width: { size: w42Q, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ children: runsWithItalics(r.pertanyaan, { size: 21 }) })] }),
+                new TableCell({ width: { size: w42A, type: WidthType.DXA }, margins: cellPad42, children: [new Paragraph({ alignment: AlignmentType.JUSTIFIED, children: runsWithItalics(r.jawaban, { size: 21 }) })] })
               ]
             }))
           ];
 
           bodyChildren.push(new Table({
-            width: { size: 9070, type: WidthType.DXA },
+            width: { size: contentWidthDxa, type: WidthType.DXA },
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 4 },
-              bottom: { style: BorderStyle.SINGLE, size: 4 },
-              left: { style: BorderStyle.SINGLE, size: 4 },
-              right: { style: BorderStyle.SINGLE, size: 4 },
-              insideHorizontal: { style: BorderStyle.SINGLE, size: 4 },
-              insideVertical: { style: BorderStyle.SINGLE, size: 4 }
+              top: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              bottom: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              left: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              right: { style: BorderStyle.SINGLE, size: 8, color: '000000' },
+              insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
+              insideVertical: { style: BorderStyle.SINGLE, size: 4, color: '000000' }
             },
             rows: tbl42Rows
           }));
@@ -3559,75 +3873,190 @@ function genBab2(data, ctx) {
         children: [new TextRun({ text: 'LAMPIRAN-LAMPIRAN', bold: true, size: cfg.titleSize, font: cfg.font })]
       }));
 
+      // Helper: baca dimensi asli gambar (PNG / JPEG / GIF / WEBP) dari Uint8Array agar rasio foto tidak gepeng di DOCX
+      function getImageDimensionsFromBytes(bytes) {
+        if (!bytes || bytes.length < 24) return null;
+        try {
+          // PNG: signature 89 50 4E 47, IHDR width/height at offset 16..23
+          if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+            const w = ((bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19]) >>> 0;
+            const h = ((bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23]) >>> 0;
+            if (w > 0 && h > 0) return { width: w, height: h };
+          }
+          // GIF: signature "GIF8"
+          if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) {
+            const w = bytes[6] | (bytes[7] << 8);
+            const h = bytes[8] | (bytes[9] << 8);
+            if (w > 0 && h > 0) return { width: w, height: h };
+          }
+          // JPEG: scan SOF0..SOF3 / SOF5..SOF7 / SOF9..SOF11 / SOF13..SOF15 markers
+          if (bytes[0] === 0xFF && bytes[1] === 0xD8) {
+            let i = 2;
+            while (i + 9 < bytes.length) {
+              if (bytes[i] !== 0xFF) { i++; continue; }
+              const marker = bytes[i + 1];
+              if (marker === 0xD8 || marker === 0xD9 || (marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) {
+                i += 2;
+                continue;
+              }
+              const segLen = (bytes[i + 2] << 8) | bytes[i + 3];
+              if (segLen < 2) break;
+              if ((marker >= 0xC0 && marker <= 0xC3) || (marker >= 0xC5 && marker <= 0xC7) || (marker >= 0xC9 && marker <= 0xCB) || (marker >= 0xCD && marker <= 0xCF)) {
+                const h = (bytes[i + 5] << 8) | bytes[i + 6];
+                const w = (bytes[i + 7] << 8) | bytes[i + 8];
+                if (w > 0 && h > 0) return { width: w, height: h };
+              }
+              i += 2 + segLen;
+            }
+          }
+          // WEBP: RIFF....WEBP
+          if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+              bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) {
+            const chunk = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+            if (chunk === 'VP8X' && bytes.length >= 30) {
+              const w = 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16));
+              const h = 1 + (bytes[27] | (bytes[28] << 8) | bytes[29] << 16);
+              if (w > 0 && h > 0) return { width: w, height: h };
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      // Hitung ukuran proporsional (contain) tanpa distorsi untuk portrait 9:16, square 1:1, atau landscape 16:9
+      function fitImageBox(bytes, maxW, maxH) {
+        const dim = getImageDimensionsFromBytes(bytes);
+        if (!dim || !dim.width || !dim.height) {
+          return { width: maxW, height: Math.round(maxW * 0.65) };
+        }
+        const scale = Math.min(maxW / dim.width, maxH / dim.height);
+        return {
+          width: Math.max(40, Math.round(dim.width * scale)),
+          height: Math.max(40, Math.round(dim.height * scale))
+        };
+      }
+
+      // Helper: susun foto Lampiran B adaptif di DOCX — pisahkan pairing landscape & portrait agar setiap baris seragam & tidak gepeng
+      function appendDocxLampiranPhotos(photos) {
+        const validPhotos = (photos || []).map(p => {
+          const bytes = base64ToUint8Array(p.data);
+          if (!bytes) return null;
+          const dim = getImageDimensionsFromBytes(bytes);
+          const isPortrait = dim ? dim.height > dim.width * 1.08 : false;
+          return { p, bytes, isPortrait };
+        }).filter(Boolean);
+
+        if (!validPhotos.length) {
+          bodyChildren.push(new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 80, after: 140 },
+            children: [textBody('(Belum ada foto dokumentasi kegiatan yang diunggah.)', { italics: true, size: cfg.captionSize, color: '475569' })]
+          }));
+          return;
+        }
+
+        const renderPairRow = (pair) => {
+          const halfW = Math.floor(contentWidthDxa / 2);
+          const cardBorder = { style: BorderStyle.SINGLE, size: 4, color: '94A3B8' };
+          bodyChildren.push(new Table({
+            width: { size: contentWidthDxa, type: WidthType.DXA },
+            columnWidths: [halfW, contentWidthDxa - halfW],
+            borders: {
+              top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE },
+              left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE },
+              insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE }
+            },
+            rows: [new TableRow({
+              cantSplit: true,
+              children: pair.map(({ p, bytes, isPortrait }) => {
+                const box = isPortrait ? fitImageBox(bytes, 165, 225) : fitImageBox(bytes, 240, 160);
+                return new TableCell({
+                  width: { size: halfW, type: WidthType.DXA },
+                  verticalAlign: 'center',
+                  borders: { top: cardBorder, bottom: cardBorder, left: cardBorder, right: cardBorder },
+                  margins: { top: 100, bottom: 100, left: 100, right: 100 },
+                  children: [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
+                      spacing: { before: 0, after: 60 },
+                      children: [new ImageRun({ data: bytes, transformation: box })]
+                    }),
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
+                      spacing: { before: 0, after: 0 },
+                      children: [
+                        new TextRun({ text: `Foto Lampiran ${p.num}. `, bold: true, italics: true, size: 18, font: cfg.font, color: '000000' }),
+                        new TextRun({ text: p.caption, italics: true, size: 18, font: cfg.font, color: '000000' })
+                      ]
+                    })
+                  ]
+                });
+              })
+            })]
+          }));
+          bodyChildren.push(new Paragraph({ spacing: { before: 0, after: 120 }, children: [] }));
+        };
+
+        const renderSingle = ({ p, bytes, isPortrait }) => {
+          const box = isPortrait ? fitImageBox(bytes, 230, 310) : fitImageBox(bytes, 380, 245);
+          bodyChildren.push(new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 100, after: 50 },
+            keepWithNext: true,
+            children: [new ImageRun({ data: bytes, transformation: box })]
+          }));
+          bodyChildren.push(new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 0, after: 180 },
+            children: [
+              new TextRun({ text: `Foto Lampiran ${p.num}. `, bold: true, italics: true, size: cfg.captionSize, font: cfg.font, color: '000000' }),
+              new TextRun({ text: p.caption, italics: true, size: cfg.captionSize, font: cfg.font, color: '000000' })
+            ]
+          }));
+        };
+
+        if (validPhotos.length === 1) {
+          renderSingle(validPhotos[0]);
+          return;
+        }
+
+        // Kelompokkan landscape dengan landscape, portrait dengan portrait agar setiap baris rapi & simetris
+        const landscapes = validPhotos.filter(item => !item.isPortrait);
+        const portraits = validPhotos.filter(item => item.isPortrait);
+
+        const renderGroupList = (list) => {
+          for (let i = 0; i < list.length; i += 2) {
+            const pair = list.slice(i, i + 2);
+            if (pair.length === 2) renderPairRow(pair);
+            else renderSingle(pair[0]);
+          }
+        };
+
+        renderGroupList(landscapes);
+        renderGroupList(portraits);
+      }
+
       (report.lampiran.sections || []).forEach(sec => {
         bodyChildren.push(subHeading(sec.label, sec.title));
         if (sec.description) bodyChildren.push(paraBody(sec.description));
 
-        // Use activityGroups if available for proper grouping in DOCX
-        const groups = sec.activityGroups;
-        if (groups && groups.length > 0) {
-          groups.forEach((grp, grpIdx) => {
-            // Activity header in DOCX
-            bodyChildren.push(new Paragraph({
-              spacing: { before: 240, after: 80 },
-              children: [
-                new TextRun({ text: `${grpIdx + 1}. ${grp.actName}`, bold: true, size: cfg.captionSize + 2, font: cfg.font }),
-                grp.tanggal ? new TextRun({ text: ` — ${grp.tanggal}`, italics: true, size: cfg.captionSize, font: cfg.font }) : new TextRun({ text: '' })
-              ]
-            }));
-            grp.photos.forEach(p => {
-              const pBytes = base64ToUint8Array(p.data);
-              if (pBytes) {
-                // Image paragraph – keepWithNext keeps it tied to caption
-                bodyChildren.push(new Paragraph({
-                  alignment: AlignmentType.CENTER,
-                  spacing: { before: 120, after: 40 },
-                  keepWithNext: true,
-                  children: [
-                    new ImageRun({
-                      data: pBytes,
-                      transformation: { width: 370, height: 235 }
-                    })
-                  ]
-                }));
-                // Caption paragraph – immediately after image
-                bodyChildren.push(new Paragraph({
-                  alignment: AlignmentType.CENTER,
-                  spacing: { before: 0, after: 200 },
-                  children: [
-                    new TextRun({ text: `Foto Lampiran ${p.num}. `, bold: true, italics: true, size: cfg.captionSize, font: cfg.font }),
-                    new TextRun({ text: p.caption, italics: true, size: cfg.captionSize, font: cfg.font })
-                  ]
-                }));
-              }
-            });
-          });
-        } else {
-          // Fallback: flat list (no activityGroups)
-          (sec.photos || []).forEach(p => {
-            const pBytes = base64ToUint8Array(p.data);
-            if (pBytes) {
+        if (sec.label === 'B.') {
+          const groups = sec.activityGroups;
+          if (groups && groups.length > 0) {
+            groups.forEach((grp, grpIdx) => {
               bodyChildren.push(new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 120, after: 40 },
                 keepWithNext: true,
+                spacing: { before: 180, after: 80 },
                 children: [
-                  new ImageRun({
-                    data: pBytes,
-                    transformation: { width: 370, height: 235 }
-                  })
+                  new TextRun({ text: `${grpIdx + 1}. ${grp.actName}`, bold: true, size: cfg.captionSize + 2, font: cfg.font }),
+                  grp.tanggal ? new TextRun({ text: ` — ${grp.tanggal}`, italics: true, size: cfg.captionSize, font: cfg.font }) : new TextRun({ text: '' })
                 ]
               }));
-              bodyChildren.push(new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 200 },
-                children: [
-                  new TextRun({ text: `Foto Lampiran ${p.num}. `, bold: true, italics: true, size: cfg.captionSize, font: cfg.font }),
-                  new TextRun({ text: p.caption, italics: true, size: cfg.captionSize, font: cfg.font })
-                ]
-              }));
-            }
-          });
+              appendDocxLampiranPhotos(grp.photos);
+            });
+          } else {
+            appendDocxLampiranPhotos(sec.photos);
+          }
         }
       });
     }
@@ -3637,19 +4066,21 @@ function genBab2(data, ctx) {
     // -------------------------------------------------------------
     const doc = new Document({
       sections: [
-        // 1. Cover: No header, no footer, no page number
+        // 1. Cover: A4, No header, no footer, no page number
         {
           properties: {
             page: {
+              size: { width: A4_WIDTH_DXA, height: A4_HEIGHT_DXA },
               margin: cfg.margins
             }
           },
           children: coverChildren
         },
-        // 2. Front Matter: Roman lower (ii, iii...), bottom center
+        // 2. Front Matter: A4, Roman lower (ii, iii...), bottom center
         {
           properties: {
             page: {
+              size: { width: A4_WIDTH_DXA, height: A4_HEIGHT_DXA },
               margin: cfg.margins,
               pageNumbers: {
                 start: 2,
@@ -3675,10 +4106,11 @@ function genBab2(data, ctx) {
           },
           children: frontChildren
         },
-        // 3. Body Matter: Decimal (1, 2, 3...), bottom center
+        // 3. Body Matter: A4, Decimal (1, 2, 3...), bottom center
         {
           properties: {
             page: {
+              size: { width: A4_WIDTH_DXA, height: A4_HEIGHT_DXA },
               margin: cfg.margins,
               pageNumbers: {
                 start: 1,
@@ -3712,9 +4144,49 @@ function genBab2(data, ctx) {
               font: cfg.font,
               size: cfg.bodySize,
               color: '000000'
+            },
+            paragraph: {
+              spacing: {
+                before: 0,
+                after: 0,
+                line: 240,
+                lineRule: 'auto'
+              }
             }
           }
-        }
+        },
+        paragraphStyles: [
+          {
+            id: 'Heading1',
+            name: 'Heading 1',
+            basedOn: 'Normal',
+            next: 'Normal',
+            quickFormat: true,
+            run: {
+              font: cfg.font,
+              size: cfg.titleSize,
+              bold: true,
+              color: '000000'
+            },
+            paragraph: {
+              alignment: AlignmentType.CENTER,
+              spacing: { before: 0, after: 120 }
+            }
+          },
+          {
+            id: 'Heading2',
+            name: 'Heading 2',
+            basedOn: 'Normal',
+            next: 'Normal',
+            quickFormat: true,
+            run: {
+              font: cfg.font,
+              size: cfg.bodySize,
+              bold: true,
+              color: '000000'
+            }
+          }
+        ]
       }
     });
 

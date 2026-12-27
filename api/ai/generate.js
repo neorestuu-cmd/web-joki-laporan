@@ -2,6 +2,12 @@
 // SECURITY: API keys MUST be set via Vercel Environment Variables
 // Never hardcode secrets in source code.
 
+const {
+  GeminiError,
+  executeWithFailover,
+  getPoolStatus
+} = require('./gemini-key-manager.js');
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
 // ==================== MULTI API KEY ROTATION ====================
@@ -86,30 +92,36 @@ async function callGeminiWithModel(model, promptText, key, jsonMode = true) {
       signal: controller.signal
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const errMsg = data.error?.message || `HTTP ${res.status}`;
-      throw new Error(`[${model}] ${errMsg}`);
+      const err = new Error(`[${model}] ${errMsg}`);
+      err.status = res.status;
+      throw err;
     }
 
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!text) {
-      throw new Error(`[${model}] Model returned empty candidates`);
+      const err = new Error(`[${model}] Model returned empty candidates`);
+      err.status = 502;
+      throw err;
     }
     return { text, model };
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      err.isTimeout = true;
+      err.status = 504;
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
   }
 }
 
 /**
- * callGemini: Rotasi otomatis multi-key + multi-model.
- * - Mulai dari key yang terakhir berhasil (_currentKeyIndex)
- * - Setiap key dicoba dengan semua model
- * - Jika key quota habis/invalid, beralih ke key berikutnya
- * - overrideKey: jika user mengirim key sendiri, coba itu DULU
+ * callGemini: Failover otomatis Key 1 -> Key 2 -> Key 3 -> Key 4 + fallback model.
  */
-async function callGemini(promptText, overrideKey = '', jsonMode = true) {
+async function callGemini(promptText, overrideKey = '', jsonMode = true, requestId = '') {
   let lastError = null;
 
   // Jika user mengirim key sendiri, coba key-nya dulu
@@ -119,52 +131,29 @@ async function callGemini(promptText, overrideKey = '', jsonMode = true) {
         return await callGeminiWithModel(model, promptText, overrideKey, jsonMode);
       } catch (err) {
         lastError = err;
-        const msg = err.message || '';
-        console.warn(`[AI Proxy] User key / Model ${model} failed: ${msg}`);
-        if (isKeyExhaustedError(msg)) break; // user key habis, lanjut ke pool
+        if (err.status === 400) throw err;
+        if (err.status === 401 || err.status === 403 || err.status === 429) break;
       }
     }
-    console.warn('[AI Proxy] User key failed, mencoba pool key server...');
   }
 
-  const activePool = await getActiveGeminiPool();
-  if (activePool.length === 0) {
-    throw lastError || new Error('Tidak ada API Key Gemini yang dikonfigurasi.');
-  }
-
-  const totalKeys = activePool.length;
-
-  for (let ki = 0; ki < totalKeys; ki++) {
-    const keyIndex = (_currentKeyIndex + ki) % totalKeys;
-    const apiKey = activePool[keyIndex];
-
-    let keyFailed = false;
+  const extraPool = await getActiveGeminiPool();
+  return executeWithFailover(async (apiKey) => {
+    let modelErr = null;
     for (const model of CANDIDATE_MODELS) {
       try {
-        const result = await callGeminiWithModel(model, promptText, apiKey, jsonMode);
-        // Berhasil — simpan key index ini sebagai sticky
-        if (_currentKeyIndex !== keyIndex) {
-          console.log(`[AI Proxy] Beralih ke API Key #${keyIndex + 1}.`);
-          _currentKeyIndex = keyIndex;
-        }
-        return result;
+        return await callGeminiWithModel(model, promptText, apiKey, jsonMode);
       } catch (err) {
-        lastError = err;
-        const msg = err.message || '';
-        console.warn(`[AI Proxy] Key #${keyIndex + 1} / Model ${model} gagal: ${msg}`);
-
-        if (isKeyExhaustedError(msg)) {
-          keyFailed = true;
-          console.warn(`[AI Proxy] Key #${keyIndex + 1} exhausted/invalid, beralih ke key berikutnya...`);
-          break;
+        modelErr = err;
+        // Error level key/request (400/401/403/429/500/503/timeout) langsung serahkan ke key manager
+        if ([400, 401, 403, 429, 500, 503, 504].includes(err.status) || err.isTimeout) {
+          throw err;
         }
+        // Mis. 404 model tidak tersedia -> coba model kandidat berikutnya
       }
     }
-
-    if (keyFailed) continue;
-  }
-
-  throw lastError || new Error('Semua API Key dan model Gemini gagal merespons.');
+    throw modelErr || lastError || new Error('Tidak ada model Gemini yang merespons.');
+  }, { extraKeys: extraPool, requestId });
 }
 
 async function getAuthenticatedUser(token) {
@@ -295,7 +284,8 @@ module.exports = async (req, res) => {
       return res.status(413).json({ success: false, error: 'Teks terlalu panjang untuk ditulis ulang.' });
     }
 
-    const result = await callGemini(prompt.trim(), clientKey, jsonMode);
+    const requestId = String(body?.requestId || req.headers['x-request-id'] || '').trim();
+    const result = await callGemini(prompt.trim(), clientKey, jsonMode, requestId);
     return res.status(200).json({
       success: true,
       text: result.text,
@@ -303,9 +293,14 @@ module.exports = async (req, res) => {
     });
 
   } catch (err) {
-    const isTimeout = err.name === 'AbortError';
-    const errMsg = isTimeout ? 'Request ke Gemini AI timeout (25s).' : (err.message || 'Terjadi kesalahan sistem AI.');
-    console.error('[AI Error]', errMsg);
-    return res.status(500).json({ success: false, error: errMsg });
+    const isTimeout = Boolean(err.isTimeout || err.name === 'AbortError' || err.status === 504);
+    const statusCode = err.status || (isTimeout ? 504 : 500);
+    const errMsg = isTimeout ? 'Request ke Gemini AI timeout.' : (err.message || 'Terjadi kesalahan sistem AI.');
+    console.error('[AI Error]', statusCode, errMsg);
+    return res.status(statusCode).json({
+      success: false,
+      code: err.code || (isTimeout ? 'TIMEOUT' : 'AI_ERROR'),
+      error: errMsg
+    });
   }
 };

@@ -1,5 +1,7 @@
 // api/ai/analyze-photo.js - Vercel Serverless Function for AI Photo Analysis (Gemini Vision)
 
+const { executeWithFailover } = require('./gemini-key-manager.js');
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_API_KEY_POOL = [
   process.env.GEMINI_API_KEY_1 || '',
@@ -44,7 +46,7 @@ function isKeyExhaustedError(errMsg) {
     || m.includes('429');
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -133,78 +135,87 @@ Balas HANYA dengan JSON valid (tanpa markdown, tanpa komentar):
 }`;
 
     const visionModels = [
-      process.env.GEMINI_MODEL || 'gemini-3.8-flash',
-      'gemini-3.8-flash',
-      'gemini-3.6-flash',
-      'gemini-3.5-flash',
+      process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      'gemini-2.5-flash',
+      'gemini-1.5-flash',
       'gemini-3.5-flash-lite'
     ].filter((m, i, a) => m && a.indexOf(m) === i);
 
-    let lastErr = null;
-    for (let ki = 0; ki < activePool.length; ki++) {
-      const keyIndex = (_currentKeyIndex + ki) % activePool.length;
-      const apiKey = activePool[keyIndex];
-
+    const requestId = String(req.body?.requestId || req.headers['x-request-id'] || '').trim();
+    const { analysis: analysisData, model } = await executeWithFailover(async (apiKey) => {
+      let modelErr = null;
       for (const model of visionModels) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 40000);
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 40000);
-          try {
-            const apiRes = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                system_instruction: { parts: [{ text: systemPrompt }] },
-                contents: [{
-                  parts: [
-                    { text: userPrompt },
-                    { inline_data: { mime_type: imgMime, data: imageBase64 } }
-                  ]
-                }],
-                generationConfig: {
-                  temperature: 0.3,
-                  topP: 0.85,
-                  maxOutputTokens: 2048,
-                  responseMimeType: 'application/json'
-                }
-              }),
-              signal: controller.signal
-            });
-            const parsed = await apiRes.json();
-            if (!apiRes.ok) {
-              throw new Error(parsed.error?.message || `HTTP ${apiRes.status}`);
-            }
-            const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            let analysisData;
-            try {
-              const cleaned = text.replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
-              analysisData = JSON.parse(cleaned);
-            } catch {
-              analysisData = {
-                deskripsiVisual: text.substring(0, 500),
-                aktivitasYangTerlihat: 'Tidak dapat diparsing',
-                objekPerangkat: [],
-                caption: `Gambar ${babAngka}.${nomorGambar} Dokumentasi kegiatan PKL.`,
-                narasi: text.substring(0, 400),
-                tingkatKejelasan: 'cukup jelas',
-                catatan: 'Respons AI tidak dapat diparsing sebagai JSON.'
-              };
-            }
-            _currentKeyIndex = keyIndex;
-            return res.status(200).json({ success: true, analysis: analysisData, model });
-          } finally {
-            clearTimeout(timer);
+          const apiRes = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemPrompt }] },
+              contents: [{
+                parts: [
+                  { text: userPrompt },
+                  { inline_data: { mime_type: imgMime, data: imageBase64 } }
+                ]
+              }],
+              generationConfig: {
+                temperature: 0.3,
+                topP: 0.85,
+                maxOutputTokens: 2048,
+                responseMimeType: 'application/json'
+              }
+            }),
+            signal: controller.signal
+          });
+          const parsed = await apiRes.json().catch(() => ({}));
+          if (!apiRes.ok) {
+            const err = new Error(parsed.error?.message || `HTTP ${apiRes.status}`);
+            err.status = apiRes.status;
+            modelErr = err;
+            if ([400, 401, 403, 429, 500, 503].includes(apiRes.status)) throw err;
+            continue;
           }
+          const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          let parsedAnalysis;
+          try {
+            const cleaned = text.replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
+            parsedAnalysis = JSON.parse(cleaned);
+          } catch {
+            parsedAnalysis = {
+              deskripsiVisual: text.substring(0, 500),
+              aktivitasYangTerlihat: 'Tidak dapat diparsing',
+              objekPerangkat: [],
+              caption: `Gambar ${babAngka}.${nomorGambar} Dokumentasi kegiatan PKL.`,
+              narasi: text.substring(0, 400),
+              tingkatKejelasan: 'cukup jelas',
+              catatan: 'Respons AI tidak dapat diparsing sebagai JSON.'
+            };
+          }
+          return { analysis: parsedAnalysis, model };
         } catch (err) {
-          lastErr = err;
-          if (isKeyExhaustedError(err.message)) break;
+          if (err.name === 'AbortError') {
+            err.isTimeout = true;
+            err.status = 504;
+          }
+          modelErr = err;
+          if ([400, 401, 403, 429, 500, 503, 504].includes(err.status) || err.isTimeout) {
+            throw err;
+          }
+        } finally {
+          clearTimeout(timer);
         }
       }
-    }
+      throw modelErr || new Error('Semua model AI Vision gagal merespons.');
+    }, { extraKeys: activePool, requestId });
 
-    return res.status(500).json({ success: false, error: 'Layanan AI Vision gagal: ' + (lastErr?.message || 'unknown') });
+    return res.status(200).json({ success: true, analysis: analysisData, model });
   } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(err.status || 500).json({
+      success: false,
+      code: err.code || 'VISION_ERROR',
+      error: err.message || 'Layanan AI Vision gagal.'
+    });
   }
-}
+};

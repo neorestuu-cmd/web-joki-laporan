@@ -4,13 +4,15 @@ const fs = require('fs');
 const path = require('path');
 
 function loadLocalEnv() {
-  const envPath = path.join(__dirname, '.env');
-  if (!fs.existsSync(envPath)) return;
-  fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
-    const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
-    if (match) {
-      process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
-    }
+  ['.env', '.env.local'].forEach(file => {
+    const envPath = path.join(__dirname, file);
+    if (!fs.existsSync(envPath)) return;
+    fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
+      const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if (match && match[2] !== '') {
+        process.env[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
+      }
+    });
   });
 }
 
@@ -43,6 +45,8 @@ const LEGACY_REDIRECTS = {
 };
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+
+const { executeWithFailover, getPoolStatus } = require('./api/ai/gemini-key-manager.js');
 
 // ==================== MULTI API KEY ROTATION ====================
 // Daftar API key Gemini. Urutan: key 1 dicoba pertama.
@@ -92,10 +96,9 @@ function isKeyExhaustedError(errMsg) {
 }
 
 const CANDIDATE_MODELS = [
-  process.env.GEMINI_MODEL || 'gemini-3.8-flash',
-  'gemini-3.8-flash',
-  'gemini-3.6-flash',
-  'gemini-3.5-flash',
+  process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+  'gemini-2.5-flash',
+  'gemini-1.5-flash',
   'gemini-3.5-flash-lite'
 ].filter((m, i, a) => m && a.indexOf(m) === i);
 const SUPABASE_URL = process.env.SUPABASE_URL || '';
@@ -218,7 +221,9 @@ async function callGeminiSingle(model, promptText, apiKey) {
         try {
           const parsed = JSON.parse(rawData);
           if (apiRes.statusCode !== 200) {
-            return reject(new Error(parsed.error?.message || `HTTP ${apiRes.statusCode}`));
+            const err = new Error(parsed.error?.message || `HTTP ${apiRes.statusCode}`);
+            err.status = apiRes.statusCode;
+            return reject(err);
           }
           const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
           resolve(text);
@@ -230,7 +235,10 @@ async function callGeminiSingle(model, promptText, apiKey) {
 
     apiReq.on('timeout', () => {
       apiReq.destroy();
-      reject(new Error('Request ke Google Gemini timeout (25s).'));
+      const err = new Error('Request ke Google Gemini timeout (25s).');
+      err.isTimeout = true;
+      err.status = 504;
+      reject(err);
     });
 
     apiReq.on('error', (err) => reject(err));
@@ -240,53 +248,34 @@ async function callGeminiSingle(model, promptText, apiKey) {
 }
 
 /**
- * callGemini: Rotasi otomatis multi-key + multi-model.
- * Urutan: key saat ini → jika key gagal (quota/invalid) → key berikutnya.
- * Setiap key dicoba semua model sebelum pindah ke key berikutnya.
+ * callGemini: Failover otomatis Key 1 -> Key 2 -> Key 3 -> Key 4 + fallback model.
  */
-async function callGemini(promptText) {
+async function callGemini(promptText, requestId = '') {
   const activePool = await getActiveGeminiPool();
-  if (activePool.length === 0) {
-    throw new Error('Tidak ada API Key Gemini yang dikonfigurasi.');
-  }
-
-  let lastError = null;
-  const totalKeys = activePool.length;
-
-  // Coba mulai dari key terakhir yang berhasil (_currentKeyIndex)
-  for (let ki = 0; ki < totalKeys; ki++) {
-    const keyIndex = (_currentKeyIndex + ki) % totalKeys;
-    const apiKey = activePool[keyIndex];
-
-    let keyFailed = false;
+  return executeWithFailover(async (apiKey) => {
+    let modelErr = null;
     for (const model of CANDIDATE_MODELS) {
       try {
-        const text = await callGeminiSingle(model, promptText, apiKey);
-        // Berhasil — simpan key index ini sebagai sticky
-        if (_currentKeyIndex !== keyIndex) {
-          console.log(`[callGemini] Beralih ke API Key #${keyIndex + 1} (key sebelumnya habis/error).`);
-          _currentKeyIndex = keyIndex;
-        }
-        return text;
+        return await callGeminiSingle(model, promptText, apiKey);
       } catch (err) {
-        lastError = err;
-        const msg = err.message || '';
-        console.warn(`[callGemini] Key #${keyIndex + 1} / Model ${model} gagal: ${msg}`);
-
-        if (isKeyExhaustedError(msg)) {
-          // Key ini quota habis / tidak valid → langsung coba key berikutnya
-          keyFailed = true;
-          console.warn(`[callGemini] Key #${keyIndex + 1} exhausted/invalid, beralih ke key berikutnya...`);
-          break;
+        modelErr = err;
+        const msg = String(err?.message || '');
+        const inferredStatus = Number(err?.status || 0) || (
+          /\b400\b/.test(msg) ? 400 :
+          /\b401\b/.test(msg) ? 401 :
+          /\b403\b/.test(msg) ? 403 :
+          /\b429\b/.test(msg) ? 429 :
+          /\b503\b/.test(msg) ? 503 :
+          /\b500\b/.test(msg) ? 500 : 0
+        );
+        if (inferredStatus) err.status = inferredStatus;
+        if ([400, 401, 403, 429, 500, 503, 504].includes(inferredStatus) || err?.isTimeout) {
+          throw err;
         }
-        // Error bukan karena key (misal: model tidak ada) → coba model lain dulu
       }
     }
-
-    if (keyFailed) continue; // Lanjut ke key berikutnya
-  }
-
-  throw lastError || new Error('Semua API Key dan model Gemini gagal dihubungi.');
+    throw modelErr || new Error('Semua model Gemini gagal merespons.');
+  }, { extraKeys: activePool, requestId });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -305,12 +294,20 @@ const server = http.createServer(async (req, res) => {
 
   // ==================== API ROUTES ====================
   if (reqPath === '/api/health') {
+    const poolStatus = getPoolStatus();
     return sendJson(res, 200, {
       status: 'ok',
       serverTime: new Date().toISOString(),
-      aiReady: Boolean(GEMINI_API_KEY),
+      aiReady: poolStatus.serviceAvailable,
+      aiKeysTotal: poolStatus.totalKeys,
+      aiKeysAvailable: poolStatus.availableKeys,
       supabaseReady: Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY)
     });
+  }
+
+  // Safe AI key pool status (NEVER returns raw API key values)
+  if (reqPath === '/api/ai/status' && req.method === 'GET') {
+    return sendJson(res, 200, getPoolStatus());
   }
 
   if (reqPath === '/api/orders/entitlement' && req.method === 'GET' &&
@@ -564,7 +561,8 @@ Balas HANYA JSON valid:
   "needsClarification": false
 }`;
 
-        const raw = await callGemini(prompt);
+        const requestId = String(payload.requestId || req.headers['x-request-id'] || '').trim();
+        const raw = await callGemini(prompt, requestId);
         let parsed;
         try {
           const cleaned = String(raw || '').replace(/^```json\s*/i, '').replace(/\s*```$/, '').trim();
@@ -583,7 +581,11 @@ Balas HANYA JSON valid:
           quota: { used: usedAfter, limit: quotaLimit, remaining: Math.max(0, quotaLimit - usedAfter) }
         });
       } catch (err) {
-        return sendJson(res, 500, { success: false, error: err.message });
+        return sendJson(res, err.status || 500, {
+          success: false,
+          code: err.code || 'AI_ASSISTANT_ERROR',
+          error: err.message
+        });
       }
     });
     return;
@@ -611,11 +613,22 @@ Balas HANYA JSON valid:
           return sendJson(res, 400, { success: false, error: 'Parameter prompt wajib disertakan.' });
         }
 
+        const requestId = String(payload.requestId || req.headers['x-request-id'] || '').trim();
+
         // 1. Coba panggil Gemini dengan rotasi multi-key otomatis
+        let localErr = null;
         try {
-          const generatedText = await callGemini(prompt);
+          const generatedText = await callGemini(prompt, requestId);
           return sendJson(res, 200, { success: true, text: generatedText, model: 'gemini-rotasi' });
         } catch (geminiErr) {
+          localErr = geminiErr;
+          if (geminiErr.status === 400) {
+            return sendJson(res, 400, {
+              success: false,
+              code: geminiErr.code || 'BAD_REQUEST',
+              error: geminiErr.message
+            });
+          }
           console.warn('[server.js] Semua API Key Gemini lokal gagal, fallback ke Vercel proxy:', geminiErr.message);
         }
 
@@ -628,14 +641,29 @@ Balas HANYA JSON valid:
               prompt: payload.prompt,
               plan: payload.plan || 'premium',
               clientKey: payload.clientKey || '',
-              jsonMode
+              jsonMode,
+              requestId
             })
           });
           const vData = await vRes.json();
+          if (vRes.ok) {
+            return sendJson(res, vRes.status, vData);
+          }
+          if (localErr) {
+            return sendJson(res, localErr.status || vRes.status, {
+              success: false,
+              code: localErr.code || 'AI_UNAVAILABLE',
+              error: localErr.message
+            });
+          }
           return sendJson(res, vRes.status, vData);
         } catch (proxyErr) {
           console.error('[server.js] Proxy ke Vercel AI gagal:', proxyErr.message);
-          return sendJson(res, 500, { success: false, error: 'Layanan AI proxy tidak dapat dihubungi: ' + proxyErr.message });
+          return sendJson(res, localErr?.status || 503, {
+            success: false,
+            code: localErr?.code || 'AI_UNAVAILABLE',
+            error: localErr?.message || ('Layanan AI proxy tidak dapat dihubungi: ' + proxyErr.message)
+          });
         }
       } catch (err) {
         console.error('[AI API Error]', err.message);
@@ -717,22 +745,19 @@ Balas HANYA dengan JSON valid (tanpa markdown, tanpa komentar):
   "catatan": "catatan tambahan jika ada keraguan atau foto tidak cukup jelas (kosongkan jika foto jelas)"
 }`;
 
-        // Panggil Gemini Vision dengan rotasi key
-        let lastErr = null;
+        // Panggil Gemini Vision dengan centralized failover
         const visionModels = [
-          process.env.GEMINI_MODEL || 'gemini-3.8-flash',
-          'gemini-3.8-flash',
-          'gemini-3.6-flash',
-          'gemini-3.5-flash',
-          'gemini-3.5-flash-lite',
-          'gemini-2.5-flash'
+          process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+          'gemini-2.5-flash',
+          'gemini-1.5-flash',
+          'gemini-3.5-flash-lite'
         ].filter((m, i, a) => m && a.indexOf(m) === i);
 
         const activeVisionPool = await getActiveGeminiPool();
-        for (let ki = 0; ki < activeVisionPool.length; ki++) {
-          const keyIndex = (_currentKeyIndex + ki) % activeVisionPool.length;
-          const apiKey = activeVisionPool[keyIndex];
+        const requestId = String(payload.requestId || req.headers['x-request-id'] || '').trim();
 
+        const { analysis: analysisData, model } = await executeWithFailover(async (apiKey) => {
+          let modelErr = null;
           for (const model of visionModels) {
             try {
               const visionPayload = JSON.stringify({
@@ -770,7 +795,9 @@ Balas HANYA dengan JSON valid (tanpa markdown, tanpa komentar):
                     try {
                       const parsed = JSON.parse(raw);
                       if (apiRes.statusCode !== 200) {
-                        return reject(new Error(parsed.error?.message || `HTTP ${apiRes.statusCode}`));
+                        const err = new Error(parsed.error?.message || `HTTP ${apiRes.statusCode}`);
+                        err.status = apiRes.statusCode;
+                        return reject(err);
                       }
                       const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
                       resolve(text);
@@ -779,20 +806,24 @@ Balas HANYA dengan JSON valid (tanpa markdown, tanpa komentar):
                     }
                   });
                 });
-                apiReq.on('timeout', () => { apiReq.destroy(); reject(new Error('Vision API timeout.')); });
+                apiReq.on('timeout', () => {
+                  apiReq.destroy();
+                  const err = new Error('Vision API timeout.');
+                  err.isTimeout = true;
+                  err.status = 504;
+                  reject(err);
+                });
                 apiReq.on('error', reject);
                 apiReq.write(visionPayload);
                 apiReq.end();
               });
 
-              // Parse JSON dari respons
-              let analysisData;
+              let parsedAnalysis;
               try {
-                // Bersihkan markdown jika ada
                 const cleaned = result.replace(/^```json\s*/i, '').replace(/\s*```$/,'').trim();
-                analysisData = JSON.parse(cleaned);
+                parsedAnalysis = JSON.parse(cleaned);
               } catch {
-                analysisData = {
+                parsedAnalysis = {
                   deskripsiVisual: result.substring(0, 500),
                   aktivitasYangTerlihat: 'Tidak dapat diparsing',
                   objekPerangkat: [],
@@ -803,25 +834,26 @@ Balas HANYA dengan JSON valid (tanpa markdown, tanpa komentar):
                 };
               }
 
-              _currentKeyIndex = keyIndex;
-              console.log(`[analyze-photo] Sukses: Key#${keyIndex+1} / ${model}`);
-              return sendJson(res, 200, { success: true, analysis: analysisData, model });
-
+              return { analysis: parsedAnalysis, model };
             } catch (err) {
-              lastErr = err;
-              console.warn(`[analyze-photo] Key#${keyIndex+1} / ${model} gagal: ${err.message}`);
-              if (isKeyExhaustedError(err.message)) break; // ganti key
+              modelErr = err;
+              if ([400, 401, 403, 429, 500, 503, 504].includes(err.status) || err.isTimeout) {
+                throw err;
+              }
             }
           }
-        }
+          throw modelErr || new Error('Semua model AI Vision gagal merespons.');
+        }, { extraKeys: activeVisionPool, requestId });
 
-        // Semua key & model gagal
-        console.error('[analyze-photo] Semua upaya gagal:', lastErr?.message);
-        return sendJson(res, 500, { success: false, error: 'Layanan AI Vision tidak dapat dihubungi: ' + (lastErr?.message || 'unknown') });
+        return sendJson(res, 200, { success: true, analysis: analysisData, model });
 
       } catch (err) {
         console.error('[analyze-photo] Error:', err.message);
-        return sendJson(res, 500, { success: false, error: 'Terjadi kesalahan server: ' + err.message });
+        return sendJson(res, err.status || 500, {
+          success: false,
+          code: err.code || 'VISION_ERROR',
+          error: err.message || 'Terjadi kesalahan server.'
+        });
       }
     });
     return;
