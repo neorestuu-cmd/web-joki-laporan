@@ -1,5 +1,5 @@
 // JokiLaporan.id Service Worker (PWA)
-const CACHE_NAME = 'jokilaporan-v5';
+const CACHE_NAME = 'jokilaporan-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -33,8 +33,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML, JS, and CSS; cache-first for static media
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
+  // Network-first for HTML, JS, CSS, and manifest.json; cache-first for static media
+  if (req.mode === 'navigate' || url.pathname === '/manifest.json' || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
