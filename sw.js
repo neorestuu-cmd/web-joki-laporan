@@ -1,5 +1,5 @@
 // JokiLaporan.id Service Worker (PWA)
-const CACHE_NAME = 'jokilaporan-v8';
+const CACHE_NAME = 'jokilaporan-v9';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
