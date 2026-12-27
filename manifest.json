@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "JokiLaporan - Generator Laporan PKL & PKWU SMK karya Neo Restu Yuano",
+  "name": "JokiLaporan - Generator Laporan PKL & PKWU SMK Karya NEVARO TECNO SOLUTION",
   "short_name": "JokiLaporan",
-  "description": "Aplikasi resmi JokiLaporan.id karya Neo Restu Yuano — Generator Laporan PKL & PKWU SMK otomatis berbasis AI sesuai template resmi sekolah.",
+  "description": "Aplikasi resmi JokiLaporan.id Karya NEVARO TECNO SOLUTION — Generator Laporan PKL & PKWU SMK otomatis berbasis AI sesuai template resmi sekolah.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
