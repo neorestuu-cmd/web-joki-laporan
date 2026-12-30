@@ -1672,7 +1672,7 @@
 <script src="scripts/workspace-core.js"></script>
 <script src="scripts/workspace-ai.js?v=2.0"></script>
 <script src="scripts/workspace-ui.js"></script>
-<script src="scripts/generator.js?v=4.2"></script>
+<script src="scripts/generator.js?v=4.3"></script>
 <script src="scripts/pkwu-generator.js"></script>
 <script src="https://unpkg.com/docx@7.8.2/build/index.js"></script>
 
@@ -1832,12 +1832,47 @@ function setupPkwuPreview() {
   }
 }
 
+async function hydrateAllPhotosForPreview(data) {
+  if (!data || typeof data !== 'object' || typeof APP === 'undefined' || !APP.photoStorage?.getPhoto) return data;
+  try {
+    if (!data.coverPhoto && data.coverPhotoId) {
+      const cover = await APP.photoStorage.getPhoto(data.coverPhotoId);
+      if (cover) data.coverPhoto = cover;
+    }
+    if (Array.isArray(data.activities)) {
+      for (const act of data.activities) {
+        if (!Array.isArray(act?.photos)) continue;
+        const hydrated = await Promise.all(act.photos.map(async (p) => {
+          if (!p) return null;
+          if (p.data && String(p.data).startsWith('data:')) return p;
+          if (p.src && !String(p.src).startsWith('data:')) return { ...p, data: p.src };
+          if (p.id) {
+            const stored = await APP.photoStorage.getPhoto(p.id);
+            if (stored) return { ...p, data: stored };
+          }
+          return p.data ? p : null;
+        }));
+        act.photos = hydrated.filter(Boolean);
+      }
+    }
+  } catch (err) {
+    console.warn('[Preview] Gagal memuat ulang foto lampiran dari IndexedDB:', err);
+  }
+  return data;
+}
+
 async function initPreview() {
   if (typeof lucide !== 'undefined') lucide.createIcons();
   
   let dataStr = APP.storage.get('joki_preview_data');
   if (typeof dataStr === 'string') {
     try { dataStr = JSON.parse(dataStr); } catch (e) {}
+  }
+  if (!dataStr || typeof dataStr !== 'object') {
+    dataStr = APP.storage.get('joki_wizard_autosave') || APP.storage.get('joki_form_data');
+    if (typeof dataStr === 'string') {
+      try { dataStr = JSON.parse(dataStr); } catch (e) {}
+    }
   }
   if (!dataStr || typeof dataStr !== 'object') {
     dataStr = {
@@ -1905,10 +1940,16 @@ async function initPreview() {
   }
   
   try {
-    reportData = dataStr;
+    reportData = await hydrateAllPhotosForPreview(dataStr);
     if (typeof WORKSPACE_CORE !== 'undefined') {
-      const ws = WORKSPACE_CORE.ensureActiveWorkspace(reportData);
-      if (ws?.data && Object.keys(ws.data).length > 0) reportData = ws.data;
+      const freshSnapshot = reportData;
+      const ws = WORKSPACE_CORE.ensureActiveWorkspace(freshSnapshot);
+      // Pertahankan data terbaru dari joki_preview_data (jurusan & foto) agar tidak tertimpa workspace lama
+      if (freshSnapshot && Object.keys(freshSnapshot).length > 0) {
+        reportData = freshSnapshot;
+      } else if (ws?.data && Object.keys(ws.data).length > 0) {
+        reportData = await hydrateAllPhotosForPreview(ws.data);
+      }
       const g = WORKSPACE_CORE.getGuidelines();
       if (g && typeof WORKSPACE_AI !== 'undefined') WORKSPACE_AI.applyGuidelinesFormatting(g);
     }
@@ -2870,9 +2911,58 @@ function applyZoomStyles() {
 }
 
 // ====================================================
-// PRINT / PDF & DOCX DOWNLOAD (PROTECTED & GATED)
+// PRINT / PDF & DOCX DOWNLOAD (DESKTOP + ANDROID RELIABLE)
 // ====================================================
-function downloadPdf() {
+function loadExternalScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === '1') return resolve();
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener('error', () => reject(new Error(`Gagal memuat ${src}`)), { once: true });
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+    s.onerror = () => reject(new Error(`Gagal memuat ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+function showPdfExportOverlay(title, subtitle, pct = 0) {
+  let el = document.getElementById('pdf-export-overlay');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pdf-export-overlay';
+    el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;';
+    el.innerHTML = `
+      <div style="background:#ffffff;color:#0f172a;border-radius:16px;padding:1.5rem;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.35);text-align:center;font-family:Inter,system-ui,sans-serif;border:1px solid #dbeafe;">
+        <div style="width:48px;height:48px;margin:0 auto 0.85rem;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📄</div>
+        <div id="pdf-exp-title" style="font-weight:700;font-size:1rem;color:#0f172a;margin-bottom:0.35rem;">Menyiapkan Dokumen PDF...</div>
+        <div id="pdf-exp-sub" style="font-size:0.84rem;color:#475569;margin-bottom:1rem;">Mohon tunggu sebentar</div>
+        <div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+          <div id="pdf-exp-bar" style="height:100%;width:5%;background:linear-gradient(90deg,#2563eb,#38bdf8);border-radius:999px;transition:width 0.2s ease;"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+  }
+  el.style.display = 'flex';
+  const t = document.getElementById('pdf-exp-title');
+  const s = document.getElementById('pdf-exp-sub');
+  const b = document.getElementById('pdf-exp-bar');
+  if (t && title) t.textContent = title;
+  if (s && subtitle) s.textContent = subtitle;
+  if (b) b.style.width = `${Math.max(4, Math.min(100, pct))}%`;
+}
+
+function hidePdfExportOverlay() {
+  const el = document.getElementById('pdf-export-overlay');
+  if (el) el.style.display = 'none';
+}
+
+async function downloadPdf() {
   if (!isDocumentPaid) {
     if (typeof APP !== 'undefined' && APP.logActivity) {
       APP.logActivity('unpaid_export_attempt', { category: 'export', severity: 'warning', detail: 'Percobaan cetak PDF sebelum dokumen lunas' });
@@ -2881,14 +2971,102 @@ function downloadPdf() {
     showUnlockModal('pdf');
     return;
   }
-  if (typeof APP !== 'undefined' && APP.logActivity) {
-    APP.logActivity('export_pdf', { category: 'export', severity: 'info', detail: `Cetak/PDF laporan (${reportData?.jurusan || '-'})` });
+
+  const sheets = Array.from(document.querySelectorAll('#report-page-wrapper .report-sheet'));
+  if (!sheets.length) {
+    APP.notify('Halaman laporan belum siap untuk diekspor.', 'error');
+    return;
   }
-  const totalSheets = document.querySelectorAll('.report-sheet').length;
-  APP.notify(`Mempersiapkan PDF (${totalSheets} Lembar A4). Silakan pilih "Save as PDF" di menu cetak...`, 'info');
-  setTimeout(() => {
-    window.print();
-  }, 600);
+
+  if (typeof APP !== 'undefined' && APP.logActivity) {
+    APP.logActivity('export_pdf', { category: 'export', severity: 'info', detail: `Export PDF laporan (${reportData?.jurusan || '-'}, ${sheets.length} halaman)` });
+  }
+
+  const totalSheets = sheets.length;
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const rawName = (reportData?.namaSiswa || reportData?.namaProduk || 'Laporan_PKL').trim();
+  const safeName = rawName.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Laporan_PKL';
+  const filename = `Laporan_PKL_${safeName}.pdf`;
+
+  showPdfExportOverlay('Menyiapkan Export PDF...', `Memuat ${totalSheets} halaman & foto lampiran...`, 5);
+
+  let sandbox = null;
+  try {
+    // 1. Lazy-load html2canvas & jsPDF (ringan, hanya dimuat saat export PDF diklik)
+    if (typeof window.html2canvas === 'undefined') {
+      await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    }
+    if (!window.jspdf?.jsPDF) {
+      await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+    // 2. Pastikan seluruh gambar pada dokumen sudah selesai dimuat
+    await waitForImagesInElement(document.getElementById('report-page-wrapper'), 8000);
+
+    // 3. Sandbox offscreen ukuran A4 murni (bebas dari transform scale mobile!)
+    sandbox = document.createElement('div');
+    sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;min-width:210mm;max-width:none;background:#ffffff;z-index:-1;pointer-events:none;';
+    document.body.appendChild(sandbox);
+
+    const renderScale = isMobile ? 1.5 : 2.0;
+
+    for (let i = 0; i < totalSheets; i++) {
+      const pct = Math.round(((i) / totalSheets) * 90) + 5;
+      showPdfExportOverlay(`Mengekspor PDF (${i + 1}/${totalSheets})`, 'Merender halaman A4 beserta foto lampiran...', pct);
+
+      const clone = sheets[i].cloneNode(true);
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.transform = 'none';
+      clone.style.width = '210mm';
+      clone.style.minWidth = '210mm';
+      clone.style.maxWidth = '210mm';
+      clone.style.height = '297mm';
+      clone.style.minHeight = '297mm';
+      clone.style.maxHeight = '297mm';
+      clone.style.background = '#ffffff';
+
+      sandbox.innerHTML = '';
+      sandbox.appendChild(clone);
+
+      await waitForImagesInElement(clone, 4000);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      const canvas = await window.html2canvas(clone, {
+        scale: renderScale,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+        imageTimeout: 8000
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.9);
+      if (i > 0) pdf.addPage('a4', 'portrait');
+      pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+
+      // Bebaskan memori canvas segera (penting untuk Android dengan banyak foto!)
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
+    showPdfExportOverlay('Menyimpan File PDF...', filename, 98);
+    pdf.save(filename);
+    hidePdfExportOverlay();
+    APP.notify(`PDF berhasil diunduh (${totalSheets} halaman A4)!`, 'success');
+  } catch (err) {
+    console.error('[PDF Export] Gagal membuat PDF langsung, beralih ke dialog cetak browser:', err);
+    hidePdfExportOverlay();
+    APP.notify('Export PDF otomatis gagal (' + (err.message || 'error') + '). Membuka dialog cetak browser sebagai alternatif...', 'warning');
+    setTimeout(() => {
+      try { window.print(); } catch (_) {}
+    }, 400);
+  } finally {
+    if (sandbox && sandbox.parentNode) sandbox.parentNode.removeChild(sandbox);
+  }
 }
 
 async function downloadDocxFull() {

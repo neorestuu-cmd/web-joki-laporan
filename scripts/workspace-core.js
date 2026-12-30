@@ -32,15 +32,49 @@ const WORKSPACE_CORE = (() => {
     }
   }
 
+  function stripHeavyPhotosForStorage(list) {
+    if (!Array.isArray(list)) return list;
+    return list.map(ws => {
+      if (!ws || !ws.data) return ws;
+      const d = { ...ws.data };
+      if (typeof d.coverPhoto === 'string' && d.coverPhoto.startsWith('data:')) {
+        d.coverPhotoId = d.coverPhotoId || 'cover_photo_latest';
+        d.coverPhoto = null;
+      }
+      if (Array.isArray(d.activities)) {
+        d.activities = d.activities.map(a => ({
+          ...a,
+          photos: (a.photos || []).map(p => ({
+            id: p.id,
+            caption: p.caption || '',
+            fileName: p.fileName || '',
+            name: p.name || '',
+            src: (p.src && !String(p.src).startsWith('data:')) ? p.src : undefined
+          }))
+        }));
+      }
+      return { ...ws, data: d };
+    });
+  }
+
   function writeAllWorkspaces(list) {
     try {
       if (typeof APP !== 'undefined' && APP.storage) {
-        APP.storage.set(WORKSPACES_KEY, list);
+        const ok = APP.storage.set(WORKSPACES_KEY, list);
+        if (ok) return true;
+        const light = stripHeavyPhotosForStorage(list);
+        const ok2 = APP.storage.set(WORKSPACES_KEY, light);
+        if (!ok2) setSaveStatus('error');
+        return ok2;
       } else {
         localStorage.setItem(WORKSPACES_KEY, JSON.stringify(list));
       }
       return true;
     } catch (err) {
+      try {
+        localStorage.setItem(WORKSPACES_KEY, JSON.stringify(stripHeavyPhotosForStorage(list)));
+        return true;
+      } catch (_) {}
       console.error('[WORKSPACE_CORE] Gagal menyimpan workspaces:', err);
       setSaveStatus('error');
       return false;

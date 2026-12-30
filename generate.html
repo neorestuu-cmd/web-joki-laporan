@@ -29,7 +29,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="styles/main.css">
   <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
-  <script src="scripts/packages.js"></script>
   <style>
     /* ====== LIGHT DASHBOARD SAAS THEME (MATCHING HOMEPAGE) ====== */
     :root {
@@ -1403,6 +1402,10 @@
 
           <hr style="border:none;border-top:1px dashed var(--border);margin:1.5rem 0">
 
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem">
+            <div style="font-weight:600;font-size:0.95rem">Daftar Foto Dokumentasi per Kegiatan</div>
+            <span id="total-lampiran-badge" class="badge badge-info" style="font-size:0.8rem;padding:0.35rem 0.75rem;background:rgba(37,99,235,0.14);color:#2563eb;border:1px solid rgba(37,99,235,0.3);border-radius:999px">Total: 0 foto lampiran</span>
+          </div>
           <div id="photo-per-activity">
             <!-- Rendered by JS -->
           </div>
@@ -1911,6 +1914,60 @@ const debouncedSaveWizardData = (typeof APP !== 'undefined' && APP.debounce)
       return () => { clearTimeout(t); t = setTimeout(() => saveWizardData(false), 350); };
     })();
 
+function stripPhotosForLocalStorage(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  const clone = { ...obj };
+  if (clone.coverPhoto && typeof clone.coverPhoto === 'string' && clone.coverPhoto.startsWith('data:')) {
+    clone.coverPhotoId = clone.coverPhotoId || 'cover_photo_latest';
+    clone.coverPhoto = null;
+  }
+  if (Array.isArray(clone.activities)) {
+    clone.activities = clone.activities.map(a => ({
+      ...a,
+      photos: (a.photos || []).map(p => ({
+        id: p.id,
+        caption: p.caption || '',
+        fileName: p.fileName || '',
+        name: p.name || '',
+        src: (p.src && !String(p.src).startsWith('data:')) ? p.src : undefined
+      }))
+    }));
+  }
+  return clone;
+}
+
+async function persistAllPhotosToIndexedDb(data) {
+  if (!data || typeof APP === 'undefined' || !APP.photoStorage?.setPhoto) return;
+  try {
+    if (data.coverPhoto && typeof data.coverPhoto === 'string' && data.coverPhoto.startsWith('data:')) {
+      await APP.photoStorage.setPhoto('cover_photo_latest', data.coverPhoto);
+    }
+    if (Array.isArray(data.activities)) {
+      for (const act of data.activities) {
+        for (const p of (act.photos || [])) {
+          if (p && p.id && p.data && String(p.data).startsWith('data:')) {
+            await APP.photoStorage.setPhoto(p.id, p.data);
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('[PhotoPersist] Gagal menyimpan foto ke IndexedDB:', err);
+  }
+}
+
+function safeStorageSet(key, data) {
+  let ok = APP.storage.set(key, data);
+  if (!ok) {
+    try {
+      ok = APP.storage.set(key, stripPhotosForLocalStorage(data));
+    } catch (e) {
+      console.warn('Fallback storage save failed:', key, e);
+    }
+  }
+  return ok;
+}
+
 function saveWizardData(isManual = false) {
   const textEl = document.getElementById('autosave-text');
   const iconEl = document.getElementById('autosave-icon');
@@ -1935,23 +1992,7 @@ function saveWizardData(isManual = false) {
     savedAt: now.toISOString()
   };
 
-  let success = APP.storage.set(AUTOSAVE_KEY, payload);
-  if (!success) {
-    // If quota exceeded due to large photo data URLs, strip them so text inputs are always saved!
-    try {
-      const lightweightPayload = {
-        ...payload,
-        coverPhoto: null,
-        activities: activities.map(a => ({
-          ...a,
-          photos: (a.photos || []).map(p => ({ id: p.id, caption: p.caption, fileName: p.fileName, name: p.name }))
-        }))
-      };
-      APP.storage.set(AUTOSAVE_KEY, lightweightPayload);
-    } catch (e) {
-      console.warn('Fallback autosave failed:', e);
-    }
-  }
+  safeStorageSet(AUTOSAVE_KEY, payload);
 
   clearTimeout(autosaveTimer);
   autosaveTimer = setTimeout(() => {
@@ -2003,18 +2044,23 @@ function loadWizardData() {
   // 2. Restore school & department
   const schoolId = saved.selectedSchoolId || saved.schoolId;
   const deptId = saved.selectedDeptId || saved.deptId;
+  const hasCustomJurusanText = Boolean(saved.jurusan && saved.jurusan.trim());
   if (schoolId) {
     selectedSchoolId = schoolId;
     const schoolSel = document.getElementById('schoolSelect');
     if (schoolSel) {
       schoolSel.value = schoolId;
       onSchoolChange(false);
-      if (deptId) {
-        selectedDeptId = deptId;
-        const deptSel = document.getElementById('deptSelect');
-        if (deptSel) {
-          deptSel.value = deptId;
-          onDeptChange();
+      if (deptId && schoolId !== 'sch_custom') {
+        const deptObj = (typeof DB !== 'undefined' && DB.departments?.getById) ? DB.departments.getById(deptId) : null;
+        const matchesSavedJurusan = !hasCustomJurusanText || !deptObj || deptObj.name.trim().toLowerCase() === saved.jurusan.trim().toLowerCase();
+        if (matchesSavedJurusan) {
+          selectedDeptId = deptId;
+          const deptSel = document.getElementById('deptSelect');
+          if (deptSel) {
+            deptSel.value = deptId;
+            onDeptChange();
+          }
         }
       }
     }
@@ -3377,9 +3423,17 @@ function updateActivityCount() {
   if (limitEl) limitEl.textContent = limit;
 }
 
+function updateTotalLampiranBadge() {
+  const badge = document.getElementById('total-lampiran-badge');
+  if (!badge) return;
+  const total = activities.reduce((sum, a) => sum + (a.photos || []).length, 0);
+  badge.textContent = `Total: ${total} foto lampiran`;
+}
+
 // ==================== PHOTO SECTION (STEP 7) ====================
 function renderPhotoSection() {
   const container = document.getElementById('photo-per-activity');
+  updateTotalLampiranBadge();
   if (!container) return;
 
   if (activities.length === 0) {
@@ -3566,12 +3620,12 @@ async function handlePhotoFiles(actIdx, files) {
   for (const file of toProcess) {
     try {
       if (typeof APP.compressImage !== 'function') throw new Error('Kompresor foto tidak tersedia.');
-      const compressed = await APP.compressImage(file, 1200, 0.8);
+      const compressed = await APP.compressImage(file, 1000, 0.72);
       if (!compressed?.dataUrl) throw new Error('Foto tidak dapat dikompres.');
 
       const photoId = APP.generateId('pic');
       const stored = await APP.photoStorage.setPhoto(photoId, compressed.dataUrl);
-      if (!stored) throw new Error('Foto gagal disimpan.');
+      if (!stored) throw new Error('Foto gagal disimpan ke penyimpanan browser (IndexedDB).');
 
       if (!activities[actIdx].photos) activities[actIdx].photos = [];
       activities[actIdx].photos.push({
@@ -3589,6 +3643,7 @@ async function handlePhotoFiles(actIdx, files) {
 
   if (savedCount) {
     rerenderPhotoGrid(actIdx);
+    updateTotalLampiranBadge();
     updateSidebarProgress();
     saveWizardData();
   }
@@ -3604,8 +3659,12 @@ async function handlePhotoFiles(actIdx, files) {
   }
 }
 function removePhoto(actIdx, photoIdx) {
-  activities[actIdx].photos.splice(photoIdx, 1);
+  const removed = activities[actIdx].photos.splice(photoIdx, 1)[0];
+  if (removed?.id && APP.photoStorage?.deletePhoto) {
+    APP.photoStorage.deletePhoto(removed.id).catch(() => {});
+  }
   rerenderPhotoGrid(actIdx);
+  updateTotalLampiranBadge();
   saveWizardData();
 }
 
@@ -3620,6 +3679,7 @@ function rerenderPhotoGrid(actIdx) {
     const countEl = card.querySelector('.activity-number + div > div:last-child');
     if (countEl) countEl.textContent = `${(act.photos || []).length} foto ditambahkan`;
   }
+  updateTotalLampiranBadge();
 }
 
 async function analyzePhotoWithAI(actIdx, photoIdx) {
@@ -3834,22 +3894,27 @@ function collectAllData() {
   const isCustomSchool = schoolId === 'sch_custom';
   const school = (schoolId && !isCustomSchool) ? DB.schools.getById(schoolId) : null;
   const dept = (deptId && !isCustomSchool) ? DB.departments.getById(deptId) : null;
+  const typedJurusan = get('jurusan') || get('quickJurusan');
+  const deptMatchesTyped = dept && (!typedJurusan || dept.name.trim().toLowerCase() === typedJurusan.toLowerCase());
+  const effectiveJurusan = typedJurusan || (dept ? dept.name : '');
+  const effectiveDept = deptMatchesTyped ? dept : null;
+  const effectiveTemplateId = effectiveDept?.templateId || 'tpl_generic';
   const answers = { ...dynamicAnswers };
-  if (dept?.templateId && dept.templateId !== 'tpl_generic') {
+  if (effectiveTemplateId && effectiveTemplateId !== 'tpl_generic') {
     delete answers.q_gen_3;
   }
 
   return {
     // Template
     templateType: selectedTemplate,
-    templateId: dept?.templateId || 'tpl_generic',
+    templateId: effectiveTemplateId,
 
     // School/Dept
     schoolId,
-    deptId,
+    deptId: effectiveDept ? deptId : '',
     sekolah: school ? school.name : (get('sekolah') || 'SMK / Instansi Pendidikan'),
     kota: school ? school.city : (get('kota') || get('kotaSekolah')),
-    jurusan: dept ? dept.name : (get('jurusan') || get('quickJurusan')),
+    jurusan: effectiveJurusan,
 
     // Student
     namaSiswa: get('namaSiswa') || get('quickNama'),
@@ -4291,8 +4356,9 @@ async function openPreview() {
     finishAiLoading();
     await new Promise(r => setTimeout(r, 450));
 
-    APP.setFormData(data);
-    APP.storage.set('joki_preview_data', data);
+    await persistAllPhotosToIndexedDb(data);
+    safeStorageSet('joki_form_data', data);
+    safeStorageSet('joki_preview_data', data);
 
     const win = window.open('preview.html', '_blank');
     if (!win || win.closed || typeof win.closed === 'undefined') {
@@ -4349,13 +4415,14 @@ async function proceedToPayment() {
     await new Promise(r => setTimeout(r, 450));
 
     data.selectedPlan = selectedPlan;
+    await persistAllPhotosToIndexedDb(data);
     if (APP.isAdmin && APP.isAdmin()) {
       data.isPaid = true;
-      APP.storage.set('joki_preview_data', data);
+      safeStorageSet('joki_preview_data', data);
       window.location.href = 'preview.html';
       return;
     }
-    APP.setFormData(data);
+    safeStorageSet('joki_form_data', data);
     APP.setPlan({ id: selectedPlan });
     window.location.href = 'payment.html';
   } catch (e) {

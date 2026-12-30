@@ -200,11 +200,23 @@ const GENERATOR = (() => {
     const j = (jurusan || '').toLowerCase();
     const t = (templateId || '').toLowerCase();
     const b = (bidangUsaha || '').toLowerCase();
-    // CCTV / Keamanan / Surveillance — cek bidangUsaha DAN jurusan
+    // CCTV / Keamanan / Surveillance — hanya jika jurusan terkait teknik/jaringan/keamanan atau kosong
+    const isNonTechDept = (
+      j.includes('akuntansi') || j.includes('akl') || j.includes('keuangan') ||
+      j.includes('kuliner') || j.includes('boga') || j.includes('pastry') ||
+      j.includes('perhotelan') || j.includes('hotel') || j.includes('pariwisata') ||
+      j.includes('manajemen perkantoran') || j.includes('mplb') || j.includes('otkp') ||
+      j.includes('desain komunikasi') || j.includes('dkv') || j.includes('grafis') ||
+      j.includes('multimedia') || j.includes('animasi') || j.includes('broadcasting') ||
+      j.includes('rekayasa perangkat lunak') || j.includes('rpl') ||
+      j.includes('otomotif') || j.includes('tkr') || j.includes('tbsm') ||
+      j.includes('farmasi') || j.includes('keperawatan') || j.includes('listrik') || j.includes('mesin')
+    );
     if (
-      b.includes('cctv') || b.includes('kamera') || b.includes('surveillance') ||
-      b.includes('keamanan') || b.includes('security') || b.includes('kabel') ||
-      j.includes('cctv') || j.includes('surveillance') || j.includes('keamanan sistem')
+      !isNonTechDept && (
+        b.includes('cctv') || b.includes('kamera') || b.includes('surveillance') ||
+        j.includes('cctv') || j.includes('surveillance') || j.includes('keamanan sistem')
+      )
     ) {
       return 'CCTV';
     }
@@ -390,17 +402,26 @@ const GENERATOR = (() => {
         TEMPAT_HOTEL:   (c) => `Bagi siswa jurusan ${j}, PKL di ${p} (hotel) memberikan pengalaman instalasi sistem keamanan berbasis CCTV untuk industri perhotelan, mencakup pemasangan kamera di area lobi, koridor, parkir, dan ruang publik hotel, konfigurasi NVR hotel, pengaturan akses remote monitoring manajemen hotel, serta pemeliharaan berkala sistem pengawasan.`,
         TEMPAT_RETAIL:  (c) => `Bagi siswa jurusan ${j}, PKL di ${p} (toko/retail) mengasah kemampuan instalasi CCTV untuk pengamanan area perbelanjaan, mencakup penentuan titik kamera strategis di kasir, etalase, dan pintu masuk, konfigurasi DVR toko, pengaturan rekaman terjadwal, serta troubleshooting gangguan sistem pengawasan.`,
         TEMPAT_UMUM:    (c) => `Bagi siswa jurusan ${j}, PKL di ${p} sangat berguna untuk meningkatkan kemampuan dalam instalasi kamera CCTV, penarikan dan penataan kabel koaksial maupun UTP, konfigurasi DVR/NVR, pengaturan sudut pandang kamera (angle), pemeliharaan sistem pengawasan, serta pengoperasian software monitoring jarak jauh.`
+      },
+      // ── Jurusan Umum / Lainnya (tidak pernah dipaksa ke TKJ) ──
+      UMUM: {
+        TEMPAT_HOTEL:   (c) => `Bagi siswa jurusan ${j}, PKL di ${p} memberikan pengalaman praktik kerja nyata di lingkungan industri perhotelan dan pelayanan yang sesuai dengan kompetensi keahlian ${j}.`,
+        TEMPAT_KULINER: (c) => `Bagi siswa jurusan ${j}, PKL di ${p} memberikan pengalaman kerja operasional pada industri kuliner serta penerapan disiplin kerja, ketelitian, dan pelayanan profesional.`,
+        TEMPAT_RETAIL:  (c) => `Bagi siswa jurusan ${j}, PKL di ${p} memberikan pengalaman langsung dalam operasional usaha, pelayanan pelanggan, dan pengelolaan aktivitas kerja sesuai kompetensi keahlian ${j}.`,
+        TEMPAT_KANTOR:  (c) => `Bagi siswa jurusan ${j}, PKL di ${p} mengasah keterampilan administrasi, koordinasi tim, dan pelaksanaan tugas profesional sesuai bidang keahlian ${j}.`,
+        TEMPAT_UMUM:    (c) => `Bagi siswa jurusan ${j}, PKL di ${p} sangat berguna untuk menerapkan ilmu pengetahuan dan keterampilan praktis sesuai kompetensi keahlian ${j} dalam lingkungan kerja nyata, sekaligus membentuk kedisiplinan, tanggung jawab, dan etos kerja profesional.`
       }
     };
 
-    // Ambil teks dari matrix: jurusan siswa + bidang tempat PKL
-    const deptMatrix = matrix[dept] || matrix['TKJ'];
+    // Ambil teks dari matrix: jurusan siswa + bidang tempat PKL (fallback netral UMUM, BUKAN TKJ)
+    const deptMatrix = matrix[dept] || matrix['UMUM'];
     const fn = deptMatrix[bidangTempat] || deptMatrix['TEMPAT_UMUM'];
     if (fn) return fn(ctx);
 
-    // Fallback ke teks generik dari jurusanBab1
-    const deptList = TEXT_VARIANTS.jurusanBab1[dept] || TEXT_VARIANTS.jurusanBab1.TKJ;
-    return (deptList[v % deptList.length] || deptList[0])(ctx);
+    // Fallback ke teks generik sesuai jurusan pengguna
+    const deptList = TEXT_VARIANTS.jurusanBab1[dept];
+    if (deptList) return (deptList[v % deptList.length] || deptList[0])(ctx);
+    return matrix['UMUM']['TEMPAT_UMUM'](ctx);
   }
 
   // ==================== ANTI-PLAGIARISM MULTI-VARIANT TEXT SYSTEM ====================
@@ -1051,7 +1072,7 @@ const GENERATOR = (() => {
       companyLine = ctx.namaPerusahaan.toUpperCase().trim();
     }
 
-    const deptUpper = (ctx.jurusan || 'TEKNIK KOMPUTER DAN JARINGAN').toUpperCase();
+    const deptUpper = (ctx.jurusan || 'PROGRAM KEAHLIAN').toUpperCase();
     const deptLine = `KONSENTRASI KEAHLIAN ${deptUpper}`;
     const academicYear = `TAHUN PELAJARAN ${ctx.tahun || new Date().getFullYear()}/${Number(ctx.tahun || new Date().getFullYear()) + 1}`;
 
@@ -2157,12 +2178,11 @@ function genBab2(data, ctx) {
   // ==================== MAIN GENERATE METHOD ====================
   function generate(data) {
     try {
-      const templateId = data.templateId || 'tpl_tkj';
+      const templateId = data.templateId || 'tpl_generic';
       const dynamicCfg = resolveConfig(templateId, data.guidelines);
       const ctx = buildContext(data);
       let contentTemplates = [];
       if (typeof DB !== 'undefined') {
-        const templateId = data.templateId || 'tpl_tkj';
         contentTemplates = DB.contentTemplates.getByTemplate(templateId);
       }
 
@@ -3051,7 +3071,7 @@ function genBab2(data, ctx) {
           { label: 'NAMA', value: ctx.namaSiswa ? ctx.namaSiswa.toUpperCase() : '.................................' },
           { label: 'NIS / NISN', value: ctx.nis || '.................................' },
           { label: 'KELAS', value: ctx.kelas ? ctx.kelas.toUpperCase() : '.................................' },
-          { label: 'KOMPETENSI KEAHLIAN', value: (ctx.jurusan || 'TEKNIK KOMPUTER DAN JARINGAN').toUpperCase() }
+          { label: 'KOMPETENSI KEAHLIAN', value: (ctx.jurusan || 'PROGRAM KEAHLIAN').toUpperCase() }
         ];
 
     const coverTblWidth = Math.round(contentWidthDxa * 0.86);
